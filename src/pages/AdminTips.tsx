@@ -14,6 +14,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatBlogDate } from "@/lib/blog";
 import { TIP_CATEGORIES, tipCategory, type RunningTip } from "@/lib/tips";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { translateArticleToEnglish } from "@/lib/translate-article.functions";
+import { articleSource, needsArticleTranslation } from "@/lib/article-translations";
 
 const BUCKET = "home-carousel";
 type Draft = Omit<RunningTip, "id"> & { id?: string };
@@ -30,6 +33,8 @@ const AdminTips = () => {
   const [tips, setTips] = useState<RunningTip[]>([]);
   const [edit, setEdit] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
+  const translateArticle = useServerFn(translateArticleToEnglish);
+  const [translating, setTranslating] = useState(false);
 
   const load = async () => {
     const { data, error } = await supabase.from("running_tips").select("*").order("published_on", { ascending: false });
@@ -56,7 +61,7 @@ const AdminTips = () => {
   };
 
   const save = async () => {
-    if (!edit) return;
+    if (!edit || busy) return;
     if (!edit.title.trim()) { toast.error("Вкажіть назву"); return; }
     const payload = {
       slug: (edit.slug || translit(edit.title)) || `tip-${Date.now()}`,
@@ -65,16 +70,31 @@ const AdminTips = () => {
       youtube_url_2: edit.youtube_url_2?.trim() || null, youtube_title_2: edit.youtube_title_2?.trim() || null,
       published_on: edit.published_on || today(), is_published: edit.is_published,
       updated_at: new Date().toISOString(),
+      title_en: edit.title_en || null, excerpt_en: edit.excerpt_en || null, content_en: edit.content_en || null,
+      youtube_title_en: edit.youtube_title_en || null, youtube_title_2_en: edit.youtube_title_2_en || null,
     };
     setBusy(true);
-    const { error } = edit.id
-      ? await supabase.from("running_tips").update(payload).eq("id", edit.id)
-      : await supabase.from("running_tips").insert({ ...payload, created_by: user.id });
-    setBusy(false);
-    if (error) { toast.error(error.message.includes("duplicate") ? "Такий адрес сторінки вже існує" : error.message); return; }
-    toast.success("Збережено");
-    setEdit(null);
-    load();
+    try {
+      const previous = tips.find((tip) => tip.id === edit.id);
+      let english = {};
+      const source = articleSource(payload);
+      if (needsArticleTranslation(source, previous ? articleSource(previous) : undefined, edit)) {
+        setTranslating(true);
+        const result = await translateArticle({ data: source });
+        english = { title_en: result.title_en, excerpt_en: result.excerpt_en, content_en: result.content_en, youtube_title_en: result.youtube_title_en, youtube_title_2_en: result.youtube_title_2_en };
+        set(english);
+        setTranslating(false);
+      }
+      const { error } = edit.id
+        ? await supabase.from("running_tips").update({ ...payload, ...english }).eq("id", edit.id)
+        : await supabase.from("running_tips").insert({ ...payload, ...english, created_by: user.id });
+      if (error) throw new Error(error.message.includes("duplicate") ? "Така адреса сторінки вже існує" : error.message);
+      toast.success("Збережено");
+      setEdit(null);
+      await load();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Не вдалося зберегти статтю");
+    } finally { setBusy(false); setTranslating(false); }
   };
 
   const remove = async (t: RunningTip) => {
@@ -96,7 +116,7 @@ const AdminTips = () => {
         </div>
 
         {edit ? (
-          <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
+          <fieldset disabled={busy} className="rounded-2xl border border-border bg-card p-6 space-y-4 min-w-0">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2"><Label>Назва *</Label><Input value={edit.title} onChange={(e) => set({ title: e.target.value })} /></div>
               <div>
@@ -126,10 +146,10 @@ const AdminTips = () => {
             </div>
             <div className="flex items-center gap-2"><Switch checked={edit.is_published} onCheckedChange={(v) => set({ is_published: v })} /><span className="text-sm">Опубліковано</span></div>
             <div className="flex gap-2">
-              <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}Зберегти</Button>
+              <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{translating ? "Перекладаю англійською…" : "Зберегти"}</Button>
               <Button variant="outline" onClick={() => setEdit(null)} disabled={busy}>Скасувати</Button>
             </div>
-          </div>
+          </fieldset>
         ) : (
           <div className="space-y-2">
             {tips.length === 0 && <p className="text-muted-foreground">Статей поки немає.</p>}

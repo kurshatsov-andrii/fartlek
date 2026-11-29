@@ -13,6 +13,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { BlogPost, formatBlogDate } from "@/lib/blog";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { translateArticleToEnglish } from "@/lib/translate-article.functions";
+import { articleSource, needsArticleTranslation } from "@/lib/article-translations";
 
 const BUCKET = "home-carousel";
 const MAX_PHOTOS = 10;
@@ -41,6 +44,8 @@ const AdminBlog = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [edit, setEdit] = useState<(Omit<BlogPost, "id"> & { id?: string }) | null>(null);
   const [busy, setBusy] = useState(false);
+  const translateArticle = useServerFn(translateArticleToEnglish);
+  const [translating, setTranslating] = useState(false);
 
   const load = async () => {
     const { data, error } = await supabase.from("blog_posts").select("*").order("event_date", { ascending: false });
@@ -74,7 +79,7 @@ const AdminBlog = () => {
   };
 
   const save = async () => {
-    if (!edit) return;
+    if (!edit || busy) return;
     if (!edit.title.trim()) { toast.error("Вкажіть назву"); return; }
     const slug = (edit.slug || translit(edit.title)) || `post-${Date.now()}`;
     const payload = {
@@ -82,16 +87,31 @@ const AdminBlog = () => {
       excerpt: edit.excerpt || null, content: edit.content || null, cover_url: edit.cover_url,
       photos: edit.photos, youtube_url: edit.youtube_url || null, photos_album_url: edit.photos_album_url || null,
       is_published: edit.is_published,
+      title_en: edit.title_en || null, excerpt_en: edit.excerpt_en || null,
+      content_en: edit.content_en || null, location_en: edit.location_en || null,
     };
     setBusy(true);
-    const { error } = edit.id
-      ? await supabase.from("blog_posts").update(payload).eq("id", edit.id)
-      : await supabase.from("blog_posts").insert({ ...payload, created_by: user.id });
-    setBusy(false);
-    if (error) { toast.error(error.message.includes("duplicate") ? "Такий адрес сторінки вже існує" : error.message); return; }
-    toast.success("Збережено");
-    setEdit(null);
-    load();
+    try {
+      const previous = posts.find((post) => post.id === edit.id);
+      let english = {};
+      const source = articleSource(payload);
+      if (needsArticleTranslation(source, previous ? articleSource(previous) : undefined, edit)) {
+        setTranslating(true);
+        const result = await translateArticle({ data: source });
+        english = { title_en: result.title_en, excerpt_en: result.excerpt_en, content_en: result.content_en, location_en: result.location_en };
+        set(english);
+        setTranslating(false);
+      }
+      const { error } = edit.id
+        ? await supabase.from("blog_posts").update({ ...payload, ...english }).eq("id", edit.id)
+        : await supabase.from("blog_posts").insert({ ...payload, ...english, created_by: user.id });
+      if (error) throw new Error(error.message.includes("duplicate") ? "Така адреса сторінки вже існує" : error.message);
+      toast.success("Збережено");
+      setEdit(null);
+      await load();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Не вдалося зберегти статтю");
+    } finally { setBusy(false); setTranslating(false); }
   };
 
   const remove = async (p: BlogPost) => {
@@ -113,7 +133,7 @@ const AdminBlog = () => {
         </div>
 
         {edit ? (
-          <div className="rounded-2xl border border-border bg-card p-6 space-y-4">
+          <fieldset disabled={busy} className="rounded-2xl border border-border bg-card p-6 space-y-4 min-w-0">
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2"><Label>Назва *</Label><Input value={edit.title} onChange={(e) => set({ title: e.target.value })} /></div>
               <div><Label>Дата</Label><Input type="date" value={edit.event_date ?? ""} onChange={(e) => set({ event_date: e.target.value })} /></div>
@@ -154,10 +174,10 @@ const AdminBlog = () => {
             <div className="flex items-center gap-2"><Switch checked={edit.is_published} onCheckedChange={(v) => set({ is_published: v })} /><span className="text-sm">Опубліковано</span></div>
 
             <div className="flex gap-2">
-              <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}Зберегти</Button>
+              <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{translating ? "Перекладаю англійською…" : "Зберегти"}</Button>
               <Button variant="outline" onClick={() => setEdit(null)} disabled={busy}>Скасувати</Button>
             </div>
-          </div>
+          </fieldset>
         ) : (
           <div className="space-y-2">
             {posts.map((p) => (

@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Translate blog/tip source fields through the shared administrator-only article translator before saving new, changed or untranslated content; save both languages together and preserve the form on failure.
+
 - Deliver public storage posters through the managed image transformer with responsive widths and a tiny backdrop; keep original URLs unchanged and fall back to them on delivery errors so poster content remains available.
 - Load the global SEO editor only after administrator identity is established so public visitors do not download editing tools.
 

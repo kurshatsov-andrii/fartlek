@@ -1,5 +1,10 @@
 # Roadmap
 
+## Automatic article translations
+- [x] Translate the requested Fartlek Run 6 blog post and Run Kharkiv tip; both language switches verified in the browser without page errors.
+- [x] Automatically translate new, changed and untranslated blog posts and tips on save; preserve originals and form on failure; 9 regression tests passed.
+- [ ] Verify a live administrator save — requester account is not an administrator and redirects to profile completion; temporary test-user creation failed. No account or profile was changed.
+
 ## Event registration announcement
 - [x] Add optional opening-soon announcement; public desktop/mobile page verified with no registration submit button, 24 tests passed.
 - [ ] Verify editor save end-to-end — requesting account is redirected to required profile completion; no profile data changed.
