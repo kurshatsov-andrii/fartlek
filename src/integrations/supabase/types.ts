@@ -2720,6 +2720,7 @@ export type Database = {
         | "triathlon"
         | "jumps"
         | "cross"
+        | "ski"
       event_format: "offline" | "online" | "hybrid"
       event_status: "draft" | "published" | "cancelled" | "completed"
       gender_type: "male" | "female" | "other" | "boy" | "girl"
@@ -2880,6 +2881,7 @@ export const Constants = {
         "triathlon",
         "jumps",
         "cross",
+        "ski",
       ],
       event_format: ["offline", "online", "hybrid"],
       event_status: ["draft", "published", "cancelled", "completed"],

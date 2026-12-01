@@ -64,6 +64,7 @@ const CAT_TITLES: Record<Lang, Record<EventCategory, string>> = {
     triathlon: "Триатлон в Україні — реєстрація онлайн | Фартлек",
     jumps: "Стрибки в Україні — реєстрація онлайн | Фартлек",
     cross: "Крос в Україні — реєстрація онлайн | Фартлек",
+    ski: "Лижні перегони в Україні — реєстрація онлайн | Фартлек",
   },
   en: {
     run: "Road runs in Ukraine — online registration | Fartlek",
@@ -80,6 +81,7 @@ const CAT_TITLES: Record<Lang, Record<EventCategory, string>> = {
     triathlon: "Triathlon races in Ukraine — online registration | Fartlek",
     jumps: "Jump events in Ukraine — online registration | Fartlek",
     cross: "Cross country races in Ukraine — registration | Fartlek",
+    ski: "Cross-country ski races in Ukraine — registration | Fartlek",
   },
 };
 
@@ -99,6 +101,7 @@ const CAT_DESCS: Record<Lang, Record<EventCategory, string>> = {
     triathlon: "Триатлон в Україні: плавання + вело + біг. Спринт, олімпійка, повна дистанція. Онлайн-реєстрація.",
     jumps: "Стрибки в Україні: змагання зі стрибків у висоту, довжину та інші дисципліни. Онлайн-реєстрація, QR-квитки.",
     cross: "Кросові забіги в Україні — стадіон, парк, пересічена місцевість. Онлайн-реєстрація, QR-квитки, миттєві результати.",
+    ski: "Лижні перегони в Україні — класичний та вільний стиль, гірські траси. Онлайн-реєстрація, QR-квитки, миттєві результати.",
   },
   en: {
     run: "Catalog of road runs in Ukraine. 5K, 10K, 15K. Online registration, QR start packs, instant results.",
@@ -115,6 +118,7 @@ const CAT_DESCS: Record<Lang, Record<EventCategory, string>> = {
     triathlon: "Triathlon races in Ukraine: swim + bike + run. Sprint, Olympic, full distance. Online registration.",
     jumps: "Jump events in Ukraine: high jump, long jump and other jumping disciplines. Online registration, QR tickets.",
     cross: "Cross country races in Ukraine — stadium, park, off-road. Online registration, QR tickets, instant results.",
+    ski: "Cross-country ski races in Ukraine — classic and freestyle, mountain courses. Online registration, QR tickets, instant results.",
   },
 };
 

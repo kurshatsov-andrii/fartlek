@@ -211,6 +211,13 @@
       "when": 1795718019859,
       "tag": "0029_add_english_to_blog_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796115758282,
+      "tag": "0030_add_ski_to_event_category",
+      "breakpoints": true
     }
   ]
 }

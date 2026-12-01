@@ -12,9 +12,9 @@ export const DISTANCE_BUCKETS: { label: string; match: (d: number) => boolean }[
   { label: "> 50 км", match: (d) => d > 45 },
 ];
 
-// A category maps to the same sport type on telegram starts; "jumps" has none yet.
+// A category maps to the same sport type on telegram starts; "jumps" and "ski" have none yet.
 export const categorySport = (cat: EventCategory): SportType | null =>
-  cat === "jumps" ? null : (cat as SportType);
+  cat === "jumps" || cat === "ski" ? null : (cat as SportType);
 
 // "Харків, вул. Сумська, 36" → "Харків"
 export const baseCity = (c: string | null | undefined) => (c ?? "").split(",")[0].trim();
