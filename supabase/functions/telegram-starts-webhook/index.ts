@@ -130,6 +130,37 @@ function parsePost(text: string, entities: any[] | undefined, post?: any) {
 }
 
 
+async function translateToEnglish(src: Record<string, string>): Promise<Record<string, string> | null> {
+  if (!LOVABLE_API_KEY || !src.title) return null;
+  try {
+    const r = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${LOVABLE_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "openai/gpt-6-astra",
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: "Translate Ukrainian race listings into natural British English. Preserve every URL, number, date, time, distance, emoji and paragraph break exactly. Do not invent or remove facts. Use established English spellings for places. Return JSON with keys title_en, description_en, city_en, region_en, seo_title_en (max 60 chars), seo_description_en (max 160 chars). Empty source field -> empty string." },
+          { role: "user", content: JSON.stringify(src) },
+        ],
+      }),
+    });
+    if (!r.ok) { console.error("translate failed", r.status, await r.text()); return null; }
+    const j = await r.json();
+    const out = JSON.parse(j?.choices?.[0]?.message?.content || "{}");
+    if (!out.title_en) return null;
+    const pick = (k: string, max?: number) => {
+      const v = typeof out[k] === "string" ? out[k].trim() : "";
+      return v ? (max ? v.slice(0, max) : v) : null;
+    };
+    return {
+      title_en: pick("title_en", 300), description_en: pick("description_en"),
+      city_en: pick("city_en", 300), region_en: pick("region_en", 300),
+      seo_title_en: pick("seo_title_en", 60), seo_description_en: pick("seo_description_en", 160),
+    } as any;
+  } catch (e) { console.error("translate error", e); return null; }
+}
+
 async function downloadAndStorePhoto(supabase: any, fileId: string, slugBase: string): Promise<string | null> {
   if (!LOVABLE_API_KEY || !TELEGRAM_API_KEY) return null;
   try {
@@ -407,6 +438,13 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+
+  const en = await translateToEnglish({
+    title: parsed.title || "", description: cleanedDescription || "",
+    city: extra.city || "", region: extra.region || "",
+    seo_title: seoNew.seo_title || "", seo_description: seoNew.seo_description || "",
+  });
+  if (en) await supabase.from("telegram_starts").update(en).eq("id", inserted.id);
 
   return new Response(JSON.stringify({ ok: true, id: inserted.id }), {
     headers: { ...corsHeaders, "Content-Type": "application/json" },

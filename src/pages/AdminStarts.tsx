@@ -197,6 +197,24 @@ const AdminStarts = () => {
       ...registrationAdminPayload(editing),
     };
 
+    if (!payload.title_en && payload.title) {
+      try {
+        const en = await translateStart({ data: {
+          title: payload.title, description: payload.description || "",
+          city: payload.city || "", region: payload.region || "",
+          seo_title: seoTitle, seo_description: seoDesc,
+        } });
+        payload.title_en = en.title_en;
+        payload.description_en = payload.description_en || en.description_en || null;
+        payload.city_en = payload.city_en || en.city_en || null;
+        payload.region_en = payload.region_en || en.region_en || null;
+        payload.seo_title_en = payload.seo_title_en || en.seo_title_en;
+        payload.seo_description_en = payload.seo_description_en || en.seo_description_en;
+      } catch {
+        toast.warning("Англійський переклад не вдався — старт збережено українською.");
+      }
+    }
+
     if (editing.slug) payload.slug = editing.slug.trim();
     const { error } = editing.id
       ? await supabase.from("telegram_starts").update(payload).eq("id", editing.id)
