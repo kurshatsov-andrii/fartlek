@@ -30,6 +30,11 @@ export const matchesCalendarScope = (location: string | null, scope: CalendarSco
 };
 export const calendarDistance = (distance: string | null | undefined, locale: string) =>
   distance?.trim() || (locale === "uk" ? "Не зазначено" : "Not specified");
+// Month filter options: newest season first, and inside a season from January.
+export const sortCalendarMonths = (months: Iterable<string>) =>
+  Array.from(new Set(months)).sort((a, b) =>
+    a.slice(0, 4) === b.slice(0, 4) ? a.localeCompare(b) : b.slice(0, 4).localeCompare(a.slice(0, 4))
+  );
 export const calendarDate = (iso: string, locale: string, monthOnly = false) =>
   new Date(`${iso.slice(0, monthOnly ? 7 : 10)}${monthOnly ? "-01" : ""}T12:00:00Z`).toLocaleDateString(locale, {
     timeZone: "Europe/Kyiv", month: "long", year: "numeric", ...(monthOnly ? {} : { day: "2-digit", weekday: "short" }),

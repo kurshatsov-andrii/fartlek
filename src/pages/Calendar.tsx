@@ -5,7 +5,7 @@ import { Link } from "@/lib/router-compat";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { calendarQueryOptions } from "@/lib/calendar-query";
-import { calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
+import { calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
 import { discoverySeo, type DiscoveryPath } from "@/lib/discovery-seo";
 import { Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowUpDown } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -108,7 +108,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const monthOptions = useMemo(() => {
     const set = new Set<string>();
     allRows.forEach((r) => set.add(r.event_date.slice(0, 7)));
-    return Array.from(set).sort((a, b) => (a === "2027" ? -1 : b === "2027" ? 1 : b.localeCompare(a)));
+    return sortCalendarMonths(set);
   }, [allRows]);
 
   // Years shown as quick filter chips: 2026 and 2027 are always offered,
