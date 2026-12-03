@@ -237,9 +237,9 @@ const ForOrganizers = () => {
                 ))}
               </ul>
               <div className="mt-6 flex flex-wrap gap-2 text-sm">
-                <Button asChild variant="outline" size="sm"><Link to="/calendar"><CalendarDays className="h-4 w-4" /> Календар</Link></Button>
-                <Button asChild variant="outline" size="sm"><Link to="/map"><MapPin className="h-4 w-4" /> Мапа</Link></Button>
-                <Button asChild variant="outline" size="sm"><Link to="/organizers"><Users className="h-4 w-4" /> Організатори</Link></Button>
+                <Button asChild variant="outline" size="sm"><Link to="/calendar"><CalendarDays className="h-4 w-4" /> {uk ? "Календар" : "Calendar"}</Link></Button>
+                <Button asChild variant="outline" size="sm"><Link to="/map"><MapPin className="h-4 w-4" /> {uk ? "Мапа" : "Map"}</Link></Button>
+                <Button asChild variant="outline" size="sm"><Link to="/organizers"><Users className="h-4 w-4" /> {uk ? "Організатори" : "Organizers"}</Link></Button>
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -247,8 +247,8 @@ const ForOrganizers = () => {
                 <div className="font-display text-lg font-bold">{uk ? "Живі приклади на платформі" : "Live examples on the platform"}</div>
                 <p className="mt-1 text-sm text-muted-foreground">{uk ? "Побачте, як виглядають події, створені тут" : "See how events created here look"}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Button asChild size="sm"><Link to="/">Події</Link></Button>
-                  <Button asChild size="sm" variant="outline"><Link to="/starts">Старти</Link></Button>
+                  <Button asChild size="sm"><Link to="/">{uk ? "Події" : "Events"}</Link></Button>
+                  <Button asChild size="sm" variant="outline"><Link to="/starts">{uk ? "Старти" : "Starts"}</Link></Button>
                 </div>
               </div>
               <div className="rounded-2xl border border-border bg-card p-5">

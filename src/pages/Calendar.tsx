@@ -101,7 +101,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
     ...r,
     title: r.title_en?.trim() || r.title,
     location: r.location_en?.trim() || (r.location ? translitCity(r.location).replace(/\boblast\b/gi, "oblast") : null),
-    distances: (r.distances ?? "").replace(/км/g, "km"),
+    distances: (r.distances ?? "").replace(/км/g, "km").replace(/естафета/gi, "relay").replace(/Соло/g, "Solo").replace(/Плавання/g, "Swim").replace(/вело(етап)?/g, "bike").replace(/біг/g, "run"),
     organizer_name: r.organizer_name ? (/[а-яіїєґ]/i.test(r.organizer_name) ? translitCity(r.organizer_name) : r.organizer_name) : r.organizer_name,
   } : r), [rows, scope, lang]);
 
