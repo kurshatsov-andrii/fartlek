@@ -2,12 +2,14 @@ import sisLogo from "@/assets/partners/sis.jpg.asset.json";
 import strahovkiLogo from "@/assets/partners/strahovki.jpg.asset.json";
 import fitlineLogo from "@/assets/partners/fitline.jpg.asset.json";
 import amazfitLogo from "@/assets/partners/amazfit-logo.jpg.asset.json";
+import protectorLogo from "@/assets/partners/protector.jpg.asset.json";
+import marathonerLogo from "@/assets/partners/marathoner.jpg.asset.json";
 import { SIS_PARTNER } from "@/lib/sis-partner";
 import { INSURANCE_PARTNER } from "@/lib/insurance-partner";
 
 type L = { uk: string; en: string };
 export type Partner = {
-  slug: "sis" | "strahovki" | "fitline" | "amazfit";
+  slug: "sis" | "strahovki" | "fitline" | "amazfit" | "protector" | "marathoner";
   name: L; tagline: L; short: L; about: L[];
   logo: string; url: string; promo?: L;
 };
@@ -54,6 +56,26 @@ export const PARTNERS: Partner[] = [
       { uk: "Смартгодинники Amazfit допомагають спортсменам стежити за тренуваннями, активністю та основними показниками фізичної форми.", en: "Amazfit smartwatches help athletes keep an eye on workouts, activity and the key measures of physical fitness." },
       { uk: "Обирайте годинник відповідно до своїх спортивних цілей та знайомтеся з лінійкою Amazfit.", en: "Choose a watch that fits your sporting goals and explore the Amazfit range." },
       { uk: "Amazfit × Фартлек — технології для нових спортивних досягнень!", en: "Amazfit × Fartlek — technology for new sporting achievements!" },
+    ],
+  },
+  {
+    slug: "protector", logo: protectorLogo.url, url: "https://protector.ua/",
+    name: { uk: "PROTECTOR®", en: "PROTECTOR®" },
+    tagline: { uk: "Спортивні шкарпетки та екіпірування", en: "Sports socks and kit" },
+    short: { uk: "Функціональні, компресійні та трекінгові шкарпетки, компресійні гольфи й гетри.", en: "Functional, compression and trekking socks, compression socks and gaiters." },
+    about: [
+      { uk: "На сайті PROTECTOR® представлено функціональні, компресійні та трекінгові шкарпетки, компресійні гольфи й гетри.", en: "The PROTECTOR® website offers functional, compression and trekking socks, compression socks and gaiters." },
+      { uk: "Бренд позиціонує себе як український виробник.", en: "The brand positions itself as a Ukrainian manufacturer." },
+    ],
+  },
+  {
+    slug: "marathoner", logo: marathonerLogo.url, url: "https://www.instagram.com/marathoner.shop/",
+    name: { uk: "MARATHONER", en: "MARATHONER" },
+    tagline: { uk: "Спортивне взуття та екіпірування", en: "Sports footwear and kit" },
+    short: { uk: "Спортивний магазин: взуття та екіпірування для бігу й тренувань.", en: "A sports shop: footwear and kit for running and training." },
+    about: [
+      { uk: "MARATHONER — спортивний магазин, де підбирають взуття та екіпірування для бігу, тренувань і змагань.", en: "MARATHONER is a sports shop where runners pick footwear and kit for running, training and races." },
+      { uk: "Новинки та асортимент магазин показує у своєму Instagram-профілі.", en: "The shop shows new items and its range on its Instagram profile." },
     ],
   },
 ];
