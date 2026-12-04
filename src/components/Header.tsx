@@ -110,6 +110,8 @@ export const Header = () => {
                 {isAdmin && (
                   <DropdownMenuItem asChild><Link to="/admin"><Shield className="h-4 w-4" />Адмін-панель</Link></DropdownMenuItem>
                 )}
+                <DropdownMenuItem asChild className="lg:hidden"><Link to="/organizers"><Users className="h-4 w-4" />{L("Організатори", "Organizers")}</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild className="lg:hidden"><Link to="/partners"><Heart className="h-4 w-4" />{L("Партнери", "Partners")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/clubs"><Users className="h-4 w-4" />{L("Клуби", "Clubs")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/blog"><BookOpen className="h-4 w-4" />{L("Блог", "Blog")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/tips"><BookOpen className="h-4 w-4" />{L("Поради", "Tips")}</Link></DropdownMenuItem>
