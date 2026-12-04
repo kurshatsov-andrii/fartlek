@@ -51,27 +51,27 @@ export const Header = () => {
           </span>
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3.5 gap-y-1 px-2 whitespace-nowrap lg:flex xl:gap-x-2.5 2xl:gap-x-4">
-          <a href="/#events" onClick={handleEventsClick} className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base cursor-pointer">{t.nav.events}</a>
-          <Link to="/starts" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Старти", "Starts")}</Link>
-          <Link to="/calendar" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Календар", "Calendar")}</Link>
-          <Link to="/map" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Мапа", "Map")}</Link>
-          <Link to="/clubs" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Клуби", "Clubs")}</Link>
-          <Link to="/organizers" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Організатори", "Organizers")}</Link>
-          <Link to="/blog" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Блог", "Blog")}</Link>
-          <Link to="/tips" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Поради", "Tips")}</Link>
-          <Link to="/features" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Можливості", "Features")}</Link>
-          <Link to="/about" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Про нас", "About")}</Link>
-          <Link to="/testimonials" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Відгуки", "Reviews")}</Link>
-          <Link to="/faq" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">FAQ</Link>
+        <nav className="nav-row hidden min-w-0 flex-1 flex-wrap items-center justify-center px-2 whitespace-nowrap lg:flex">
+          <a href="/#events" onClick={handleEventsClick} className="font-medium text-muted-foreground hover:text-foreground transition-base cursor-pointer">{t.nav.events}</a>
+          <Link to="/starts" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Старти", "Starts")}</Link>
+          <Link to="/calendar" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Календар", "Calendar")}</Link>
+          <Link to="/map" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Мапа", "Map")}</Link>
+          <Link to="/clubs" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Клуби", "Clubs")}</Link>
+          <Link to="/organizers" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Організатори", "Organizers")}</Link>
+          <Link to="/blog" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Блог", "Blog")}</Link>
+          <Link to="/tips" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Поради", "Tips")}</Link>
+          <Link to="/features" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Можливості", "Features")}</Link>
+          <Link to="/about" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Про нас", "About")}</Link>
+          <Link to="/testimonials" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Відгуки", "Reviews")}</Link>
+          <Link to="/faq" className="font-medium text-muted-foreground hover:text-foreground transition-base">FAQ</Link>
 
           {isOrganizer ? (
-            <Link to="/organizer" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.dashboard}</Link>
+            <Link to="/organizer" className="font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.dashboard}</Link>
           ) : (
-            <Link to="/for-organizers" className="text-[13px] xl:text-sm font-medium text-primary font-semibold hover:opacity-80 transition-base">{t.nav.organizer}</Link>
+            <Link to="/for-organizers" className="font-semibold text-primary hover:opacity-80 transition-base">{t.nav.organizer}</Link>
           )}
-          <Link to="/partners" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Партнери", "Partners")}</Link>
-          <Link to="/contacts" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.contacts}</Link>
+          <Link to="/partners" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Партнери", "Partners")}</Link>
+          <Link to="/contacts" className="font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.contacts}</Link>
         </nav>
 
         <nav className="flex lg:hidden min-w-0 flex-1 items-center justify-center gap-1.5 overflow-hidden text-xs sm:text-sm sm:gap-6 [&>a]:text-inherit">

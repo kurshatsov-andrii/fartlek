@@ -200,6 +200,13 @@
   max-width: 1400px;
 }
 
+/* Desktop header nav: keep every item on one line, text and gaps scale with the window */
+@utility nav-row {
+  font-size: clamp(11.5px, 0.9vw, 13px);
+  column-gap: clamp(4px, 0.6vw, 8.5px);
+  row-gap: 0.25rem;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
