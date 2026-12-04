@@ -1,12 +1,13 @@
 import sisLogo from "@/assets/partners/sis.jpg.asset.json";
 import strahovkiLogo from "@/assets/partners/strahovki.jpg.asset.json";
 import fitlineLogo from "@/assets/partners/fitline.jpg.asset.json";
+import amazfitLogo from "@/assets/partners/amazfit-logo.jpg.asset.json";
 import { SIS_PARTNER } from "@/lib/sis-partner";
 import { INSURANCE_PARTNER } from "@/lib/insurance-partner";
 
 type L = { uk: string; en: string };
 export type Partner = {
-  slug: "sis" | "strahovki" | "fitline";
+  slug: "sis" | "strahovki" | "fitline" | "amazfit";
   name: L; tagline: L; short: L; about: L[];
   logo: string; url: string; promo?: L;
 };
@@ -41,6 +42,19 @@ export const PARTNERS: Partner[] = [
     about: [
       { uk: "FitLine — продукти спортивного харчування для людей, які ведуть активний спосіб життя, тренуються та беруть участь у змаганнях.", en: "FitLine makes sports nutrition products for people who lead an active lifestyle, train and compete." },
       { uk: "Лінійка допомагає підтримувати енергію під час навантажень і відновлення після них.", en: "The range helps maintain energy during exercise and supports recovery afterwards." },
+    ],
+  },
+  {
+    slug: "amazfit", logo: amazfitLogo.url, url: "https://www.instagram.com/amazfit.ukraine/",
+    name: { uk: "AMAZFIT", en: "AMAZFIT" },
+    tagline: { uk: "Спортивні смартгодинники для бігу, плавання, велоспорту та триатлону", en: "Sports smartwatches for running, swimming, cycling and triathlon" },
+    short: { uk: "Смартгодинники для тренувань, активності та показників фізичної форми.", en: "Smartwatches for training, activity and fitness tracking." },
+    about: [
+      { uk: "Amazfit — технології для тих, хто любить спорт і рух. Біг, плавання, велосипед, триатлон: для кожного тренування важливо контролювати свої результати, відстежувати навантаження та аналізувати прогрес.", en: "Amazfit is technology for people who love sport and movement. Running, swimming, cycling, triathlon: in every session it matters to track your results, monitor the load and analyse your progress." },
+      { uk: "Смартгодинники Amazfit допомагають спортсменам стежити за тренуваннями, активністю та основними показниками фізичної форми.", en: "Amazfit smartwatches help athletes keep an eye on workouts, activity and the key measures of physical fitness." },
+      { uk: "Для кого Amazfit: 🏃 бігуни — контроль дистанції, темпу та тренувань; 🏊 плавці — відстеження плавальних тренувань; 🚴 велосипедисти — спортивні показники та активність; 🏅 триатлети — пристрої для різних видів спортивної активності.", en: "Who Amazfit is for: 🏃 runners — distance, pace and workout tracking; 🏊 swimmers — swim session tracking; 🚴 cyclists — sports metrics and activity; 🏅 triathletes — devices for several kinds of athletic activity." },
+      { uk: "Обирайте годинник відповідно до своїх спортивних цілей та знайомтеся з лінійкою Amazfit.", en: "Choose a watch that fits your sporting goals and explore the Amazfit range." },
+      { uk: "Amazfit × Фартлек — технології для нових спортивних досягнень!", en: "Amazfit × Fartlek — technology for new sporting achievements!" },
     ],
   },
 ];

@@ -131,3 +131,6 @@
 ## Features page refresh
 - [x] Add the new participant group «Спільнота, матеріали та цифри» with English site version, tips, blog, reviews, Fartlek in numbers, FAQ, video guide, runner survey and partner offers
 - [x] Add organizer cards for the «For organizers» landing page and the English event version, in both languages; verified both tabs in the browser with no page errors
+
+## Amazfit partner
+- [x] Add AMAZFIT as a fourth partner card with its own page, Ukrainian and English copy, and the owner's supplied logo; /partners and /partners/amazfit verified in both languages without page errors.
