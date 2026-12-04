@@ -10,7 +10,7 @@ import { INSURANCE_PARTNER } from "@/lib/insurance-partner";
 type L = { uk: string; en: string };
 export type Partner = {
   slug: "sis" | "strahovki" | "fitline" | "amazfit" | "protector" | "marathoner";
-  name: L; tagline: L; short: L; about: L[];
+  name: L; tagline: L; short: L; about: L[]; brands?: L[]; brandsAfter?: number;
   logo: string; url: string; promo?: L;
 };
 
@@ -64,18 +64,25 @@ export const PARTNERS: Partner[] = [
     tagline: { uk: "Спортивні шкарпетки та екіпірування", en: "Sports socks and kit" },
     short: { uk: "Функціональні, компресійні та трекінгові шкарпетки, компресійні гольфи й гетри.", en: "Functional, compression and trekking socks, compression socks and gaiters." },
     about: [
-      { uk: "На сайті PROTECTOR® представлено функціональні, компресійні та трекінгові шкарпетки, компресійні гольфи й гетри.", en: "The PROTECTOR® website offers functional, compression and trekking socks, compression socks and gaiters." },
-      { uk: "Бренд позиціонує себе як український виробник.", en: "The brand positions itself as a Ukrainian manufacturer." },
+      { uk: "PROTECTOR® — український бренд функціональних шкарпеток, компресійних гольфів та гетрів.", en: "PROTECTOR® is a Ukrainian brand of functional socks, compression socks and gaiters." },
+      { uk: "Для бігунів, велосипедистів, туристів і всіх, хто веде активний спосіб життя, комфорт ніг має велике значення. Правильно підібрані шкарпетки допомагають зменшити дискомфорт під час тривалих навантажень і зосередитися на русі.", en: "For runners, cyclists, hikers and everyone who lives an active lifestyle, foot comfort matters a lot. The right pair of socks helps reduce discomfort during long efforts and lets you focus on the movement." },
     ],
   },
   {
     slug: "marathoner", logo: marathonerLogo.url, url: "https://www.instagram.com/marathoner.shop/",
     name: { uk: "MARATHONER", en: "MARATHONER" },
     tagline: { uk: "Спортивне взуття та екіпірування", en: "Sports footwear and kit" },
-    short: { uk: "Спортивний магазин: взуття та екіпірування для бігу й тренувань.", en: "A sports shop: footwear and kit for running and training." },
+    short: { uk: "Кросівки для бігу, трейлу, тренувань та активного відпочинку від відомих світових брендів.", en: "Shoes for running, trail, training and active leisure from well-known world brands." },
     about: [
-      { uk: "MARATHONER — спортивний магазин, де підбирають взуття та екіпірування для бігу, тренувань і змагань.", en: "MARATHONER is a sports shop where runners pick footwear and kit for running, training and races." },
-      { uk: "Новинки та асортимент магазин показує у своєму Instagram-профілі.", en: "The shop shows new items and its range on its Instagram profile." },
+      { uk: "MARATHONER — магазин для тих, хто обирає біг, рух і спортивні досягнення! Правильно підібрані кросівки — важлива складова комфортних тренувань і спортивних досягнень. Для щоденного бігу, підготовки до марафону, трейлових забігів або занять спортом важливо обирати модель відповідно до своїх потреб.", en: "MARATHONER is a shop for those who choose running, movement and sporting achievements! The right running shoes are an important part of comfortable training and sporting results. For daily runs, marathon preparation, trail races or gym sessions, it matters to pick a model that fits your needs." },
+      { uk: "У магазині MARATHONER представлені кросівки від відомих світових брендів:", en: "The MARATHONER shop carries running shoes from well-known world brands:" },
+      { uk: "Обирайте кросівки для бігу, трейлу, тренувань та активного відпочинку.", en: "Choose shoes for running, trail, training and active leisure." },
+    ],
+    brandsAfter: 2,
+    brands: [
+      { uk: "ASICS", en: "ASICS" }, { uk: "Mizuno", en: "Mizuno" }, { uk: "HOKA", en: "HOKA" },
+      { uk: "Nike", en: "Nike" }, { uk: "Salomon", en: "Salomon" }, { uk: "Joma", en: "Joma" },
+      { uk: "Lonsdale", en: "Lonsdale" },
     ],
   },
 ];
