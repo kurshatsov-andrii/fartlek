@@ -2,15 +2,22 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import PartnerDetails from "@/pages/PartnerDetails";
 import { getPartner } from "@/lib/partners";
 import { pageHead } from "@/lib/route-head";
+import { getSeoOverride } from "@/lib/page-seo.functions";
 
 export const Route = createFileRoute("/partners/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const partner = getPartner(params.slug);
     if (!partner) throw notFound();
-    return partner;
+    const override = await getSeoOverride({ data: { path: `/partners/${params.slug}` } });
+    return { partner, override };
   },
   head: ({ loaderData, params }) => loaderData
-    ? pageHead({ title: `${loaderData.name.uk} — партнер Фартлек`, description: `${loaderData.tagline.uk}. ${loaderData.short.uk}`, path: `/partners/${params.slug}` })
+    ? pageHead({
+      title: `${loaderData.partner.name.uk} — партнер Фартлек`,
+      description: `${loaderData.partner.tagline.uk}. ${loaderData.partner.short.uk}`,
+      path: `/partners/${params.slug}`,
+      override: loaderData.override,
+    })
     : { meta: [{ title: "Партнер не знайдений" }, { name: "robots", content: "noindex" }] },
-  component: function PartnerRoute() { return <PartnerDetails partner={Route.useLoaderData()} />; },
+  component: function PartnerRoute() { return <PartnerDetails partner={Route.useLoaderData().partner} />; },
 });
