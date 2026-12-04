@@ -32,6 +32,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { EVENT_CATEGORIES, type EventCategory } from "@/lib/i18n";
 import { toast } from "sonner";
 import { translitCity } from "@/lib/translit-city";
+import { localizeDistances } from "@/lib/distances-lang";
 import { calendarLocation } from "@/lib/calendar-location";
 import { StartActions } from "@/components/StartActions";
 
@@ -101,7 +102,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
     ...r,
     title: r.title_en?.trim() || r.title,
     location: r.location_en?.trim() || (r.location ? translitCity(r.location).replace(/\boblast\b/gi, "oblast") : null),
-    distances: (r.distances ?? "").replace(/км/g, "km").replace(/естафета/gi, "relay").replace(/Соло/g, "Solo").replace(/Плавання/g, "Swim").replace(/вело(етап)?/g, "bike").replace(/біг/g, "run"),
+    distances: localizeDistances(r.distances, "en"),
     organizer_name: r.organizer_name ? (/[а-яіїєґ]/i.test(r.organizer_name) ? translitCity(r.organizer_name) : r.organizer_name) : r.organizer_name,
   } : r), [rows, scope, lang]);
 

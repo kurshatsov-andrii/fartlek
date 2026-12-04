@@ -1,4 +1,5 @@
 import { translitCity } from "@/lib/translit-city";
+import { localizeDistances } from "@/lib/distances-lang";
 import { useL } from "@/lib/use-l";
 import { useApp } from "@/contexts/AppContext";
 import { useEffect, useMemo, useState } from "react";
@@ -27,6 +28,7 @@ type Source = "event" | "start" | "calendar";
 interface MapItem {
   id: string;
   title: string;
+  titleEn: string | null;
   date: string | null;
   city: string;
   coords: [number, number];
@@ -42,10 +44,10 @@ interface CityGroup {
   items: MapItem[];
 }
 
-const SOURCE_LABEL: Record<Source, string> = {
-  event: "Подія на платформі",
-  start: "Старт",
-  calendar: "Календар",
+const SOURCE_LABEL: Record<Source, [string, string]> = {
+  event: ["Подія на платформі", "Platform event"],
+  start: ["Старт", "Race"],
+  calendar: ["Календар", "Calendar"],
 };
 
 const fmtDate = (d: string | null) => {
@@ -74,6 +76,8 @@ const EventsMap = () => {
   const L = useL();
   const { lang } = useApp();
   const cityName = (c: string) => (lang === "en" ? translitCity(c) : c);
+  const itemTitle = (i: MapItem) => (lang === "en" && i.titleEn?.trim() ? i.titleEn.trim() : i.title);
+  const sourceLabel = (s: Source) => SOURCE_LABEL[s][lang === "en" ? 1 : 0];
   const [items, setItems] = useState<MapItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<string | null>(null);
@@ -86,17 +90,17 @@ const EventsMap = () => {
       const [{ data: ev }, { data: starts }, { data: cal }] = await Promise.all([
         supabase
           .from("events")
-          .select("id, slug, title, event_date, location, distances(distance_km, is_active)")
+          .select("id, slug, title, title_en, event_date, location, distances(distance_km, is_active)")
           .eq("status", "published")
           .gte("event_date", todayIso),
         supabase
           .from("telegram_starts")
-          .select("id, slug, title, event_date, city, region, distances_km")
+          .select("id, slug, title, title_en, event_date, city, region, distances_km")
           .eq("status", "published")
           .or(`event_date.gte.${todayIso},registration_open_until.gte.${todayIso}`),
         supabase
           .from("calendar_events" as any)
-          .select("id, title, event_date, location, distances, url")
+          .select("id, title, title_en, event_date, location, distances, url")
           .gte("event_date", todayIso),
       ]);
 
@@ -109,6 +113,7 @@ const EventsMap = () => {
         acc.push({
           id: `e-${e.id}`,
           title: e.title,
+          titleEn: e.title_en ?? null,
           date: e.event_date,
           city: prettyCity(city),
           coords,
@@ -129,6 +134,7 @@ const EventsMap = () => {
         acc.push({
           id: `s-${s.id}`,
           title: s.title || "Без назви",
+          titleEn: s.title_en ?? null,
           date: s.event_date,
           city: prettyCity(city),
           coords,
@@ -149,6 +155,7 @@ const EventsMap = () => {
         acc.push({
           id: `c-${c.id}`,
           title: c.title,
+          titleEn: c.title_en ?? null,
           date: c.event_date,
           city: prettyCity(city),
           coords,
@@ -262,11 +269,11 @@ const EventsMap = () => {
                       <div key={i.id} className="rounded-lg border border-border p-3">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground mb-1">
                           {i.date && <span className="inline-flex items-center gap-1"><CalendarIcon className="h-3.5 w-3.5" />{fmtDate(i.date)}</span>}
-                          <span className="px-1.5 py-0.5 rounded bg-muted">{SOURCE_LABEL[i.source]}</span>
+                          <span className="px-1.5 py-0.5 rounded bg-muted">{sourceLabel(i.source)}</span>
                         </div>
-                        <h3 className="font-semibold leading-snug mb-1">{i.title}</h3>
+                        <h3 className="font-semibold leading-snug mb-1">{itemTitle(i)}</h3>
                         <StartActions source={i.source} id={i.id.slice(2)} />
-                        {i.distances && <p className="text-xs text-muted-foreground mb-2">{i.distances}</p>}
+                        {i.distances && <p className="text-xs text-muted-foreground mb-2">{localizeDistances(i.distances, lang)}</p>}
                         {i.href && (
                           i.external ? (
                             <Button asChild size="sm" variant="secondary" className="w-full">
