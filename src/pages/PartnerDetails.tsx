@@ -14,8 +14,8 @@ export default function PartnerDetails({ partner: p }: { partner: Partner }) {
       <main className="container py-10">
         <Link to="/partners" className="text-sm text-muted-foreground hover:text-foreground">{k === "uk" ? "← Усі партнери" : "← All partners"}</Link>
         <div className="mt-6 grid gap-8 md:grid-cols-[280px_1fr] items-start">
-          <div className="rounded-xl border border-border bg-card overflow-hidden aspect-[3/2]">
-            <img src={p.logo} alt={p.name[k]} className="h-full w-full object-contain" />
+          <div className="rounded-xl border border-border bg-card overflow-hidden aspect-square">
+            <img src={p.logo} alt={p.name[k]} className="h-full w-full object-cover" />
           </div>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold mb-2">{p.name[k]}</h1>

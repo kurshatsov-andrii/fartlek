@@ -16,8 +16,8 @@ export default function Partners() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PARTNERS.map((p) => (
             <article key={p.slug} className="rounded-xl border border-border bg-card p-6 flex flex-col">
-              <Link to="/partners/$slug" params={{ slug: p.slug }} className="block rounded-lg bg-background overflow-hidden mb-4 aspect-[3/2]">
-                <img src={p.logo} alt={p.name[k]} className="h-full w-full object-contain" loading="lazy" />
+              <Link to="/partners/$slug" params={{ slug: p.slug }} className="block rounded-lg bg-background overflow-hidden mb-4 aspect-square">
+                <img src={p.logo} alt={p.name[k]} className="h-full w-full object-cover" loading="lazy" />
               </Link>
               <h2 className="text-xl font-semibold mb-1">
                 <Link to="/partners/$slug" params={{ slug: p.slug }} className="hover:text-primary transition-base">{p.name[k]}</Link>
