@@ -70,6 +70,7 @@ export const Header = () => {
           ) : (
             <Link to="/for-organizers" className="text-[13px] xl:text-sm font-medium text-primary font-semibold hover:opacity-80 transition-base">{t.nav.organizer}</Link>
           )}
+          <Link to="/partners" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{L("Партнери", "Partners")}</Link>
           <Link to="/contacts" className="text-[13px] xl:text-sm font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.contacts}</Link>
         </nav>
 
@@ -147,6 +148,7 @@ export const Header = () => {
                   <DropdownMenuItem asChild><Link to="/testimonials"><Star className="h-4 w-4" />{L("Відгуки", "Reviews")}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/faq"><HelpCircle className="h-4 w-4" />FAQ</Link></DropdownMenuItem>
 
+                  <DropdownMenuItem asChild><Link to="/partners"><Heart className="h-4 w-4" />{L("Партнери", "Partners")}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/contacts"><Mail className="h-4 w-4" />{t.nav.contacts}</Link></DropdownMenuItem>
 
                 </DropdownMenuContent>

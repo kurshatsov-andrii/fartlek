@@ -66,6 +66,8 @@ import { Route as OrganizerIndexRouteImport } from './routes/organizer/index'
 import { Route as OrganizersIndexRouteImport } from './routes/organizers/index'
 import { Route as OrganizersSlugRouteImport } from './routes/organizers/$slug'
 import { Route as OrganizersEditRouteImport } from './routes/organizers/edit'
+import { Route as PartnersIndexRouteImport } from './routes/partners/index'
+import { Route as PartnersSlugRouteImport } from './routes/partners/$slug'
 import { Route as PaymentFailIndexRouteImport } from './routes/payment-fail/index'
 import { Route as PaymentSuccessIndexRouteImport } from './routes/payment-success/index'
 import { Route as PaymentFailRouteImport } from './routes/payment/fail'
@@ -375,6 +377,16 @@ const OrganizersEditRoute = OrganizersEditRouteImport.update({
   path: '/organizers/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnersIndexRoute = PartnersIndexRouteImport.update({
+  id: '/partners/',
+  path: '/partners/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersSlugRoute = PartnersSlugRouteImport.update({
+  id: '/partners/$slug',
+  path: '/partners/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaymentFailIndexRoute = PaymentFailIndexRouteImport.update({
   id: '/payment-fail/',
   path: '/payment-fail/',
@@ -547,6 +559,7 @@ export interface FileRoutesByFullPath {
   '/event/$id': typeof EventIdRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/payment/fail': typeof PaymentFailRoute
   '/payment/success': typeof PaymentSuccessRoute
   '/starts/$slug': typeof StartsSlugRoute
@@ -559,6 +572,7 @@ export interface FileRoutesByFullPath {
   '/clubs/': typeof ClubsIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/organizers/': typeof OrganizersIndexRoute
+  '/partners/': typeof PartnersIndexRoute
   '/payment-fail/': typeof PaymentFailIndexRoute
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
@@ -629,6 +643,7 @@ export interface FileRoutesByTo {
   '/event/$id': typeof EventIdRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/payment/fail': typeof PaymentFailRoute
   '/payment/success': typeof PaymentSuccessRoute
   '/starts/$slug': typeof StartsSlugRoute
@@ -641,6 +656,7 @@ export interface FileRoutesByTo {
   '/clubs': typeof ClubsIndexRoute
   '/organizer': typeof OrganizerIndexRoute
   '/organizers': typeof OrganizersIndexRoute
+  '/partners': typeof PartnersIndexRoute
   '/payment-fail': typeof PaymentFailIndexRoute
   '/payment-success': typeof PaymentSuccessIndexRoute
   '/starts': typeof StartsIndexRoute
@@ -712,6 +728,7 @@ export interface FileRoutesById {
   '/event/$id': typeof EventIdRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/payment/fail': typeof PaymentFailRoute
   '/payment/success': typeof PaymentSuccessRoute
   '/starts/$slug': typeof StartsSlugRoute
@@ -724,6 +741,7 @@ export interface FileRoutesById {
   '/clubs/': typeof ClubsIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/organizers/': typeof OrganizersIndexRoute
+  '/partners/': typeof PartnersIndexRoute
   '/payment-fail/': typeof PaymentFailIndexRoute
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
@@ -796,6 +814,7 @@ export interface FileRouteTypes {
     | '/event/$id'
     | '/organizers/$slug'
     | '/organizers/edit'
+    | '/partners/$slug'
     | '/payment/fail'
     | '/payment/success'
     | '/starts/$slug'
@@ -808,6 +827,7 @@ export interface FileRouteTypes {
     | '/clubs/'
     | '/organizer/'
     | '/organizers/'
+    | '/partners/'
     | '/payment-fail/'
     | '/payment-success/'
     | '/starts/'
@@ -878,6 +898,7 @@ export interface FileRouteTypes {
     | '/event/$id'
     | '/organizers/$slug'
     | '/organizers/edit'
+    | '/partners/$slug'
     | '/payment/fail'
     | '/payment/success'
     | '/starts/$slug'
@@ -890,6 +911,7 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/organizer'
     | '/organizers'
+    | '/partners'
     | '/payment-fail'
     | '/payment-success'
     | '/starts'
@@ -960,6 +982,7 @@ export interface FileRouteTypes {
     | '/event/$id'
     | '/organizers/$slug'
     | '/organizers/edit'
+    | '/partners/$slug'
     | '/payment/fail'
     | '/payment/success'
     | '/starts/$slug'
@@ -972,6 +995,7 @@ export interface FileRouteTypes {
     | '/clubs/'
     | '/organizer/'
     | '/organizers/'
+    | '/partners/'
     | '/payment-fail/'
     | '/payment-success/'
     | '/starts/'
@@ -1043,6 +1067,7 @@ export interface RootRouteChildren {
   EventIdRoute: typeof EventIdRoute
   OrganizersSlugRoute: typeof OrganizersSlugRoute
   OrganizersEditRoute: typeof OrganizersEditRoute
+  PartnersSlugRoute: typeof PartnersSlugRoute
   PaymentFailRoute: typeof PaymentFailRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   StartsSlugRoute: typeof StartsSlugRoute
@@ -1055,6 +1080,7 @@ export interface RootRouteChildren {
   ClubsIndexRoute: typeof ClubsIndexRoute
   OrganizerIndexRoute: typeof OrganizerIndexRoute
   OrganizersIndexRoute: typeof OrganizersIndexRoute
+  PartnersIndexRoute: typeof PartnersIndexRoute
   PaymentFailIndexRoute: typeof PaymentFailIndexRoute
   PaymentSuccessIndexRoute: typeof PaymentSuccessIndexRoute
   StartsIndexRoute: typeof StartsIndexRoute
@@ -1476,6 +1502,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrganizersEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partners/': {
+      id: '/partners/'
+      path: '/partners'
+      fullPath: '/partners/'
+      preLoaderRoute: typeof PartnersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners/$slug': {
+      id: '/partners/$slug'
+      path: '/partners/$slug'
+      fullPath: '/partners/$slug'
+      preLoaderRoute: typeof PartnersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/payment-fail/': {
       id: '/payment-fail/'
       path: '/payment-fail'
@@ -1691,6 +1731,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventIdRoute: EventIdRoute,
   OrganizersSlugRoute: OrganizersSlugRoute,
   OrganizersEditRoute: OrganizersEditRoute,
+  PartnersSlugRoute: PartnersSlugRoute,
   PaymentFailRoute: PaymentFailRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   StartsSlugRoute: StartsSlugRoute,
@@ -1703,6 +1744,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsIndexRoute: ClubsIndexRoute,
   OrganizerIndexRoute: OrganizerIndexRoute,
   OrganizersIndexRoute: OrganizersIndexRoute,
+  PartnersIndexRoute: PartnersIndexRoute,
   PaymentFailIndexRoute: PaymentFailIndexRoute,
   PaymentSuccessIndexRoute: PaymentSuccessIndexRoute,
   StartsIndexRoute: StartsIndexRoute,
