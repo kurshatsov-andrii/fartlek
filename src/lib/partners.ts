@@ -2,7 +2,7 @@ import sisLogo from "@/assets/partners/sis.jpg.asset.json";
 import strahovkiLogo from "@/assets/partners/strahovki.jpg.asset.json";
 import fitlineLogo from "@/assets/partners/fitline.jpg.asset.json";
 import amazfitLogo from "@/assets/partners/amazfit-logo.jpg.asset.json";
-import protectorLogo from "@/assets/partners/protector.jpg.asset.json";
+import protectorLogo from "@/assets/partners/protector-v2.jpg.asset.json";
 import marathonerLogo from "@/assets/partners/marathoner.jpg.asset.json";
 import { SIS_PARTNER } from "@/lib/sis-partner";
 import { INSURANCE_PARTNER } from "@/lib/insurance-partner";
