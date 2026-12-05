@@ -1366,6 +1366,34 @@ export type Database = {
         }
         Relationships: []
       }
+      partners: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          position: number
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number

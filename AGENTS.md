@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Store partner content in public.partners; public SSR reads use a publishable client and writes require the administrator role plus RLS, so edited cards, details and SEO share durable data. Keep existing partner slugs stable and upload logos to the admin-protected partners folder in event-images.
+
 - Translate blog/tip source fields through the shared administrator-only article translator before saving new, changed or untranslated content; save both languages together and preserve the form on failure.
 
 - Deliver public storage posters through the managed image transformer with responsive widths and a tiny backdrop; keep original URLs unchanged and fall back to them on delivery errors so poster content remains available.

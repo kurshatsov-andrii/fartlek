@@ -1,5 +1,11 @@
 # Roadmap
 
+## Administrator partner editor
+- [x] Move the six existing partners to durable storage and connect public pages without changing their content or SEO overrides; public desktop/mobile pages, logos and guest access verified.
+- [x] Add an administrator-only editor for partner details, bilingual text, logos and links; use the existing admin-protected image storage because new public buckets are blocked by workspace policy.
+- [x] Run adding/editing, failure-preservation and permission regression tests (13 passed); build OK.
+- [ ] Verify adding/editing through the signed-in UI — test-account creation was refused by an existing account constraint; no existing user's account was changed.
+
 ## Automatic article translations
 - [x] Translate the requested Fartlek Run 6 blog post and Run Kharkiv tip; both language switches verified in the browser without page errors.
 - [x] Automatically translate new, changed and untranslated blog posts and tips on save; preserve originals and form on failure; 9 regression tests passed.

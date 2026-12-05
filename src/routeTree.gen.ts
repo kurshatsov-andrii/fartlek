@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -77,6 +78,7 @@ import { Route as StartsSlugRouteImport } from './routes/starts/$slug'
 import { Route as StravaCallbackRouteImport } from './routes/strava/callback'
 import { Route as TicketIdRouteImport } from './routes/ticket/$id'
 import { Route as TipsIndexRouteImport } from './routes/tips/index'
+import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin/partners'
 import { Route as EventsIdIndexRouteImport } from './routes/events/$id/index'
 import { Route as EventsIdParticipantsRouteImport } from './routes/events/$id/participants'
 import { Route as EventsIdResultsRouteImport } from './routes/events/$id/results'
@@ -95,6 +97,10 @@ import { Route as OrganizerEventsIdPromoCodesRouteImport } from './routes/organi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -432,6 +438,12 @@ const TipsIndexRoute = TipsIndexRouteImport.update({
   path: '/tips/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminPartnersRoute =
+  AuthenticatedAdminPartnersRouteImport.update({
+    id: '/admin/partners',
+    path: '/admin/partners',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const EventsIdIndexRoute = EventsIdIndexRouteImport.update({
   id: '/events/$id/',
   path: '/events/$id/',
@@ -577,6 +589,7 @@ export interface FileRoutesByFullPath {
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
   '/tips/': typeof TipsIndexRoute
+  '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
   '/organizer/events/new': typeof OrganizerEventsNewRoute
@@ -661,6 +674,7 @@ export interface FileRoutesByTo {
   '/payment-success': typeof PaymentSuccessIndexRoute
   '/starts': typeof StartsIndexRoute
   '/tips': typeof TipsIndexRoute
+  '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
   '/organizer/events/new': typeof OrganizerEventsNewRoute
@@ -679,6 +693,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/compare': typeof CompareRoute
@@ -746,6 +761,7 @@ export interface FileRoutesById {
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
   '/tips/': typeof TipsIndexRoute
+  '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
   '/organizer/events/new': typeof OrganizerEventsNewRoute
@@ -832,6 +848,7 @@ export interface FileRouteTypes {
     | '/payment-success/'
     | '/starts/'
     | '/tips/'
+    | '/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
     | '/organizer/events/new'
@@ -916,6 +933,7 @@ export interface FileRouteTypes {
     | '/payment-success'
     | '/starts'
     | '/tips'
+    | '/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
     | '/organizer/events/new'
@@ -933,6 +951,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/auth'
     | '/compare'
@@ -1000,6 +1019,7 @@ export interface FileRouteTypes {
     | '/payment-success/'
     | '/starts/'
     | '/tips/'
+    | '/_authenticated/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
     | '/organizer/events/new'
@@ -1018,6 +1038,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   CompareRoute: typeof CompareRoute
@@ -1108,6 +1129,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -1579,6 +1607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TipsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/partners': {
+      id: '/_authenticated/admin/partners'
+      path: '/admin/partners'
+      fullPath: '/admin/partners'
+      preLoaderRoute: typeof AuthenticatedAdminPartnersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/events/$id/': {
       id: '/events/$id/'
       path: '/events/$id'
@@ -1680,8 +1715,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminPartnersRoute: typeof AuthenticatedAdminPartnersRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminPartnersRoute: AuthenticatedAdminPartnersRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   CompareRoute: CompareRoute,
