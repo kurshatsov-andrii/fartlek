@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarDate, calendarDistance, matchesCalendarScope, sortCalendarMonths } from "./calendar-discovery";
+import { calendarCity, calendarCityKey, calendarCityOptions, calendarDate, calendarDistance, matchesCalendarScope, sortCalendarMonths } from "./calendar-discovery";
 
 describe("calendar discovery", () => {
   it("does not turn an unknown distance into a free-distance race", () => {
@@ -27,5 +27,41 @@ describe("calendar discovery", () => {
     expect(matchesCalendarScope("Харків, Саржин Яр", "vinnytsia")).toBe(false);
     expect(matchesCalendarScope("Бішкін", "vinnytsia", 'Джерело: афіша «Календар стартів Харкова 2027»')).toBe(false);
     expect(matchesCalendarScope(null, "vinnytsia")).toBe(false);
+  });
+  it("takes the settlement out of a free-text location", () => {
+    expect(calendarCity("Кривий Ріг, Дніпропетровська")).toBe("Кривий Ріг");
+    expect(calendarCity("с. Пилипець, Міжгірський р-н")).toBe("Пилипець");
+    expect(calendarCity("Мала Річка, Львівська область")).toBe("Мала Річка");
+    expect(calendarCity("Одеса")).toBe("Одеса");
+  });
+  it("prefers the named town over the region it sits in", () => {
+    expect(calendarCity("Львівська обл. м. Пустомити 'Озерний край '")).toBe("Пустомити");
+    expect(calendarCity("Львівська обл. м.Пустомити 'Озерний край '")).toBe("Пустомити");
+    expect(calendarCity("На околиці міста Суми")).toBe("Суми");
+  });
+  it("falls back to a known city when the first phrase names a venue", () => {
+    expect(calendarCity("стадіон “Динамо”, Львів")).toBe("Львів");
+  });
+  it("does not invent a city for a worldwide or missing location", () => {
+    expect(calendarCity("По всій Україні")).toBeNull();
+    expect(calendarCity(null)).toBeNull();
+  });
+  it("treats both apostrophes as the same city", () => {
+    expect(calendarCityKey(calendarCity("Кам’янець-Подільський, Хмельницька область")))
+      .toBe(calendarCityKey(calendarCity("Кам'янець-Подільський, Хмельницька")));
+  });
+  it("lists city filter options from the calendar records, most frequent first", () => {
+    const options = calendarCityOptions([
+      { city: calendarCity("Кривий Ріг, Дніпропетровська") },
+      { city: calendarCity("Кривий Ріг") },
+      { city: calendarCity("Одеса") },
+      { city: null },
+    ], "uk");
+    expect(options.map((o) => o.label)).toEqual(["Кривий Ріг", "Одеса"]);
+    expect(options[0]?.count).toBe(2);
+  });
+  it("shows city filter options transliterated in English", () => {
+    const options = calendarCityOptions([{ city: calendarCity("Київ, ВДНГ") }], "en");
+    expect(options[0]?.label).toBe("Kyiv");
   });
 });

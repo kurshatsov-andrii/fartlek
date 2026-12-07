@@ -5,7 +5,7 @@ import { Link } from "@/lib/router-compat";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { calendarQueryOptions } from "@/lib/calendar-query";
-import { calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
+import { calendarCity, calendarCityKey, calendarCityOptions, calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
 import { discoverySeo, type DiscoveryPath } from "@/lib/discovery-seo";
 import { Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowUpDown } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -36,7 +36,7 @@ import { localizeDistances } from "@/lib/distances-lang";
 import { calendarLocation } from "@/lib/calendar-location";
 import { StartActions } from "@/components/StartActions";
 
-type Row = CalendarRow;
+type Row = CalendarRow & { city: string | null };
 
 // Returns internal path if the URL points to this same site, otherwise null
 const internalPath = (url: string): string | null => {
@@ -90,6 +90,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState<string>("all");
   const [monthFilter, setMonthFilter] = useState<string>("all");
+  const [cityFilter, setCityFilter] = useState<string>("all");
   const yearFilter = params.year ?? "2027";
   const setYearFilter = (year: string) => navigate({ to: path, search: { year } });
   const [sortBy, setSortBy] = useState<"date_asc" | "date_desc" | "title_asc" | "location_asc">("date_asc");
@@ -98,13 +99,17 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const [busy, setBusy] = useState(false);
 
   const load = () => queryClient.invalidateQueries({ queryKey: calendarQueryOptions.queryKey });
-  const allRows = useMemo(() => rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)).map((r) => lang === "en" ? {
-    ...r,
-    title: r.title_en?.trim() || r.title,
-    location: r.location_en?.trim() || (r.location ? translitCity(r.location).replace(/\boblast\b/gi, "oblast") : null),
-    distances: localizeDistances(r.distances, "en"),
-    organizer_name: r.organizer_name ? (/[а-яіїєґ]/i.test(r.organizer_name) ? translitCity(r.organizer_name) : r.organizer_name) : r.organizer_name,
-  } : r), [rows, scope, lang]);
+  const allRows = useMemo(() => rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)).map((r) => {
+    const city = calendarCity(r.location);
+    return lang === "en" ? {
+      ...r,
+      city,
+      title: r.title_en?.trim() || r.title,
+      location: r.location_en?.trim() || (r.location ? translitCity(r.location).replace(/\boblast\b/gi, "oblast") : null),
+      distances: localizeDistances(r.distances, "en"),
+      organizer_name: r.organizer_name ? (/[а-яіїєґ]/i.test(r.organizer_name) ? translitCity(r.organizer_name) : r.organizer_name) : r.organizer_name,
+    } : { ...r, city };
+  }), [rows, scope, lang]);
 
   const monthOptions = useMemo(() => {
     const set = new Set<string>();
@@ -132,12 +137,26 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
     return monthOptions.filter((m) => m.startsWith(effectiveYearFilter));
   }, [monthOptions, effectiveYearFilter]);
 
+  // City options come from the calendar records themselves, so the list always
+  // matches what is actually published for the selected season.
+  const cityOptions = useMemo(() => calendarCityOptions(
+    effectiveYearFilter === "all" ? allRows : allRows.filter((r) => r.event_date.startsWith(effectiveYearFilter)),
+    lang,
+  ), [allRows, effectiveYearFilter, lang]);
+
+  // A city picked in one season drops out with it instead of leaving an empty table.
+  const effectiveCityFilter = useMemo(
+    () => (cityOptions.some((c) => c.value === cityFilter) ? cityFilter : "all"),
+    [cityOptions, cityFilter],
+  );
+
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
     const list = allRows.filter((r) => {
       if (catFilter !== "all" && r.category !== catFilter) return false;
       if (effectiveYearFilter !== "all" && !r.event_date.startsWith(effectiveYearFilter)) return false;
       if (monthFilter !== "all" && !r.event_date.startsWith(monthFilter)) return false;
+      if (effectiveCityFilter !== "all" && calendarCityKey(r.city) !== effectiveCityFilter) return false;
       if (s && ![r.title, r.location ?? "", r.organizer_name ?? "", r.distances]
         .some((v) => v.toLowerCase().includes(s))) return false;
       return true;
@@ -151,7 +170,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
       }
     });
     return list;
-  }, [allRows, search, catFilter, effectiveYearFilter, monthFilter, sortBy, lang]);
+  }, [allRows, search, catFilter, effectiveYearFilter, monthFilter, effectiveCityFilter, sortBy, lang]);
 
   const grouped = useMemo(() => {
     const map = new Map<string, Row[]>();
@@ -499,6 +518,17 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
               })}
             </SelectContent>
           </Select>
+          {cityOptions.length > 1 && (
+            <Select value={effectiveCityFilter} onValueChange={setCityFilter}>
+              <SelectTrigger><SelectValue placeholder={lang === "uk" ? "Місто" : "City"} /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{lang === "uk" ? "Усі міста" : "All cities"}</SelectItem>
+                {cityOptions.map((c) => (
+                  <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as any)}>
             <SelectTrigger>
               <ArrowUpDown className="h-4 w-4 mr-2" />

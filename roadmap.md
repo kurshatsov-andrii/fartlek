@@ -1,5 +1,9 @@
 # Roadmap
 
+## Calendar city filter
+- [x] Add a city dropdown to the calendar built from the locations the records themselves carry, in both languages; 17 module tests and the full 147-test suite passed.
+- [x] Verified in the browser: 29 cities listed, "Кривий Ріг" narrows 12 rows to only Kryvyi Rih starts, city + month combine, English shows transliterated names, no page errors.
+
 ## Administrator partner editor
 - [x] Move the six existing partners to durable storage and connect public pages without changing their content or SEO overrides; public desktop/mobile pages, logos and guest access verified.
 - [x] Add an administrator-only editor for partner details, bilingual text, logos and links; use the existing admin-protected image storage because new public buckets are blocked by workspace policy.
