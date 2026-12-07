@@ -1,5 +1,6 @@
 import { detectCity } from "@/lib/start-filters";
 import { translitCity } from "@/lib/translit-city";
+import { UA_CITY_COORDS, normalizeCityKey } from "@/lib/uaCities";
 
 export type CalendarScope = "ukraine" | "kharkiv" | "vinnytsia" | "uzhhorod" | "drohobych" | "lviv" | "varash" | "ivano-frankivsk" | "kyiv" | "zhytomyr" | "odesa" | "pustomyty" | "khust" | "kryvyi-rih";
 export const CITY_CALENDARS: { scope: Exclude<CalendarScope, "ukraine">; uk: string; ukGen: string; en: string }[] = [
@@ -64,23 +65,68 @@ const cleanCity = (value: string) => normalizeText(value)
   .replace(/[;,.]+$/, "")
   .trim();
 
+// Settlements that sit next to a bigger city: their starts belong to that city's list.
+// Keyed by the normalised settlement name, so "Вишгород" and "вишгород" match alike.
+const CITY_SATELLITES: Record<string, string> = {
+  "вишгород": "Київ",
+  "бровари": "Київ",
+  "ірпінь": "Київ",
+  "буча": "Київ",
+  "обухів": "Київ",
+  "васильків": "Київ",
+  "бориспіль": "Київ",
+  "боярка": "Київ",
+  "витачів": "Київ",
+  "козин": "Київ",
+  "чабани": "Київ",
+  "гатне": "Київ",
+  "софіївська борщагівка": "Київ",
+  "нові петрівці": "Київ",
+  "крюковщина": "Київ",
+  "білогородка": "Київ",
+  "юрівка": "Київ",
+  "велика димерка": "Київ",
+  "глевача": "Київ",
+  "мрин": "Київ",
+  "грибовичі": "Київ",
+  "вита-поштова": "Київ",
+  "вита-почтова": "Київ",
+  "хотів": "Київ",
+};
+
+const withSatellite = (city: string) => CITY_SATELLITES[normalizeCityKey(city)] ?? city;
+
+// A place name is made of letters, apostrophes, spaces and hyphens; anything else
+// is a broken record, not a city.
+const LOOKS_LIKE_PLACE = /^[A-Za-zА-Яа-яЁёЇїІіЄєҐґ'’\-.\s]{2,40}$/;
+
+const isKnownCity = (value: string) => Boolean(UA_CITY_COORDS[normalizeCityKey(value)]);
+
 /** Free-text calendar location → the settlement it names, or null when none is recognisable. */
 export const calendarCity = (location: string | null | undefined): string | null => {
   if (!location) return null;
   const text = normalizeText(location);
   if (!text || NOT_A_CITY.test(text)) return null;
 
+  // The first phrase that names a settlement we know wins, so a stray word in front of
+  // it cannot become a city: "старт під Києвом, Київ, Київська" → Київ.
+  const segments = text.split(",").map(cleanCity).filter(Boolean);
+  const known = segments.find(isKnownCity);
+  if (known) return withSatellite(known);
+
   // "Львівська обл. м. Пустомити" / "На околиці міста Суми" — the named town wins over the region.
   const named = text.match(/(?:^|[\s,(])(?:м\.\s*|місто\s+|міста\s+|міст\s+)([^\s,.(]{2,})/iu);
-  if (named) return cleanCity(named[1] ?? "") || null;
+  const namedCity = named ? cleanCity(named[1] ?? "") : "";
+  if (namedCity && LOOKS_LIKE_PLACE.test(namedCity)) return withSatellite(namedCity);
 
-  const first = cleanCity(text.split(",")[0] ?? "");
+  const first = segments[0] ?? "";
   if (first && !NOT_A_CITY.test(first)) {
-    const known = detectCity(text);
-    if (VENUE.test(first) && known) return known;
-    return first;
+    const detected = detectCity(text);
+    if (VENUE.test(first) && detected) return withSatellite(detected);
+    return LOOKS_LIKE_PLACE.test(first) ? withSatellite(first) : null;
   }
-  return detectCity(text);
+  const detected = detectCity(text);
+  return detected ? withSatellite(detected) : null;
 };
 
 /** Stable key for a city name: same settlement, any apostrophe or letter case. */

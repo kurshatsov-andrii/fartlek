@@ -64,4 +64,24 @@ describe("calendar discovery", () => {
     const options = calendarCityOptions([{ city: calendarCity("Київ, ВДНГ") }], "en");
     expect(options[0]?.label).toBe("Kyiv");
   });
+  it("names the city instead of the words around it", () => {
+    expect(calendarCity("старт під Києвом, Київ, Київська")).toBe("Київ");
+  });
+  it("keeps a person's name out of the city list", () => {
+    expect(calendarCity("Вінниця, Вінницька, Центральний міський парк ім. М. Леонтовича, площа перед ККЗ «Райдуга»"))
+      .toBe("Вінниця");
+  });
+  it("counts a start under Kyiv as Kyiv", () => {
+    expect(calendarCity("Вишгород, Київська область")).toBe("Київ");
+    expect(calendarCity("с. Козин, Київська обл.")).toBe("Київ");
+    expect(calendarCity("Бровари")).toBe("Київ");
+    expect(calendarCityOptions([{ city: calendarCity("Вишгород, Київська область") }], "uk").map((o) => o.label))
+      .toEqual(["Київ"]);
+  });
+  it("keeps a town that is not a Kyiv suburb on its own", () => {
+    expect(calendarCity("Біла Церква, вхід в парк «Олександрія»")).toBe("Біла Церква");
+  });
+  it("does not turn a broken record into a city", () => {
+    expect(calendarCity("<h1>10000000000000</div>````--")).toBeNull();
+  });
 });
