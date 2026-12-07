@@ -1,5 +1,9 @@
 # Roadmap
 
+## Triton Events Odesa 2027
+- [x] Add four multisport stages and their separate running starts on January 17, February 14, March 14 and May 9, preserving all supplied leg distances and the paired final relay.
+- [x] Verified eight real records, exact dates, distances and translated labels in national/Odesa calendars and the Odesa map panel in both languages; no page errors, build OK.
+
 ## Calendar organizer filter
 - [x] Add alphabetically sorted organizer options from published calendar records, combined with the existing filters in both languages.
 - [x] Verified Running Atmosphere (12 starts), combined city/month selection (1 start), preserved selection in English, Khust-specific options and mobile Tvoia Pryhoda (6 starts) without overflow or page errors; 26 calendar regression tests passed, build OK.
