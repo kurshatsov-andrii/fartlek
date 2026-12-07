@@ -160,6 +160,8 @@ export const UA_CITY_COORDS: Record<string, [number, number]> = {
   "дземброня": [48.0850, 24.6200],
   "криворівня": [48.1778, 24.8897],
   "стільсько": [49.4230, 24.1050],
+  "пилипець": [48.6680, 23.3480],
+  "кам’янець-подільський": [48.6845, 26.5857],
 };
 
 // One place name can belong to different oblasts. Keep the default above for
