@@ -43,6 +43,29 @@ export const calendarDate = (iso: string, locale: string, monthOnly = false) =>
   });
 export const kyivToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
+/** Organizer identity stays in the source language when the visible label changes. */
+export const calendarOrganizerKey = (name: string | null | undefined) =>
+  name ? normalizeText(name).toLocaleLowerCase("uk") : "";
+
+export const calendarOrganizerOptions = (
+  rows: Pick<CalendarRow, "organizer_name" | "event_date">[],
+  year: string,
+  lang: string,
+): { value: string; label: string }[] => {
+  const organizers = new Map<string, string>();
+  for (const row of rows) {
+    if (year !== "all" && !row.event_date.startsWith(year)) continue;
+    const name = row.organizer_name?.trim();
+    if (!name) continue;
+    const key = calendarOrganizerKey(name);
+    if (!organizers.has(key)) organizers.set(key, normalizeText(name));
+  }
+  return Array.from(organizers, ([value, name]) => ({
+    value,
+    label: lang === "en" && /[а-яіїєґ]/i.test(name) ? translitCity(name) : name,
+  })).sort((a, b) => a.label.localeCompare(b.label, lang));
+};
+
 // --- City facet -------------------------------------------------------------
 // Calendar locations are free text ("Львівська обл. м. Пустомити 'Озерний край'",
 // "с. Пилипець, Міжгірський р-н"), so the city list is derived from the records

@@ -1,7 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { calendarCity, calendarCityKey, calendarCityOptions, calendarDate, calendarDistance, matchesCalendarScope, sortCalendarMonths } from "./calendar-discovery";
+import { calendarCity, calendarCityKey, calendarCityOptions, calendarOrganizerKey, calendarOrganizerOptions, calendarDate, calendarDistance, matchesCalendarScope, sortCalendarMonths } from "./calendar-discovery";
 
 describe("calendar discovery", () => {
+  it("lists only recorded organizers for the selected season without duplicates or missing names", () => {
+    const rows = [
+      { organizer_name: "Твоя Пригода", event_date: "2027-04-17" },
+      { organizer_name: " Твоя  Пригода ", event_date: "2027-06-04" },
+      { organizer_name: "Running Atmosphere", event_date: "2027-01-01" },
+      { organizer_name: "Old organizer", event_date: "2026-01-01" },
+      { organizer_name: null, event_date: "2027-01-01" },
+      { organizer_name: " ", event_date: "2027-01-01" },
+    ];
+    expect(calendarOrganizerOptions(rows, "2027", "uk").map((o) => o.label))
+      .toEqual(["Твоя Пригода", "Running Atmosphere"]);
+    expect(calendarOrganizerOptions(rows, "all", "uk")).toHaveLength(3);
+  });
+  it("preserves organizer filter identity when switching to English", () => {
+    const rows = [{ organizer_name: "Твоя Пригода", event_date: "2027-04-17" }];
+    const uk = calendarOrganizerOptions(rows, "2027", "uk")[0];
+    const en = calendarOrganizerOptions(rows, "2027", "en")[0];
+    expect(uk?.value).toBe("твоя пригода");
+    expect(en?.value).toBe(uk?.value);
+    expect(en?.label).toBe("Tvoia Pryhoda");
+    expect(calendarOrganizerKey(" ТВОЯ  ПРИГОДА ")).toBe(uk?.value);
+    expect(calendarOrganizerKey("Running Atmosphere")).not.toBe(uk?.value);
+  });
   it("does not turn an unknown distance into a free-distance race", () => {
     expect(calendarDistance(null, "uk")).toBe("Не зазначено");
     expect(calendarDistance("21,1 км", "uk")).toBe("21,1 км");

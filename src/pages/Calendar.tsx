@@ -5,7 +5,7 @@ import { Link } from "@/lib/router-compat";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { calendarQueryOptions } from "@/lib/calendar-query";
-import { calendarCity, calendarCityKey, calendarCityOptions, calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
+import { calendarCity, calendarCityKey, calendarCityOptions, calendarOrganizerKey, calendarOrganizerOptions, calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
 import { discoverySeo, type DiscoveryPath } from "@/lib/discovery-seo";
 import { Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowUpDown } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -91,6 +91,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const [catFilter, setCatFilter] = useState<string>("all");
   const [monthFilter, setMonthFilter] = useState<string>("all");
   const [cityFilter, setCityFilter] = useState<string>("all");
+  const [organizerFilter, setOrganizerFilter] = useState<string>("all");
   const yearFilter = params.year ?? "2027";
   const setYearFilter = (year: string) => navigate({ to: path, search: { year } });
   const [sortBy, setSortBy] = useState<"date_asc" | "date_desc" | "title_asc" | "location_asc">("date_asc");
@@ -101,14 +102,16 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const load = () => queryClient.invalidateQueries({ queryKey: calendarQueryOptions.queryKey });
   const allRows = useMemo(() => rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)).map((r) => {
     const city = calendarCity(r.location);
+    const organizerKey = calendarOrganizerKey(r.organizer_name);
     return lang === "en" ? {
       ...r,
       city,
+      organizerKey,
       title: r.title_en?.trim() || r.title,
       location: r.location_en?.trim() || (r.location ? translitCity(r.location).replace(/\boblast\b/gi, "oblast") : null),
       distances: localizeDistances(r.distances, "en"),
       organizer_name: r.organizer_name ? (/[а-яіїєґ]/i.test(r.organizer_name) ? translitCity(r.organizer_name) : r.organizer_name) : r.organizer_name,
-    } : { ...r, city };
+    } : { ...r, city, organizerKey };
   }), [rows, scope, lang]);
 
   const monthOptions = useMemo(() => {
@@ -150,6 +153,14 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
     [cityOptions, cityFilter],
   );
 
+  const organizerOptions = useMemo(() => calendarOrganizerOptions(
+    rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)),
+    effectiveYearFilter,
+    lang,
+  ), [rows, scope, effectiveYearFilter, lang]);
+  const effectiveOrganizerFilter = organizerOptions.some((o) => o.value === organizerFilter)
+    ? organizerFilter : "all";
+
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
     const list = allRows.filter((r) => {
@@ -157,6 +168,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
       if (effectiveYearFilter !== "all" && !r.event_date.startsWith(effectiveYearFilter)) return false;
       if (monthFilter !== "all" && !r.event_date.startsWith(monthFilter)) return false;
       if (effectiveCityFilter !== "all" && calendarCityKey(r.city) !== effectiveCityFilter) return false;
+      if (effectiveOrganizerFilter !== "all" && r.organizerKey !== effectiveOrganizerFilter) return false;
       if (s && ![r.title, r.location ?? "", r.organizer_name ?? "", r.distances]
         .some((v) => v.toLowerCase().includes(s))) return false;
       return true;
@@ -170,7 +182,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
       }
     });
     return list;
-  }, [allRows, search, catFilter, effectiveYearFilter, monthFilter, effectiveCityFilter, sortBy, lang]);
+  }, [allRows, search, catFilter, effectiveYearFilter, monthFilter, effectiveCityFilter, effectiveOrganizerFilter, sortBy, lang]);
 
   const grouped = useMemo(() => {
     const map = new Map<string, Row[]>();
@@ -493,7 +505,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
           )] : [el])}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8 mb-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 mb-6">
           <Input
             placeholder={lang === "uk" ? "Пошук за назвою, місцем…" : "Search by title, location…"}
             value={search}
@@ -529,6 +541,17 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
               </SelectContent>
             </Select>
           )}
+          <Select value={effectiveOrganizerFilter} onValueChange={setOrganizerFilter}>
+            <SelectTrigger aria-label={lang === "uk" ? "Організатор" : "Organizer"} className="min-w-0 [&>span]:truncate">
+              <SelectValue placeholder={lang === "uk" ? "Організатор" : "Organizer"} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{lang === "uk" ? "Усі організатори" : "All organizers"}</SelectItem>
+              {organizerOptions.map((o) => (
+                <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as any)}>
             <SelectTrigger>
               <ArrowUpDown className="h-4 w-4 mr-2" />

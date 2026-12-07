@@ -55,3 +55,5 @@
 - Build JSON-LD structured data only with the shared builders in src/lib/jsonld.ts and emit it via route head() scripts (SSR), not via the client-side SEO component, so crawlers see Event/Organization/BreadcrumbList markup in the initial HTML without duplicates. Model clubs as SportsClub (a SportsOrganization subtype), organizer profiles as ProfilePage with an Organization mainEntity, and include only sourced names, locations, organizers and publication dates.
 
 - Keep English legal documents as trusted static translations selected with the existing language picker; preserve Ukrainian clauses and payment details so switching language never changes the agreement.
+
+- Derive calendar organizer options in calendar-discovery with source-language keys, so language switches preserve the selected organizer.

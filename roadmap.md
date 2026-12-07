@@ -1,5 +1,9 @@
 # Roadmap
 
+## Calendar organizer filter
+- [x] Add alphabetically sorted organizer options from published calendar records, combined with the existing filters in both languages.
+- [x] Verified Running Atmosphere (12 starts), combined city/month selection (1 start), preserved selection in English, Khust-specific options and mobile Tvoia Pryhoda (6 starts) without overflow or page errors; 26 calendar regression tests passed, build OK.
+
 ## Calendar city names
 - [x] Prefer a known settlement over the words around it, so a park's patronymic never becomes a city; with no city named, an explicit "під <містом>" phrase names the city. Suburbs are not folded into a bigger city.
 - [x] Verified in the browser: the city list dropped the two bogus entries (29 → 27), "Київ" shows 6 starts including the KYIVMAN one, the English list is transliterated, no page errors; 23 module tests and the full 153-test suite passed.
