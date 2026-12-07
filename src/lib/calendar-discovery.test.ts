@@ -50,19 +50,28 @@ describe("calendar discovery", () => {
     expect(calendarCityKey(calendarCity("Кам’янець-Подільський, Хмельницька область")))
       .toBe(calendarCityKey(calendarCity("Кам'янець-Подільський, Хмельницька")));
   });
-  it("lists city filter options from the calendar records, most frequent first", () => {
+  it("lists city filter options from the calendar records in alphabetical order", () => {
     const options = calendarCityOptions([
       { city: calendarCity("Кривий Ріг, Дніпропетровська") },
       { city: calendarCity("Кривий Ріг") },
       { city: calendarCity("Одеса") },
+      { city: calendarCity("Житомир") },
       { city: null },
     ], "uk");
-    expect(options.map((o) => o.label)).toEqual(["Кривий Ріг", "Одеса"]);
-    expect(options[0]?.count).toBe(2);
+    expect(options.map((o) => o.label)).toEqual(["Житомир", "Кривий Ріг", "Одеса"]);
+    expect(options[1]?.count).toBe(2);
   });
   it("shows city filter options transliterated in English", () => {
     const options = calendarCityOptions([{ city: calendarCity("Київ, ВДНГ") }], "en");
     expect(options[0]?.label).toBe("Kyiv");
+  });
+  it("sorts English city filter options alphabetically by their transliterated name", () => {
+    const options = calendarCityOptions([
+      { city: calendarCity("Ясіня, Закарпатська область") },
+      { city: calendarCity("Київ, ВДНГ") },
+      { city: calendarCity("Харків, Саржин Яр") },
+    ], "en");
+    expect(options.map((o) => o.label)).toEqual(["Kharkiv", "Kyiv", "Yasinia"]);
   });
   it("names the city instead of the words around it", () => {
     expect(calendarCity("старт під Києвом, Київ, Київська")).toBe("Київ");

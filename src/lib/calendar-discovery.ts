@@ -148,5 +148,5 @@ export const calendarCityOptions = (
     value,
     label: lang === "en" ? translitCity(name) : name,
     count,
-  })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, lang));
+  })).sort((a, b) => a.label.localeCompare(b.label, lang));
 };

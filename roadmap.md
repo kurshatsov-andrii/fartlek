@@ -3,6 +3,7 @@
 ## Calendar city names
 - [x] Prefer a known settlement over the words around it, so a park's patronymic never becomes a city; with no city named, an explicit "під <містом>" phrase names the city. Suburbs are not folded into a bigger city.
 - [x] Verified in the browser: the city list dropped the two bogus entries (29 → 27), "Київ" shows 6 starts including the KYIVMAN one, the English list is transliterated, no page errors; 23 module tests and the full 153-test suite passed.
+- [x] Sort the city dropdown alphabetically in the current language instead of by how often a city appears; 154 tests passed and the browser shows both the Ukrainian and English lists in A→Z order.
 
 ## Calendar city filter
 - [x] Add a city dropdown to the calendar built from the locations the records themselves carry, in both languages; 17 module tests and the full 147-test suite passed.
