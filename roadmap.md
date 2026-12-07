@@ -1,8 +1,8 @@
 # Roadmap
 
 ## Calendar city names
-- [x] Prefer a known settlement over the words around it, so "старт під Києвом, Київ, Київська" is Київ and a park's patronymic never becomes a city; map Kyiv suburbs to Київ.
-- [x] Verified in the browser: the city list dropped the two bogus entries (29 → 27), "Київ" shows 6 starts including the KYIVMAN one, the English list is transliterated, no page errors; 22 module tests and the full 152-test suite passed.
+- [x] Prefer a known settlement over the words around it, so a park's patronymic never becomes a city; with no city named, an explicit "під <містом>" phrase names the city. Suburbs are not folded into a bigger city.
+- [x] Verified in the browser: the city list dropped the two bogus entries (29 → 27), "Київ" shows 6 starts including the KYIVMAN one, the English list is transliterated, no page errors; 23 module tests and the full 153-test suite passed.
 
 ## Calendar city filter
 - [x] Add a city dropdown to the calendar built from the locations the records themselves carry, in both languages; 17 module tests and the full 147-test suite passed.

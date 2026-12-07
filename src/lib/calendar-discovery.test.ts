@@ -71,15 +71,20 @@ describe("calendar discovery", () => {
     expect(calendarCity("Вінниця, Вінницька, Центральний міський парк ім. М. Леонтовича, площа перед ККЗ «Райдуга»"))
       .toBe("Вінниця");
   });
-  it("counts a start under Kyiv as Kyiv", () => {
-    expect(calendarCity("Вишгород, Київська область")).toBe("Київ");
-    expect(calendarCity("с. Козин, Київська обл.")).toBe("Київ");
-    expect(calendarCity("Бровари")).toBe("Київ");
-    expect(calendarCityOptions([{ city: calendarCity("Вишгород, Київська область") }], "uk").map((o) => o.label))
+  it("counts a start held under a city as that city", () => {
+    expect(calendarCity("старт під Києвом")).toBe("Київ");
+    expect(calendarCity("Екстремальний триатлон KYIVMAN, старт під Києвом")).toBe("Київ");
+    expect(calendarCity("старт біля Львова")).toBe("Львів");
+    expect(calendarCityOptions([{ city: calendarCity("старт під Києвом") }], "uk").map((o) => o.label))
       .toEqual(["Київ"]);
   });
-  it("keeps a town that is not a Kyiv suburb on its own", () => {
+  it("keeps a town that only sits in the same region on its own", () => {
+    expect(calendarCity("Вишгород, Київська область")).toBe("Вишгород");
     expect(calendarCity("Біла Церква, вхід в парк «Олександрія»")).toBe("Біла Церква");
+  });
+  it("keeps the named city when the same line also says where it is held", () => {
+    expect(calendarCity("Одеса, біля пам’ятника Дюку де Рішельє")).toBe("Одеса");
+    expect(calendarCity("Львів, старт під Києвом")).toBe("Львів");
   });
   it("does not turn a broken record into a city", () => {
     expect(calendarCity("<h1>10000000000000</div>````--")).toBeNull();
