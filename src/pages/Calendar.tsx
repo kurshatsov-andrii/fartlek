@@ -300,7 +300,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
             ) : (
               <Button asChild size="sm" variant="secondary" className="hover:bg-primary hover:text-primary-foreground transition-colors">
                 <a href={r.url} target="_blank" rel="noreferrer">
-                  {lang === "uk" ? "Деталі" : "Details"}
+                  {lang === "uk" ? "Перейти" : "Open"}
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </Button>

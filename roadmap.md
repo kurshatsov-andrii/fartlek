@@ -1,8 +1,9 @@
 # Roadmap
 
 ## Calendar action link label
-- [x] Name the calendar row's action link "Деталі" / "Details" instead of "Перейти" / "Open" for starts that open an external page.
-- [x] Verified in the browser in both languages: every Seaside Runners row shows "Деталі" / "Details"; 156 tests passed, build OK.
+- [x] Keep "Перейти" / "Open" for starts that open an external page and "Деталі" / "Details" for starts with a page on the platform.
+- [x] Point the IV SEASIDE MARATHON ODESA calendar row at its own platform page instead of the organizer's site, like every other start published from the telegram channel.
+- [x] Verified in the browser in both languages: the marathon row shows "Деталі" / "Details" opening the platform page, the two organizer-site rows show "Перейти" / "Open"; 156 tests passed, build OK.
 
 ## Triton Events Odesa 2027
 - [x] Add four multisport stages and their separate running starts on January 17, February 14, March 14 and May 9, preserving all supplied leg distances and the paired final relay.
