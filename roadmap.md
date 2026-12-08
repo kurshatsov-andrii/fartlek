@@ -1,5 +1,9 @@
 # Roadmap
 
+## Calendar action link label
+- [x] Name the calendar row's action link "Деталі" / "Details" instead of "Перейти" / "Open" for starts that open an external page.
+- [x] Verified in the browser in both languages: every Seaside Runners row shows "Деталі" / "Details"; 156 tests passed, build OK.
+
 ## Triton Events Odesa 2027
 - [x] Add four multisport stages and their separate running starts on January 17, February 14, March 14 and May 9, preserving all supplied leg distances and the paired final relay.
 - [x] Verified eight real records, exact dates, distances and translated labels in national/Odesa calendars and the Odesa map panel in both languages; no page errors, build OK.
