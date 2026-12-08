@@ -18,6 +18,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { translateEventToEnglish } from "@/lib/translate-event.functions";
 import { GpxTracksManager } from "@/components/GpxTracksManager";
 import { ResultsApiKeyManager } from "@/components/ResultsApiKeyManager";
 import { DistanceSegmentsEditor, type Segment } from "@/components/DistanceSegmentsEditor";
@@ -219,6 +221,8 @@ const EventEditor = () => {
     setUploadingDescImage(false);
   };
 
+  const translateEvent = useServerFn(translateEventToEnglish);
+
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
@@ -240,6 +244,20 @@ const EventEditor = () => {
     }
 
     setBusy(true);
+    // Автопереклад: заповнюємо лише порожні англійські поля
+    const en = { title_en: form.title_en.trim(), description_en: form.description_en.trim(), location_en: form.location_en.trim() };
+    const needs = (!en.title_en && form.title.trim()) || (!en.description_en && (form.description || "").trim()) || (!en.location_en && form.location.trim());
+    if (needs) {
+      try {
+        const t = await translateEvent({ data: { title: form.title || "", description: form.description || "", location: form.location || "" } });
+        if (!en.title_en) en.title_en = t.title_en.trim();
+        if (!en.description_en) en.description_en = t.description_en.trim();
+        if (!en.location_en) en.location_en = t.location_en.trim();
+        setForm((f) => ({ ...f, ...en }));
+      } catch {
+        toast.warning("Не вдалося автоматично перекласти англійською — подію збережено українською.");
+      }
+    }
     const { wfp_merchant_login, wfp_secret_key, wfp_merchant_domain, liqpay_public_key, liqpay_private_key, ...rest } = form;
     const payload = {
       ...rest,
@@ -249,9 +267,9 @@ const EventEditor = () => {
       image_url: form.image_url || null,
       location: form.location,
       description: form.description || null,
-      title_en: form.title_en.trim() || null,
-      description_en: form.description_en.trim() || null,
-      location_en: form.location_en.trim() || null,
+      title_en: en.title_en || null,
+      description_en: en.description_en || null,
+      location_en: en.location_en || null,
       payment_url: form.is_paid && paymentMethod === "link" ? (form.payment_url || null) : null,
       results_pdf_url: form.results_pdf_url || null,
       regulations_pdf_url: form.regulations_pdf_url || null,
