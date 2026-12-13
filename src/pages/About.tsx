@@ -1,9 +1,10 @@
 import { useL } from "@/lib/use-l";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/lib/router-compat";
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Instagram, MessagesSquare, X } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Instagram, MessagesSquare, Music2, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { INSTAGRAM_URL, TELEGRAM_CHAT_URL } from "@/lib/blog";
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_MUSIC_URL } from "@/lib/social";
 import { ABOUT_FAQ, ABOUT_FAQ_EN } from "@/lib/about-faq";
 import { PLATFORM_SINCE_UK, PLATFORM_SINCE_EN } from "@/lib/platform-since";
 import { Header } from "@/components/Header";
@@ -276,6 +277,8 @@ const About = () => {
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild><a href={TELEGRAM_CHAT_URL} target="_blank" rel="noopener noreferrer"><MessagesSquare className="h-4 w-4" />{L("Telegram-чат Фартлек", "Fartlek Telegram chat")}</a></Button>
+            <Button asChild variant="outline"><a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener noreferrer"><Send className="h-4 w-4" />{L("Telegram-канал Фартлек", "Fartlek Telegram channel")}</a></Button>
+            <Button asChild variant="outline"><a href={TELEGRAM_MUSIC_URL} target="_blank" rel="noopener noreferrer"><Music2 className="h-4 w-4" />{L("Музика для бігу — Гурт Фартлек", "Running music — Fartlek Band")}</a></Button>
             <Button asChild variant="outline"><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><Instagram className="h-4 w-4" />{L("Instagram Фартлек", "Fartlek Instagram")}</a></Button>
             <Button asChild variant="outline"><Link to="/blog"><BookOpen className="h-4 w-4" />{L("Блог Фартлек", "Fartlek blog")}</Link></Button>
             <Button asChild variant="outline"><Link to="/clubs">{L("Бігові клуби Харкова", "Kharkiv running clubs")}</Link></Button>

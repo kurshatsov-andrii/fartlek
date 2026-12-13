@@ -162,3 +162,7 @@
 
 ## Amazfit partner
 - [x] Add AMAZFIT as a fourth partner card with its own page, Ukrainian and English copy, and the owner's supplied logo; /partners and /partners/amazfit verified in both languages without page errors.
+
+## Fartlek Telegram channels on the site
+- [x] Add the public @fartlekua channel and the @aigurtfartlek running-music channel to the homepage community block, the footer, the contacts and about pages, and the organization structured data.
+- [x] Verified in the browser in both languages: three community cards, three footer pills, new contacts cards and about buttons all open the right addresses; 160 tests passed, build OK.

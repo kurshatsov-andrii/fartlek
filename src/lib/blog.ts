@@ -1,5 +1,4 @@
-export const INSTAGRAM_URL = "https://www.instagram.com/fartlekua/";
-export const TELEGRAM_CHAT_URL = "https://t.me/+KgEHRsz677s4Zjhi";
+export { INSTAGRAM_URL, TELEGRAM_CHAT_URL } from "@/lib/social";
 
 export type BlogPost = {
   id: string;

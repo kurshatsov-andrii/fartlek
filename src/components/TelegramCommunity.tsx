@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Send, MessagesSquare, Calendar } from "lucide-react";
+import { Send, MessagesSquare, Music2, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/contexts/AppContext";
 import { Link } from "@/lib/router-compat";
@@ -8,8 +8,9 @@ import { BlogPost, localizePost, formatBlogDate } from "@/lib/blog";
 import logo from "@/assets/logo-fartlek.jpg";
 import { imageDeliveryUrl } from "@/lib/image-delivery";
 
-export const TELEGRAM_CHANNEL_URL = "https://t.me/+5-5XOFyn0JUxMTli";
-export const TELEGRAM_CHAT_URL = "https://t.me/+KgEHRsz677s4Zjhi";
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_CHAT_URL, TELEGRAM_MUSIC_URL } from "@/lib/social";
+
+export { TELEGRAM_CHANNEL_URL, TELEGRAM_CHAT_URL };
 
 export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) => {
   const { lang } = useApp();
@@ -36,6 +37,9 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
         chatTitle: "Телеграм-чат",
         chatText: "Спілкування, пошук компанії на пробіжку, питання та відповіді.",
         chatCta: "Приєднатися до чату",
+        musicTitle: "Музика для бігу — Гурт Фартлек",
+        musicText: "Пісні, які тримають темп на тренуваннях і забігах.",
+        musicCta: "Слухати в Telegram",
       }
     : {
         eyebrow: "Community",
@@ -51,11 +55,15 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
         chatTitle: "Telegram chat",
         chatText: "Chat, find running partners, ask questions.",
         chatCta: "Join the chat",
+        musicTitle: "Running music — Fartlek Band",
+        musicText: "Songs that keep your pace on training runs and races.",
+        musicCta: "Listen on Telegram",
       };
 
   const cards = [
     { icon: Send, title: T.channelTitle, text: T.channelText, cta: T.channelCta, url: TELEGRAM_CHANNEL_URL },
     { icon: MessagesSquare, title: T.chatTitle, text: T.chatText, cta: T.chatCta, url: TELEGRAM_CHAT_URL },
+    { icon: Music2, title: T.musicTitle, text: T.musicText, cta: T.musicCta, url: TELEGRAM_MUSIC_URL },
   ];
 
   return (
@@ -73,7 +81,7 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
               <Link to="/contacts" className="font-semibold text-primary hover:underline">{T.contactsCta}</Link>
             </p>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
             {cards.map((c) => (
               <div key={c.url} className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-hero">

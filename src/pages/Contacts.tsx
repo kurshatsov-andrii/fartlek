@@ -1,5 +1,6 @@
 import { Link } from "@/lib/router-compat";
-import { Mail, Phone, Send, MapPin, ArrowLeft } from "lucide-react";
+import { Mail, Phone, Send, MapPin, ArrowLeft, Music2 } from "lucide-react";
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_MUSIC_URL } from "@/lib/social";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
@@ -154,6 +155,20 @@ const Contacts = () => {
             <div>
               <div className="text-xs uppercase tracking-wider text-muted-foreground">Telegram</div>
               <div className="font-semibold">@Andres_K</div>
+            </div>
+          </a>
+          <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-base hover:border-primary">
+            <Send className="h-5 w-5 text-primary" />
+            <div>
+              <div className="text-xs uppercase tracking-wider text-muted-foreground">Telegram</div>
+              <div className="font-semibold">{lang === "uk" ? "Канал Фартлек" : "Fartlek channel"}</div>
+            </div>
+          </a>
+          <a href={TELEGRAM_MUSIC_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 transition-base hover:border-primary">
+            <Music2 className="h-5 w-5 text-primary" />
+            <div>
+              <div className="text-xs uppercase tracking-wider text-muted-foreground">Telegram</div>
+              <div className="font-semibold">{lang === "uk" ? "Музика для бігу — Гурт Фартлек" : "Running music — Fartlek Band"}</div>
             </div>
           </a>
           <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5">

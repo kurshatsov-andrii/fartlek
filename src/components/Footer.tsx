@@ -1,8 +1,8 @@
 import { Link } from "@/lib/router-compat";
-import { Activity, Send, MessagesSquare } from "lucide-react";
+import { Activity, Send, MessagesSquare, Music2 } from "lucide-react";
 import { useApp } from "@/contexts/AppContext";
 import { platformSinceLine } from "@/lib/platform-since";
-import { TELEGRAM_CHANNEL_URL, TELEGRAM_CHAT_URL } from "@/components/TelegramCommunity";
+import { TELEGRAM_CHANNEL_URL, TELEGRAM_CHAT_URL, TELEGRAM_MUSIC_URL } from "@/lib/social";
 
 export const Footer = () => {
   const { t, lang } = useApp();
@@ -29,6 +29,9 @@ export const Footer = () => {
             </a>
             <a href={TELEGRAM_CHAT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/20 px-3 py-1.5 text-xs hover:border-primary hover:text-primary transition-colors">
               <MessagesSquare className="h-3.5 w-3.5" /> {L("Telegram-чат", "Telegram chat")}
+            </a>
+            <a href={TELEGRAM_MUSIC_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/20 px-3 py-1.5 text-xs hover:border-primary hover:text-primary transition-colors">
+              <Music2 className="h-3.5 w-3.5" /> {L("Музика для бігу", "Running music")}
             </a>
           </div>
         </div>

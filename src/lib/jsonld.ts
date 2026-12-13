@@ -135,8 +135,8 @@ export const organizationJsonLd = (): JsonLd[] => [
     },
     sameAs: [
       "https://www.instagram.com/fartlekua/",
-      "https://t.me/+5-5XOFyn0JUxMTli",
-      "https://t.me/+KgEHRsz677s4Zjhi",
+      "https://t.me/fartlekua",
+      "https://t.me/aigurtfartlek",
     ],
   },
   {
