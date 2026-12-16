@@ -9,4 +9,8 @@ describe("findCityCoords", () => {
   it("keeps the existing default for records without a region", () => {
     expect(findCityCoords("Південне")).toEqual([49.883, 36.017]);
   });
+
+  it("places the Spartan Winter start in Kryukivshchyna", () => {
+    expect(findCityCoords("Крюківщина")).toEqual([50.3667, 30.3667]);
+  });
 });

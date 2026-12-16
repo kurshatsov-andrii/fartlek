@@ -12,6 +12,10 @@ describe("localizeDistances", () => {
     expect(localizeDistances("25 × 400 м", "en")).toBe("25 × 400 m");
   });
 
+  it("renders Spartan obstacle counts in English", () => {
+    expect(localizeDistances("Sprint — 5 км + 20 перешкод", "en")).toBe("Sprint — 5 km + 20 obstacles");
+  });
+
   it("returns an empty string when there is no distance data", () => {
     expect(localizeDistances(null, "en")).toBe("");
     expect(localizeDistances(undefined, "uk")).toBe("");

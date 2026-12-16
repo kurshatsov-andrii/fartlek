@@ -8,6 +8,7 @@ const EN_REPLACEMENTS: Array<[RegExp, string]> = [
   [/Плавання/g, "Swim"],
   [/вело(етап)?/g, "bike"],
   [/біг/g, "run"],
+  [/перешкод/gi, "obstacles"],
 ];
 
 /**

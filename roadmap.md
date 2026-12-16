@@ -1,5 +1,9 @@
 # Roadmap
 
+## Spartan Ukraine 2027
+- [x] Add the four supplied Kyiv, Bukovel and Kryukivshchyna starts with exact dates, distances and obstacle counts.
+- [x] Show obstacle counts in English and place Kryukivshchyna on the map; verified four calendar rows and all three city panels in the browser, seven focused tests and build OK.
+
 ## Calendar action link label
 - [x] Keep "Перейти" / "Open" for starts that open an external page and "Деталі" / "Details" for starts with a page on the platform.
 - [x] Point the IV SEASIDE MARATHON ODESA calendar row at its own platform page instead of the organizer's site, like every other start published from the telegram channel.
