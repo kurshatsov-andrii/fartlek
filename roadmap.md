@@ -166,3 +166,9 @@
 ## Fartlek Telegram channels on the site
 - [x] Add the public @fartlekua channel and the @aigurtfartlek running-music channel to the homepage community block, the footer, the contacts and about pages, and the organization structured data.
 - [x] Verified in the browser in both languages: three community cards, three footer pills, new contacts cards and about buttons all open the right addresses; 160 tests passed, build OK.
+
+## NGO section («ГО»)
+- [x] Add the «ГО» main-menu item, the /go landing page with a contents list and six sub-pages (membership, chapters, events, volunteering, partners, reports) in Ukrainian and English
+- [x] Let the administrator edit every NGO page in the admin panel, with automatic English translation of changed text
+- [x] Verified all seven pages in the browser in both languages, one-row menu at 1280 px and phone layout without overflow; tests and typecheck pass
+- [ ] Verify saving in the live administrator editor — no administrator session was available for browser testing

@@ -261,6 +261,9 @@ const Admin = () => {
             <Button asChild variant="outline" size="sm">
               <Link to="/admin/partners">🤝 Партнери</Link>
             </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/admin/go">🏛️ Сторінки ГО</Link>
+            </Button>
           </div>
         </div>
         <Tabs defaultValue="events" className="space-y-6">

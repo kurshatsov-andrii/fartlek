@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "@/lib/router-compat";
-import { LogOut, User, LayoutDashboard, Ticket, Shield, Mail, Users, Sparkles, Star, Menu, Megaphone, BookOpen, Heart, Bookmark, HelpCircle } from "lucide-react";
+import { Flag, LogOut, User, LayoutDashboard, Ticket, Shield, Mail, Users, Sparkles, Star, Menu, Megaphone, BookOpen, Heart, Bookmark, HelpCircle } from "lucide-react";
 import logoFartlek from "@/assets/logo-fartlek.jpg";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/contexts/AppContext";
@@ -70,6 +70,7 @@ export const Header = () => {
           ) : (
             <Link to="/for-organizers" className="font-semibold text-primary hover:opacity-80 transition-base">{t.nav.organizer}</Link>
           )}
+          <Link to="/go" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("ГО", "NGO")}</Link>
           <Link to="/partners" className="font-medium text-muted-foreground hover:text-foreground transition-base">{L("Партнери", "Partners")}</Link>
           <Link to="/contacts" className="font-medium text-muted-foreground hover:text-foreground transition-base">{t.nav.contacts}</Link>
         </nav>
@@ -111,6 +112,7 @@ export const Header = () => {
                   <DropdownMenuItem asChild><Link to="/admin"><Shield className="h-4 w-4" />Адмін-панель</Link></DropdownMenuItem>
                 )}
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/organizers"><Users className="h-4 w-4" />{L("Організатори", "Organizers")}</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild className="lg:hidden"><Link to="/go"><Flag className="h-4 w-4" />{L("ГО", "NGO")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/partners"><Heart className="h-4 w-4" />{L("Партнери", "Partners")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/clubs"><Users className="h-4 w-4" />{L("Клуби", "Clubs")}</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild className="lg:hidden"><Link to="/blog"><BookOpen className="h-4 w-4" />{L("Блог", "Blog")}</Link></DropdownMenuItem>
@@ -150,6 +152,7 @@ export const Header = () => {
                   <DropdownMenuItem asChild><Link to="/testimonials"><Star className="h-4 w-4" />{L("Відгуки", "Reviews")}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/faq"><HelpCircle className="h-4 w-4" />FAQ</Link></DropdownMenuItem>
 
+                  <DropdownMenuItem asChild><Link to="/go"><Flag className="h-4 w-4" />{L("ГО", "NGO")}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/partners"><Heart className="h-4 w-4" />{L("Партнери", "Partners")}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/contacts"><Mail className="h-4 w-4" />{t.nav.contacts}</Link></DropdownMenuItem>
 

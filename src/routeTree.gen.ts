@@ -63,6 +63,8 @@ import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsSlugRouteImport } from './routes/clubs/$slug'
 import { Route as ClubsEditRouteImport } from './routes/clubs/edit'
 import { Route as EventIdRouteImport } from './routes/event/$id'
+import { Route as GoIndexRouteImport } from './routes/go/index'
+import { Route as GoSlugRouteImport } from './routes/go/$slug'
 import { Route as OrganizerIndexRouteImport } from './routes/organizer/index'
 import { Route as OrganizersIndexRouteImport } from './routes/organizers/index'
 import { Route as OrganizersSlugRouteImport } from './routes/organizers/$slug'
@@ -78,6 +80,7 @@ import { Route as StartsSlugRouteImport } from './routes/starts/$slug'
 import { Route as StravaCallbackRouteImport } from './routes/strava/callback'
 import { Route as TicketIdRouteImport } from './routes/ticket/$id'
 import { Route as TipsIndexRouteImport } from './routes/tips/index'
+import { Route as AuthenticatedAdminGoRouteImport } from './routes/_authenticated/admin/go'
 import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin/partners'
 import { Route as EventsIdIndexRouteImport } from './routes/events/$id/index'
 import { Route as EventsIdParticipantsRouteImport } from './routes/events/$id/participants'
@@ -363,6 +366,16 @@ const EventIdRoute = EventIdRouteImport.update({
   path: '/event/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoIndexRoute = GoIndexRouteImport.update({
+  id: '/go/',
+  path: '/go/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoSlugRoute = GoSlugRouteImport.update({
+  id: '/go/$slug',
+  path: '/go/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrganizerIndexRoute = OrganizerIndexRouteImport.update({
   id: '/organizer/',
   path: '/organizer/',
@@ -437,6 +450,11 @@ const TipsIndexRoute = TipsIndexRouteImport.update({
   id: '/tips/',
   path: '/tips/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminGoRoute = AuthenticatedAdminGoRouteImport.update({
+  id: '/admin/go',
+  path: '/admin/go',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAdminPartnersRoute =
   AuthenticatedAdminPartnersRouteImport.update({
@@ -569,6 +587,7 @@ export interface FileRoutesByFullPath {
   '/clubs/$slug': typeof ClubsSlugRoute
   '/clubs/edit': typeof ClubsEditRoute
   '/event/$id': typeof EventIdRoute
+  '/go/$slug': typeof GoSlugRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
   '/partners/$slug': typeof PartnersSlugRoute
@@ -582,6 +601,7 @@ export interface FileRoutesByFullPath {
   '/calendar/': typeof CalendarIndexRoute
   '/category/': typeof CategoryIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/go/': typeof GoIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/organizers/': typeof OrganizersIndexRoute
   '/partners/': typeof PartnersIndexRoute
@@ -589,6 +609,7 @@ export interface FileRoutesByFullPath {
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
   '/tips/': typeof TipsIndexRoute
+  '/admin/go': typeof AuthenticatedAdminGoRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
@@ -654,6 +675,7 @@ export interface FileRoutesByTo {
   '/clubs/$slug': typeof ClubsSlugRoute
   '/clubs/edit': typeof ClubsEditRoute
   '/event/$id': typeof EventIdRoute
+  '/go/$slug': typeof GoSlugRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
   '/partners/$slug': typeof PartnersSlugRoute
@@ -667,6 +689,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof CalendarIndexRoute
   '/category': typeof CategoryIndexRoute
   '/clubs': typeof ClubsIndexRoute
+  '/go': typeof GoIndexRoute
   '/organizer': typeof OrganizerIndexRoute
   '/organizers': typeof OrganizersIndexRoute
   '/partners': typeof PartnersIndexRoute
@@ -674,6 +697,7 @@ export interface FileRoutesByTo {
   '/payment-success': typeof PaymentSuccessIndexRoute
   '/starts': typeof StartsIndexRoute
   '/tips': typeof TipsIndexRoute
+  '/admin/go': typeof AuthenticatedAdminGoRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
@@ -741,6 +765,7 @@ export interface FileRoutesById {
   '/clubs/$slug': typeof ClubsSlugRoute
   '/clubs/edit': typeof ClubsEditRoute
   '/event/$id': typeof EventIdRoute
+  '/go/$slug': typeof GoSlugRoute
   '/organizers/$slug': typeof OrganizersSlugRoute
   '/organizers/edit': typeof OrganizersEditRoute
   '/partners/$slug': typeof PartnersSlugRoute
@@ -754,6 +779,7 @@ export interface FileRoutesById {
   '/calendar/': typeof CalendarIndexRoute
   '/category/': typeof CategoryIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/go/': typeof GoIndexRoute
   '/organizer/': typeof OrganizerIndexRoute
   '/organizers/': typeof OrganizersIndexRoute
   '/partners/': typeof PartnersIndexRoute
@@ -761,6 +787,7 @@ export interface FileRoutesById {
   '/payment-success/': typeof PaymentSuccessIndexRoute
   '/starts/': typeof StartsIndexRoute
   '/tips/': typeof TipsIndexRoute
+  '/_authenticated/admin/go': typeof AuthenticatedAdminGoRoute
   '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
   '/events/$id/results': typeof EventsIdResultsRoute
@@ -828,6 +855,7 @@ export interface FileRouteTypes {
     | '/clubs/$slug'
     | '/clubs/edit'
     | '/event/$id'
+    | '/go/$slug'
     | '/organizers/$slug'
     | '/organizers/edit'
     | '/partners/$slug'
@@ -841,6 +869,7 @@ export interface FileRouteTypes {
     | '/calendar/'
     | '/category/'
     | '/clubs/'
+    | '/go/'
     | '/organizer/'
     | '/organizers/'
     | '/partners/'
@@ -848,6 +877,7 @@ export interface FileRouteTypes {
     | '/payment-success/'
     | '/starts/'
     | '/tips/'
+    | '/admin/go'
     | '/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
@@ -913,6 +943,7 @@ export interface FileRouteTypes {
     | '/clubs/$slug'
     | '/clubs/edit'
     | '/event/$id'
+    | '/go/$slug'
     | '/organizers/$slug'
     | '/organizers/edit'
     | '/partners/$slug'
@@ -926,6 +957,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/category'
     | '/clubs'
+    | '/go'
     | '/organizer'
     | '/organizers'
     | '/partners'
@@ -933,6 +965,7 @@ export interface FileRouteTypes {
     | '/payment-success'
     | '/starts'
     | '/tips'
+    | '/admin/go'
     | '/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
@@ -999,6 +1032,7 @@ export interface FileRouteTypes {
     | '/clubs/$slug'
     | '/clubs/edit'
     | '/event/$id'
+    | '/go/$slug'
     | '/organizers/$slug'
     | '/organizers/edit'
     | '/partners/$slug'
@@ -1012,6 +1046,7 @@ export interface FileRouteTypes {
     | '/calendar/'
     | '/category/'
     | '/clubs/'
+    | '/go/'
     | '/organizer/'
     | '/organizers/'
     | '/partners/'
@@ -1019,6 +1054,7 @@ export interface FileRouteTypes {
     | '/payment-success/'
     | '/starts/'
     | '/tips/'
+    | '/_authenticated/admin/go'
     | '/_authenticated/admin/partners'
     | '/events/$id/participants'
     | '/events/$id/results'
@@ -1086,6 +1122,7 @@ export interface RootRouteChildren {
   ClubsSlugRoute: typeof ClubsSlugRoute
   ClubsEditRoute: typeof ClubsEditRoute
   EventIdRoute: typeof EventIdRoute
+  GoSlugRoute: typeof GoSlugRoute
   OrganizersSlugRoute: typeof OrganizersSlugRoute
   OrganizersEditRoute: typeof OrganizersEditRoute
   PartnersSlugRoute: typeof PartnersSlugRoute
@@ -1099,6 +1136,7 @@ export interface RootRouteChildren {
   CalendarIndexRoute: typeof CalendarIndexRoute
   CategoryIndexRoute: typeof CategoryIndexRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
+  GoIndexRoute: typeof GoIndexRoute
   OrganizerIndexRoute: typeof OrganizerIndexRoute
   OrganizersIndexRoute: typeof OrganizersIndexRoute
   PartnersIndexRoute: typeof PartnersIndexRoute
@@ -1502,6 +1540,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/go/': {
+      id: '/go/'
+      path: '/go'
+      fullPath: '/go/'
+      preLoaderRoute: typeof GoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/go/$slug': {
+      id: '/go/$slug'
+      path: '/go/$slug'
+      fullPath: '/go/$slug'
+      preLoaderRoute: typeof GoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/organizer/': {
       id: '/organizer/'
       path: '/organizer'
@@ -1606,6 +1658,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/tips/'
       preLoaderRoute: typeof TipsIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/go': {
+      id: '/_authenticated/admin/go'
+      path: '/admin/go'
+      fullPath: '/admin/go'
+      preLoaderRoute: typeof AuthenticatedAdminGoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/partners': {
       id: '/_authenticated/admin/partners'
@@ -1716,10 +1775,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminGoRoute: typeof AuthenticatedAdminGoRoute
   AuthenticatedAdminPartnersRoute: typeof AuthenticatedAdminPartnersRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminGoRoute: AuthenticatedAdminGoRoute,
   AuthenticatedAdminPartnersRoute: AuthenticatedAdminPartnersRoute,
 }
 
@@ -1776,6 +1837,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsSlugRoute: ClubsSlugRoute,
   ClubsEditRoute: ClubsEditRoute,
   EventIdRoute: EventIdRoute,
+  GoSlugRoute: GoSlugRoute,
   OrganizersSlugRoute: OrganizersSlugRoute,
   OrganizersEditRoute: OrganizersEditRoute,
   PartnersSlugRoute: PartnersSlugRoute,
@@ -1789,6 +1851,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalendarIndexRoute: CalendarIndexRoute,
   CategoryIndexRoute: CategoryIndexRoute,
   ClubsIndexRoute: ClubsIndexRoute,
+  GoIndexRoute: GoIndexRoute,
   OrganizerIndexRoute: OrganizerIndexRoute,
   OrganizersIndexRoute: OrganizersIndexRoute,
   PartnersIndexRoute: PartnersIndexRoute,

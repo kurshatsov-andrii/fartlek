@@ -1047,6 +1047,34 @@ export type Database = {
         }
         Relationships: []
       }
+      go_pages: {
+        Row: {
+          content: NonNullable<Json>
+          created_at: string
+          id: string
+          position: number
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          position?: number
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       guest_start_likes: {
         Row: {
           created_at: string
