@@ -15,7 +15,8 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "./plugins/lovable-android-min-sdk",
@@ -30,7 +31,8 @@
     "android": {
       "package": "app.fartlekevents.v257br",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A1A1B"
       }
     }
   }
