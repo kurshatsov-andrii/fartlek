@@ -5,7 +5,7 @@ import type { StartDetailData, StartSummaryData } from "@/lib/api-schemas/start"
 import { calendarCity, kyivToday } from "@/lib/calendar-discovery";
 import { calendarLocation } from "@/lib/calendar-location";
 import { imageDeliveryUrl } from "@/lib/image-delivery";
-import { canShowRegisterButton, deriveRegistrationState, type RegistrationInput } from "@/lib/registration-status";
+import { acceptsRegistration, canShowRegisterButton, deriveRegistrationState, type RegistrationInput } from "@/lib/registration-status";
 import { duplicatesPlatformEvent } from "@/lib/starts-catalog";
 import { findCityCoords } from "@/lib/uaCities";
 
@@ -96,9 +96,11 @@ export async function listUpcomingStarts(supabase: Client): Promise<StartSummary
   return [...rows.values()].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, "uk"));
 }
 
-function registration(input: Omit<RegistrationInput, "today">, hasLink: boolean) {
+/** A platform event is entered in the app, so its button needs registration to be really open;
+ *  an outside start only links to its organizer's page, where the listing rule applies. */
+function registration(input: Omit<RegistrationInput, "today">, hasLink: boolean, inApp = false) {
   const full = { ...input, today: kyivToday() };
-  return { registration: deriveRegistrationState(full), canRegister: hasLink && canShowRegisterButton(full) };
+  return { registration: deriveRegistrationState(full), canRegister: hasLink && (inApp ? acceptsRegistration(full) : canShowRegisterButton(full)) };
 }
 
 const absolute = (site: string, url: string | null | undefined) =>
@@ -119,7 +121,7 @@ export async function getStartDetail(supabase: Client, source: "event" | "start"
       distances: kmList(active.map((d) => d.distance_km)), organizer: e.organizer_name, category: e.category,
       imageUrl: image(e.image_url, 320), posterUrl: image(e.image_url, 1080), time: e.event_time?.slice(0, 5) ?? null,
       description: plainText(e.description), isPaid: e.is_paid,
-      ...registration({ explicit: e.registration_status, opensOn: e.registration_opens_on, closed: e.registration_closed, cancelled: e.status === "cancelled", defaultOpen: true, openUntil: e.registration_open_until, date: e.event_date }, true),
+      ...registration({ explicit: e.registration_status, opensOn: e.registration_opens_on, closed: e.registration_closed || e.status === "completed", cancelled: e.status === "cancelled", defaultOpen: true, openUntil: e.registration_open_until, date: e.event_date }, true, true),
       registrationOpensOn: e.registration_opens_on, registerUrl: url, siteUrl: url,
       options: active.map((d) => ({ name: d.name?.trim() || `${Number(d.distance_km)} км`, price: e.is_paid ? Number(d.price) : null })),
     };

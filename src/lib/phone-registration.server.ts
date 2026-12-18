@@ -5,7 +5,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { apiError } from "@/lib/api-route";
 import type { RegistrationOptionsData } from "@/lib/api-schemas/registration";
 import { kyivToday } from "@/lib/calendar-discovery";
-import { canShowRegisterButton } from "@/lib/registration-status";
+import { acceptsRegistration } from "@/lib/registration-status";
 
 type Client = SupabaseClient<Database>;
 
@@ -20,10 +20,11 @@ async function publishedEvent(supabase: Client, eventId: string) {
 
 type EventRow = Awaited<ReturnType<typeof publishedEvent>>;
 
+/** Entries are taken only while registration is really open; an announced ("expected") one is not open yet. */
 const isOpen = (e: EventRow) =>
-  canShowRegisterButton({
-    explicit: e.registration_status, opensOn: e.registration_opens_on, closed: e.registration_closed, cancelled: e.status === "cancelled",
-    defaultOpen: true, openUntil: e.registration_open_until, date: e.event_date, today: kyivToday(),
+  acceptsRegistration({
+    explicit: e.registration_status, opensOn: e.registration_opens_on, closed: e.registration_closed || e.status === "completed",
+    cancelled: e.status === "cancelled", defaultOpen: true, openUntil: e.registration_open_until, date: e.event_date, today: kyivToday(),
   });
 
 async function profileComplete(supabase: Client, userId: string) {

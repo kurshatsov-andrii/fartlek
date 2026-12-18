@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { deriveRegistrationState as d, canShowRegisterButton as show } from "./registration-status";
+import { deriveRegistrationState as d, canShowRegisterButton as show, acceptsRegistration as accepts } from "./registration-status";
 const today = "2027-01-10";
 describe("registration state", () => {
   it("cancelled wins", () => expect(d({ cancelled: true, defaultOpen: true, date: "2027-05-01", today })).toBe("cancelled"));
@@ -24,4 +24,21 @@ describe("registration state", () => {
   it("card keeps register button two days before the start", () => expect(show({ date: "2027-01-12", today })).toBe(true));
   it("card hides register button for past start", () => expect(show({ explicit: "open", date: "2027-01-01", today })).toBe(false));
   it("card keeps register button for unconfirmed future start", () => expect(show({ date: "2027-05-01", today })).toBe(true));
+});
+
+describe("entries are accepted only while registration is open", () => {
+  const base = { defaultOpen: true, date: "2027-03-21", today: "2026-12-18" };
+  it("an announced registration without an opening date takes no entries", () => {
+    expect(accepts({ ...base, explicit: "expected" })).toBe(false);
+  });
+  it("an opening date in the future takes no entries, one that has come does", () => {
+    expect(accepts({ ...base, explicit: "expected", opensOn: "2027-01-10" })).toBe(false);
+    expect(accepts({ ...base, explicit: "expected", opensOn: "2026-12-01" })).toBe(true);
+  });
+  it("an open platform event takes entries; a closed, cancelled or finished one does not", () => {
+    expect(accepts(base)).toBe(true);
+    expect(accepts({ ...base, closed: true })).toBe(false);
+    expect(accepts({ ...base, cancelled: true })).toBe(false);
+    expect(accepts({ ...base, date: "2026-12-19" })).toBe(false);
+  });
 });

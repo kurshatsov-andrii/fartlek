@@ -75,3 +75,10 @@ export function canShowRegisterButton(input: RegistrationInput): boolean {
   if (input.date && isEventCompleted(input.date, input.openUntil, input.today)) return false;
   return true;
 }
+
+/** Whether an entry can be made right now: only a registration that is actually open, never one that is
+ *  only announced ("expected"), closed, cancelled or unconfirmed. The site's form and the phone app both use it. */
+export function acceptsRegistration(input: RegistrationInput): boolean {
+  if (deriveRegistrationState(input) !== "open") return false;
+  return !(input.date && isEventCompleted(input.date, input.openUntil, input.today));
+}

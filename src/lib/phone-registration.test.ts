@@ -9,10 +9,10 @@ vi.mock("@/lib/payment-create.server", () => ({ createWayForPayCheckout: payment
 
 import { registerForEvent, startPayment } from "./phone-registration.server";
 
-function client(status: string, promoError: boolean = false) {
+function client(status: string, promoError: boolean = false, registrationStatus: string | null = null) {
   let registrations = 0;
   const from = vi.fn((table: string) => {
-    const data = table === "events" ? { id: "event", event_date: "2027-05-01", status: "published", is_paid: true }
+    const data = table === "events" ? { id: "event", event_date: "2027-05-01", status: "published", is_paid: true, registration_status: registrationStatus }
       : table === "profiles" ? { full_name: "Test", birth_date: "1990-01-01", gender: "male", city: "Київ" }
         : table === "distances" ? { id: "distance", price: 300, is_relay: false }
           : table === "athletes" ? { id: "athlete" }
@@ -39,6 +39,15 @@ describe("phone registration promos", () => {
   });
   it("a rejected promo leaves a registration and reports the unapplied discount", async () => {
     await expect(registerForEvent(client("pending", true).db, "user", input)).resolves.toEqual({ registrationId: "registration", needsPayment: true, promoApplied: false });
+  });
+});
+
+describe("phone registration before it opens", () => {
+  it("an announced but not yet open registration is refused and nothing is saved", async () => {
+    const { db, rpc } = client("free", false, "expected");
+    await expect(registerForEvent(db, "user", { id: "event", distanceId: "distance", participantId: "athlete" })).rejects.toThrow("REGISTRATION_CLOSED");
+    expect(db.from).not.toHaveBeenCalledWith("registrations");
+    expect(rpc).not.toHaveBeenCalled();
   });
 });
 
