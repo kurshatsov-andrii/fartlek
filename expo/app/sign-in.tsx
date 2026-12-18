@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text, type TextInputInstanc
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GoogleButton } from "@/components/GoogleButton";
+import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { lovable, NativeSignInError } from "@/integrations/lovable";
@@ -98,7 +99,10 @@ export default function SignInScreen() {
         contentContainerStyle={{ ...readable, paddingBottom: insets.bottom + 32 }}
       >
         <View className="gap-group px-margin pt-inset">
-          <Text className="text-[17px] leading-[22px] text-muted-foreground">Той самий акаунт, що й на сайті Фартлек.</Text>
+          <View className="items-center">
+            <Logo size={96} />
+          </View>
+          <Text className="text-center text-[17px] leading-[22px] text-muted-foreground">Той самий акаунт, що й на сайті Фартлек.</Text>
           <GoogleButton label="Продовжити з Google" disabled={busy} onPress={() => void withGoogle()} />
           <View className="gap-item">
             <Input
