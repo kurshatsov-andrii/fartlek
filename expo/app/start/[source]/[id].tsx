@@ -207,9 +207,16 @@ export default function StartScreen() {
         <View className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
           <View style={readable}>
             {link ? (
-              <Button className="min-h-[52px]" onPress={() => void WebBrowser.openBrowserAsync(link)}>
-                {detail.source === "event" ? "Зареєструватися на сайті" : "Перейти до реєстрації"}
-              </Button>
+              detail.source === "event" ? (
+                // Platform events are entered here; the registration shows up in the cabinet and on the site alike.
+                <Button className="min-h-[52px]" onPress={() => router.push(`/register/${detail.id}`)}>
+                  Зареєструватися
+                </Button>
+              ) : (
+                <Button className="min-h-[52px]" onPress={() => void WebBrowser.openBrowserAsync(link)}>
+                  Перейти до реєстрації
+                </Button>
+              )
             ) : detail.siteUrl ? (
               <Button variant="tinted" className="min-h-[52px]" onPress={() => void WebBrowser.openBrowserAsync(detail.siteUrl ?? "")}>
                 Відкрити на сайті Фартлек

@@ -35,6 +35,22 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface CheckPromoCodeInput {
+  id: string;
+  distanceId: string;
+  code: string;
+}
+export interface CheckPromoCodeOutput {
+  valid: boolean;
+  discount: number;
+  finalPrice: number;
+}
+/** What a promo code takes off the price of one distance for the signed-in person. */
+export function checkPromoCode(input: CheckPromoCodeInput): Promise<CheckPromoCodeOutput> {
+  const { id, ...rest } = input;
+  return api.post<CheckPromoCodeOutput>(`/api/public/events/${encodeURIComponent(String(id))}/promo`, rest);
+}
+
 export interface GetAccountOutput {
   email: string | null;
   fullName: string | null;
@@ -42,6 +58,39 @@ export interface GetAccountOutput {
 /** The signed-in person's name and email. */
 export function getAccount(): Promise<GetAccountOutput> {
   return api.get<GetAccountOutput>(`/api/public/account`);
+}
+
+export interface GetRegistrationOptionsInput {
+  id: string;
+}
+export interface GetRegistrationOptionsOutput {
+  eventId: string;
+  title: string;
+  date: string;
+  open: boolean;
+  eventFull: boolean;
+  profileComplete: boolean;
+  profileUrl: string;
+  eventUrl: string;
+  hasPromoCodes: boolean;
+  distances: {
+    id: string;
+    name: string;
+    price: number;
+    spotsLeft: number | null;
+    siteOnly: boolean;
+  }[];
+  participants: {
+    id: string;
+    name: string;
+    isSelf: boolean;
+    registeredDistanceIds: string[];
+  }[];
+}
+/** Distances, participants and prices the signed-in person can register with for one event. */
+export function getRegistrationOptions(input: GetRegistrationOptionsInput): Promise<GetRegistrationOptionsOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetRegistrationOptionsOutput>(`/api/public/events/${encodeURIComponent(String(id))}/registration` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface GetSiteLinksOutput {
@@ -155,6 +204,23 @@ export function listStarts(): Promise<ListStartsOutput> {
   return api.get<ListStartsOutput>(`/api/public/starts`).then((data) => _knownEnums(data, {"props":{"starts":{"items":{"props":{"source":{"enum":["event","start","calendar"]}}}}}}) as ListStartsOutput);
 }
 
+export interface RegisterForEventInput {
+  id: string;
+  distanceId: string;
+  participantId: string;
+  promoCode?: string;
+}
+export interface RegisterForEventOutput {
+  registrationId: string;
+  needsPayment: boolean;
+  promoApplied: boolean;
+}
+/** Registers one of the signed-in person's participants for a distance of an event. */
+export function registerForEvent(input: RegisterForEventInput): Promise<RegisterForEventOutput> {
+  const { id, ...rest } = input;
+  return api.post<RegisterForEventOutput>(`/api/public/events/${encodeURIComponent(String(id))}/registration`, rest);
+}
+
 export interface RemoveSavedStartInput {
   source: "event" | "start" | "calendar";
   id: string;
@@ -178,4 +244,17 @@ export interface SaveStartOutput {
 /** Saves one published start for the signed-in person. */
 export function saveStart(input: SaveStartInput): Promise<SaveStartOutput> {
   return api.post<SaveStartOutput>(`/api/public/saved-starts`, input);
+}
+
+export interface StartPaymentInput {
+  id: string;
+}
+export interface StartPaymentOutput {
+  url: string;
+  manual: boolean;
+}
+/** Opens payment for the signed-in person's own unpaid registration. */
+export function startPayment(input: StartPaymentInput): Promise<StartPaymentOutput> {
+  const { id, ...rest } = input;
+  return api.post<StartPaymentOutput>(`/api/public/registrations/${encodeURIComponent(String(id))}/payment`, rest);
 }

@@ -1,11 +1,14 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
+import { useState } from "react";
 import { Platform, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { QrCode } from "@/components/QrCode";
 import { Button } from "@/components/ui/Button";
+import { startPayment } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
+import { problemText } from "@/lib/registration";
 import { needsPayment, paymentLabel } from "@/lib/registrations";
 import { longDate } from "@/lib/starts";
 import { numerals, useThemeColors } from "@/lib/theme";
@@ -20,6 +23,24 @@ export default function TicketScreen() {
   const ticket = registrations.find((r) => r.id === id);
   const unpaid = ticket ? needsPayment(ticket.status) : false;
   const qrSize = Math.min(280, width - 80);
+  const [paying, setPaying] = useState(false);
+  const [payProblem, setPayProblem] = useState<string | null>(null);
+
+  async function pay() {
+    if (!ticket || paying) return;
+    setPaying(true);
+    setPayProblem(null);
+    try {
+      const payment = await startPayment({ id: ticket.id });
+      await WebBrowser.openBrowserAsync(payment.url);
+      // The payment is confirmed on the server; the ticket shows it once the person is back.
+      await reload();
+    } catch (error) {
+      setPayProblem(problemText(error, "Не вдалося відкрити оплату. Спробуйте ще раз"));
+    } finally {
+      setPaying(false);
+    }
+  }
   const facts = ticket
     ? [
         [ticket.teamName ? "Команда" : "Учасник", ticket.teamName ?? ticket.participant],
@@ -42,7 +63,7 @@ export default function TicketScreen() {
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
         }}
       />
-      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ ...readable, paddingBottom: (ticket ? 96 : 32) + insets.bottom }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ ...readable, paddingBottom: (ticket ? 128 : 32) + insets.bottom }}>
         {ticket ? (
           <View className="gap-group px-margin pt-inset">
             <View className="gap-inline">
@@ -102,9 +123,16 @@ export default function TicketScreen() {
       {ticket ? (
         <View className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
           <View style={readable}>
-            <Button variant={unpaid ? "default" : "tinted"} className="min-h-[52px]" onPress={() => void WebBrowser.openBrowserAsync(ticket.ticketUrl)}>
-              {unpaid ? "Оплатити на сайті" : "Відкрити квиток на сайті"}
-            </Button>
+            {payProblem ? <Text className="pb-stack text-center text-[15px] text-destructive">{payProblem}</Text> : null}
+            {unpaid ? (
+              <Button className={`min-h-[52px] ${paying ? "opacity-50" : ""}`} disabled={paying} onPress={() => void pay()}>
+                {paying ? "Відкриваю оплату…" : "Оплатити"}
+              </Button>
+            ) : (
+              <Button variant="tinted" className="min-h-[52px]" onPress={() => void WebBrowser.openBrowserAsync(ticket.ticketUrl)}>
+                Відкрити квиток на сайті
+              </Button>
+            )}
           </View>
         </View>
       ) : null}
