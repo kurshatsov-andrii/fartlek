@@ -52,7 +52,7 @@ export default function StartsScreen() {
                 tick();
                 setFamily(f.id);
               }}
-              className={`min-h-[44px] items-center justify-center rounded-full px-4 ${active ? "bg-primary" : "bg-secondary active:bg-muted"}`}
+              className={`min-h-[44px] items-center justify-center rounded-full min-w-[44px] px-3 ${active ? "bg-primary" : "bg-secondary active:bg-muted"}`}
             >
               <Text className={`text-[15px] font-semibold ${active ? "text-primary-foreground" : "text-foreground"}`}>{f.label}</Text>
             </Pressable>

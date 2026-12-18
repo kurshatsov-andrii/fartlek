@@ -69,7 +69,7 @@ export const FAMILIES = [
   { id: "run", label: "Біг", categories: ["run", "half_marathon", "marathon", "ultra", "cross", "online"] },
   { id: "trail", label: "Трейл", categories: ["trail"] },
   { id: "tri", label: "Тріатлон", categories: ["triathlon", "duathlon", "aquathlon", "swim", "cycling"] },
-  { id: "ocr", label: "Перешкоди", categories: ["ocr"] },
+  { id: "ocr", label: "OCR", categories: ["ocr"] },
   { id: "other", label: "Інше", categories: [] as string[] },
 ] as const;
 export type FamilyId = (typeof FAMILIES)[number]["id"];
