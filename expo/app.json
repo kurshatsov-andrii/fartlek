@@ -7,11 +7,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "scheme": "pb87e16a4d48748fd8f66fbbf2b0ac3dd",
-    "platforms": [
-      "ios",
-      "android",
-      "web"
-    ],
+    "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -32,7 +28,10 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.fartlekevents.v257br"
+      "package": "app.fartlekevents.v257br",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png"
+      }
     }
   }
 }
