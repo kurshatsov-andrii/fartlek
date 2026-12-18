@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "@/integrations/supabase/types";
 import type { StartDetailData, StartSummaryData } from "@/lib/api-schemas/start";
@@ -10,6 +10,14 @@ import { duplicatesPlatformEvent } from "@/lib/starts-catalog";
 import { findCityCoords } from "@/lib/uaCities";
 
 type Client = SupabaseClient<Database>;
+
+/** Reads published data as a visitor. The public operations use it, so a lapsed session on the phone still gets the calendar. */
+export function publicClient(): Client {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) throw new Error("Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY");
+  return createClient<Database>(url, key, { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } });
+}
 
 const storageUrl = () => process.env["SUPABASE_URL"] ?? import.meta.env.VITE_SUPABASE_URL;
 const image = (src: string | null | undefined, width: number) => (src ? imageDeliveryUrl(src, width, 78, storageUrl()) : null);

@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { apiGet, apiHandlers } from "@/lib/api-route";
 import { StartSummary } from "@/lib/api-schemas/start";
-import { listUpcomingStarts } from "@/lib/phone-starts.server";
+import { listUpcomingStarts, publicClient } from "@/lib/phone-starts.server";
 
 export const Route = createFileRoute("/api/public/starts")({
   server: {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/api/public/starts")({
         summary: "Upcoming starts from the public calendar, earliest first.",
         public: true,
         output: z.object({ starts: z.array(StartSummary) }),
-        handler: async ({ supabase }) => ({ starts: await listUpcomingStarts(supabase) }),
+        handler: async () => ({ starts: await listUpcomingStarts(publicClient()) }),
       }),
     ),
   },

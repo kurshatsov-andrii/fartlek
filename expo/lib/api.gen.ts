@@ -35,6 +35,24 @@ function _knownEnums(value: unknown, shape: EnumShape): unknown {
   return value;
 }
 
+export interface GetAccountOutput {
+  email: string | null;
+  fullName: string | null;
+}
+/** The signed-in person's name and email. */
+export function getAccount(): Promise<GetAccountOutput> {
+  return api.get<GetAccountOutput>(`/api/public/account`);
+}
+
+export interface GetSiteLinksOutput {
+  accountUrl: string;
+  privacyUrl: string;
+}
+/** The site pages the app sends people to: the account page and the privacy policy. */
+export function getSiteLinks(): Promise<GetSiteLinksOutput> {
+  return api.get<GetSiteLinksOutput>(`/api/public/site-links`);
+}
+
 export interface GetStartInput {
   source: "event" | "start" | "calendar";
   id: string;
@@ -72,6 +90,50 @@ export function getStart(input: GetStartInput): Promise<GetStartOutput> {
   return api.get<GetStartOutput>(`/api/public/starts/${encodeURIComponent(String(source))}/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest))).then((data) => _knownEnums(data, {"props":{"source":{"enum":["event","start","calendar"]},"registration":{"enum":["open","expected","closed","cancelled","unknown"]}}}) as GetStartOutput);
 }
 
+export interface ListRegistrationsOutput {
+  registrations: {
+    id: string;
+    eventId: string;
+    title: string;
+    date: string;
+    time: string | null;
+    location: string | null;
+    distance: string;
+    bibNumber: number | null;
+    status: "pending" | "paid" | "failed" | "refunded" | "free" | "__unknown__";
+    participant: string | null;
+    teamName: string | null;
+    imageUrl: string | null;
+    qrPayload: string;
+    ticketUrl: string;
+  }[];
+}
+/** The signed-in person's registrations with their tickets. */
+export function listRegistrations(): Promise<ListRegistrationsOutput> {
+  return api.get<ListRegistrationsOutput>(`/api/public/registrations`).then((data) => _knownEnums(data, {"props":{"registrations":{"items":{"props":{"status":{"enum":["pending","paid","failed","refunded","free"]}}}}}}) as ListRegistrationsOutput);
+}
+
+export interface ListSavedStartsOutput {
+  starts: {
+    source: "event" | "start" | "calendar" | "__unknown__";
+    id: string;
+    title: string;
+    date: string;
+    location: string | null;
+    city: string | null;
+    lat: number | null;
+    lng: number | null;
+    distances: string;
+    organizer: string | null;
+    category: string | null;
+    imageUrl: string | null;
+  }[];
+}
+/** The signed-in person's saved starts, the same ones as on the site. */
+export function listSavedStarts(): Promise<ListSavedStartsOutput> {
+  return api.get<ListSavedStartsOutput>(`/api/public/saved-starts`).then((data) => _knownEnums(data, {"props":{"starts":{"items":{"props":{"source":{"enum":["event","start","calendar"]}}}}}}) as ListSavedStartsOutput);
+}
+
 export interface ListStartsOutput {
   starts: {
     source: "event" | "start" | "calendar" | "__unknown__";
@@ -91,4 +153,29 @@ export interface ListStartsOutput {
 /** Upcoming starts from the public calendar, earliest first. */
 export function listStarts(): Promise<ListStartsOutput> {
   return api.get<ListStartsOutput>(`/api/public/starts`).then((data) => _knownEnums(data, {"props":{"starts":{"items":{"props":{"source":{"enum":["event","start","calendar"]}}}}}}) as ListStartsOutput);
+}
+
+export interface RemoveSavedStartInput {
+  source: "event" | "start" | "calendar";
+  id: string;
+}
+export interface RemoveSavedStartOutput {
+  saved: boolean;
+}
+/** Removes one start from the signed-in person's saved starts. */
+export function removeSavedStart(input: RemoveSavedStartInput): Promise<RemoveSavedStartOutput> {
+  const { source, id, ...rest } = input;
+  return api.delete<RemoveSavedStartOutput>(`/api/public/saved-starts/${encodeURIComponent(String(source))}/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface SaveStartInput {
+  source: "event" | "start" | "calendar";
+  id: string;
+}
+export interface SaveStartOutput {
+  saved: boolean;
+}
+/** Saves one published start for the signed-in person. */
+export function saveStart(input: SaveStartInput): Promise<SaveStartOutput> {
+  return api.post<SaveStartOutput>(`/api/public/saved-starts`, input);
 }

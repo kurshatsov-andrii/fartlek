@@ -3,6 +3,72 @@
   "unknownEnumValue": "__unknown__",
   "operations": [
     {
+      "name": "getAccount",
+      "method": "GET",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "The signed-in person's name and email.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fullName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "fullName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getSiteLinks",
+      "method": "GET",
+      "path": "/api/public/site-links",
+      "file": "src/routes/api/public/site-links.ts",
+      "summary": "The site pages the app sends people to: the account page and the privacy policy.",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "accountUrl": {
+            "type": "string"
+          },
+          "privacyUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accountUrl",
+          "privacyUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getStart",
       "method": "GET",
       "path": "/api/public/starts/$source/$id",
@@ -270,6 +336,283 @@
       }
     },
     {
+      "name": "listRegistrations",
+      "method": "GET",
+      "path": "/api/public/registrations",
+      "file": "src/routes/api/public/registrations.ts",
+      "summary": "The signed-in person's registrations with their tickets.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "registrations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "time": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "location": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "distance": {
+                  "type": "string"
+                },
+                "bibNumber": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "paid",
+                    "failed",
+                    "refunded",
+                    "free"
+                  ]
+                },
+                "participant": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "teamName": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "imageUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "qrPayload": {
+                  "type": "string"
+                },
+                "ticketUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "eventId",
+                "title",
+                "date",
+                "time",
+                "location",
+                "distance",
+                "bibNumber",
+                "status",
+                "participant",
+                "teamName",
+                "imageUrl",
+                "qrPayload",
+                "ticketUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "registrations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSavedStarts",
+      "method": "GET",
+      "path": "/api/public/saved-starts",
+      "file": "src/routes/api/public/saved-starts.ts",
+      "summary": "The signed-in person's saved starts, the same ones as on the site.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "starts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "event",
+                    "start",
+                    "calendar"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "location": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "city": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lat": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lng": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "distances": {
+                  "type": "string"
+                },
+                "organizer": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "category": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "imageUrl": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "source",
+                "id",
+                "title",
+                "date",
+                "location",
+                "city",
+                "lat",
+                "lng",
+                "distances",
+                "organizer",
+                "category",
+                "imageUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "starts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listStarts",
       "method": "GET",
       "path": "/api/public/starts",
@@ -404,26 +747,122 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "removeSavedStart",
+      "method": "DELETE",
+      "path": "/api/public/saved-starts/$source/$id",
+      "file": "src/routes/api/public/saved-starts.$source.$id.ts",
+      "summary": "Removes one start from the signed-in person's saved starts.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "event",
+              "start",
+              "calendar"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "source",
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveStart",
+      "method": "POST",
+      "path": "/api/public/saved-starts",
+      "file": "src/routes/api/public/saved-starts.ts",
+      "summary": "Saves one published start for the signed-in person.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "event",
+              "start",
+              "calendar"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "source",
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "saved"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/account.ts": "sha256:fc8e07b0d89163c790ff66c3f5cf7c527f8a60616c8edd71466a7d8f74cfd50e",
     "src/lib/api-schemas/start.ts": "sha256:e5f330bc0c3caa55642431571e5f9606b0f943043b95c802341bb16240550083",
     "src/lib/calendar-discovery.ts": "sha256:0787abae1c05c52bfbc56ae78bfe9afce39cd665be62b85f4df94f7fb3ee1fef",
     "src/lib/calendar-location.ts": "sha256:6fd1a621681fd99702f161b5b4c392c74ac13a44dbe1885b02e1f7e3e7dd27c8",
     "src/lib/event-date.ts": "sha256:f68855a1aa1ee2551097f443de9a9135e18299c33ea7aa0cd205c1c58087d541",
     "src/lib/image-delivery.ts": "sha256:091a2719147d15c7f021061043dec1625ab4f8fcad68aeaac3af776260ed201e",
-    "src/lib/phone-starts.server.ts": "sha256:28bb1d48bdb0e4366d18665592994d8faf218ecaf4609fc19eceadf03df0a97a",
+    "src/lib/phone-account.server.ts": "sha256:426b341aa6721583a444c5cb08888e06caf29e3b93764d3201b39056f7c252a9",
+    "src/lib/phone-starts.server.ts": "sha256:d8d863aefd7a5f08a0e3d7096753742fb116d6dca6e73b159bf373e14212d976",
     "src/lib/registration-status.ts": "sha256:1332f7535746c16fb275307c1b967bd87b51908d47e082d31e048a8277da8621",
     "src/lib/start-filters.ts": "sha256:2e2eb259c7c77faf4c8d80dfd638b86f381146c8d12ad45eacf0a0a7767f323f",
     "src/lib/starts-catalog.ts": "sha256:995d39daf81c1a7d13d6824ae90df20bbf6fb44d6865dba9398230080a0f3fd2",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/ticket-identity.ts": "sha256:10b51f1d07d3b2acfe94f85dbd251390808563840a30b8be26539cc1d0eac8a3",
     "src/lib/translit-city.ts": "sha256:5787e818c07cb6989c7280c582041ab22c6bb8d7ad002dfd46fd8a922116683f",
     "src/lib/uaCities.ts": "sha256:048fa24fd1b777a7ca73a3ced0a1c953f8f4d4847f086fe5d04403f78a6bd2dc",
-    "src/routes/api/public/starts.$source.$id.ts": "sha256:84ed0a83283a8bfa425ab847a38d21e101af50ea386ef5a961e3edcb9e267503",
-    "src/routes/api/public/starts.ts": "sha256:4a8a1444f5bce54b9f03283ffbb75237f2195f3ba4d1bd9217e96fdac4b56315",
+    "src/routes/api/public/account.ts": "sha256:139aa1dd8c258b0944ecad9dcc0712d5f9be6449ba5024fc46283bb194880330",
+    "src/routes/api/public/registrations.ts": "sha256:2f436eb0f45cd45f9bb7c944029bb02cd09ffe1e3b6247d4792cec78b488e79d",
+    "src/routes/api/public/saved-starts.$source.$id.ts": "sha256:be6338d9d6939a8eeb6e9c474ba178adde2e1191189a26bc75e04073487179a1",
+    "src/routes/api/public/saved-starts.ts": "sha256:0cde576ff6a798c4325b2f15e2945343ca5cbce5c04cd8d05b3ecc559918c388",
+    "src/routes/api/public/site-links.ts": "sha256:8833315a7b0629bc8b698da7fdc18a132cbcc8e67f68111cf0d10d82b402d683",
+    "src/routes/api/public/starts.$source.$id.ts": "sha256:7c6608134cde3ff32d70e910c5407981f742d08956b6a3aec5d155328f7436b2",
+    "src/routes/api/public/starts.ts": "sha256:f013e90694de1a5aa30cdaf8187c48a327320054cdd81f1715547b6b15b08cd7",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }
 }

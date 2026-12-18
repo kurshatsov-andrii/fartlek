@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useState } from "react";
 import { Platform, ScrollView, Share, Text, View } from "react-native";
@@ -13,6 +13,7 @@ import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
 import { categoryLabel, dayOf, longDate, startKey } from "@/lib/starts";
 import { numerals, useThemeColors } from "@/lib/theme";
+import { type SavedStart, useSaved } from "@/lib/use-saved";
 import { useStarts } from "@/lib/use-starts";
 
 const SOURCES = ["event", "start", "calendar"] as const;
@@ -27,12 +28,22 @@ const REGISTRATION: Record<string, string> = {
 
 const price = (value: number) => (value > 0 ? `${value} грн` : "безкоштовно");
 
+/** The list fields of a start, which is what a saved start keeps. */
+function summaryOf(s: SavedStart): SavedStart {
+  return {
+    source: s.source, id: s.id, title: s.title, date: s.date, location: s.location, city: s.city, lat: s.lat, lng: s.lng,
+    distances: s.distances, organizer: s.organizer, category: s.category, imageUrl: s.imageUrl,
+  };
+}
+
 export default function StartScreen() {
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ source: string; id: string }>();
   const source = SOURCES.find((s) => s === params.source) as Source | undefined;
+  const router = useRouter();
   const { starts } = useStarts();
+  const saved = useSaved();
   const known = starts.find((s) => startKey(s) === `${params.source}:${params.id}`);
   const [detail, setDetail] = useState<GetStartOutput | null>(null);
   const [ratio, setRatio] = useState(1);
@@ -66,6 +77,7 @@ export default function StartScreen() {
   // A start that is about to begin no longer takes entries, so "open" is said only while the button is offered.
   const state = detail && (detail.registration !== "open" || detail.canRegister) ? REGISTRATION[detail.registration] : undefined;
   const hasAction = Boolean(link || detail?.siteUrl);
+  const isSaved = start ? saved.isSaved(start) : false;
 
   return (
     <View className="flex-1 bg-background">
@@ -79,16 +91,30 @@ export default function StartScreen() {
           headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
         }}
       />
-      {shareUrl && start ? (
+      {start ? (
         <HeaderActions
           actions={[
             {
-              icon: "square.and.arrow.up",
-              label: "Поділитися",
+              icon: isSaved ? "bookmark.fill" : "bookmark",
+              android: isSaved ? "bookmark_added" : "bookmark",
+              label: isSaved ? "Прибрати зі збережених" : "Зберегти",
               onPress: () => {
-                Share.share({ message: `${start.title} — ${longDate(start.date)}\n${shareUrl}` }).catch(() => {});
+                // Saving is tied to the account, so the way in comes first.
+                if (saved.signedIn) void saved.toggle(summaryOf(start));
+                else router.push("/sign-in");
               },
             },
+            ...(shareUrl
+              ? [
+                  {
+                    icon: "square.and.arrow.up" as const,
+                    label: "Поділитися",
+                    onPress: () => {
+                      Share.share({ message: `${start.title} — ${longDate(start.date)}\n${shareUrl}` }).catch(() => {});
+                    },
+                  },
+                ]
+              : []),
           ]}
         />
       ) : null}

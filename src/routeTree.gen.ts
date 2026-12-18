@@ -82,6 +82,10 @@ import { Route as TicketIdRouteImport } from './routes/ticket/$id'
 import { Route as TipsIndexRouteImport } from './routes/tips/index'
 import { Route as AuthenticatedAdminGoRouteImport } from './routes/_authenticated/admin/go'
 import { Route as AuthenticatedAdminPartnersRouteImport } from './routes/_authenticated/admin/partners'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicRegistrationsRouteImport } from './routes/api/public/registrations'
+import { Route as ApiPublicSavedStartsRouteImport } from './routes/api/public/saved-starts'
+import { Route as ApiPublicSiteLinksRouteImport } from './routes/api/public/site-links'
 import { Route as ApiPublicStartsRouteImport } from './routes/api/public/starts'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as EventsIdIndexRouteImport } from './routes/events/$id/index'
@@ -98,6 +102,7 @@ import { Route as OrganizerEventsIdAnalyticsRouteImport } from './routes/organiz
 import { Route as OrganizerEventsIdCampaignRouteImport } from './routes/organizer/events/$id/campaign'
 import { Route as OrganizerEventsIdChangesRouteImport } from './routes/organizer/events/$id/changes'
 import { Route as OrganizerEventsIdPromoCodesRouteImport } from './routes/organizer/events/$id/promo-codes'
+import { Route as ApiPublicSavedStartsSourceIdRouteImport } from './routes/api/public/saved-starts.$source.$id'
 import { Route as ApiPublicStartsSourceIdRouteImport } from './routes/api/public/starts.$source.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -465,6 +470,26 @@ const AuthenticatedAdminPartnersRoute =
     path: '/admin/partners',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRegistrationsRoute = ApiPublicRegistrationsRouteImport.update({
+  id: '/api/public/registrations',
+  path: '/api/public/registrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSavedStartsRoute = ApiPublicSavedStartsRouteImport.update({
+  id: '/api/public/saved-starts',
+  path: '/api/public/saved-starts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSiteLinksRoute = ApiPublicSiteLinksRouteImport.update({
+  id: '/api/public/site-links',
+  path: '/api/public/site-links',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicStartsRoute = ApiPublicStartsRouteImport.update({
   id: '/api/public/starts',
   path: '/api/public/starts',
@@ -550,6 +575,12 @@ const OrganizerEventsIdPromoCodesRoute =
     path: '/organizer/events/$id/promo-codes',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSavedStartsSourceIdRoute =
+  ApiPublicSavedStartsSourceIdRouteImport.update({
+    id: '/$source/$id',
+    path: '/$source/$id',
+    getParentRoute: () => ApiPublicSavedStartsRoute,
+  } as any)
 const ApiPublicStartsSourceIdRoute = ApiPublicStartsSourceIdRouteImport.update({
   id: '/$source/$id',
   path: '/$source/$id',
@@ -629,6 +660,10 @@ export interface FileRoutesByFullPath {
   '/tips/': typeof TipsIndexRoute
   '/admin/go': typeof AuthenticatedAdminGoRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/registrations': typeof ApiPublicRegistrationsRoute
+  '/api/public/saved-starts': typeof ApiPublicSavedStartsRouteWithChildren
+  '/api/public/site-links': typeof ApiPublicSiteLinksRoute
   '/api/public/starts': typeof ApiPublicStartsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
@@ -645,6 +680,7 @@ export interface FileRoutesByFullPath {
   '/organizer/events/$id/changes': typeof OrganizerEventsIdChangesRoute
   '/organizer/events/$id/promo-codes': typeof OrganizerEventsIdPromoCodesRoute
   '/organizer/events/$id/': typeof OrganizerEventsIdIndexRoute
+  '/api/public/saved-starts/$source/$id': typeof ApiPublicSavedStartsSourceIdRoute
   '/api/public/starts/$source/$id': typeof ApiPublicStartsSourceIdRoute
 }
 export interface FileRoutesByTo {
@@ -720,6 +756,10 @@ export interface FileRoutesByTo {
   '/tips': typeof TipsIndexRoute
   '/admin/go': typeof AuthenticatedAdminGoRoute
   '/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/registrations': typeof ApiPublicRegistrationsRoute
+  '/api/public/saved-starts': typeof ApiPublicSavedStartsRouteWithChildren
+  '/api/public/site-links': typeof ApiPublicSiteLinksRoute
   '/api/public/starts': typeof ApiPublicStartsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
@@ -736,6 +776,7 @@ export interface FileRoutesByTo {
   '/organizer/events/$id/changes': typeof OrganizerEventsIdChangesRoute
   '/organizer/events/$id/promo-codes': typeof OrganizerEventsIdPromoCodesRoute
   '/organizer/events/$id': typeof OrganizerEventsIdIndexRoute
+  '/api/public/saved-starts/$source/$id': typeof ApiPublicSavedStartsSourceIdRoute
   '/api/public/starts/$source/$id': typeof ApiPublicStartsSourceIdRoute
 }
 export interface FileRoutesById {
@@ -813,6 +854,10 @@ export interface FileRoutesById {
   '/tips/': typeof TipsIndexRoute
   '/_authenticated/admin/go': typeof AuthenticatedAdminGoRoute
   '/_authenticated/admin/partners': typeof AuthenticatedAdminPartnersRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/registrations': typeof ApiPublicRegistrationsRoute
+  '/api/public/saved-starts': typeof ApiPublicSavedStartsRouteWithChildren
+  '/api/public/site-links': typeof ApiPublicSiteLinksRoute
   '/api/public/starts': typeof ApiPublicStartsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/events/$id/participants': typeof EventsIdParticipantsRoute
@@ -829,6 +874,7 @@ export interface FileRoutesById {
   '/organizer/events/$id/changes': typeof OrganizerEventsIdChangesRoute
   '/organizer/events/$id/promo-codes': typeof OrganizerEventsIdPromoCodesRoute
   '/organizer/events/$id/': typeof OrganizerEventsIdIndexRoute
+  '/api/public/saved-starts/$source/$id': typeof ApiPublicSavedStartsSourceIdRoute
   '/api/public/starts/$source/$id': typeof ApiPublicStartsSourceIdRoute
 }
 export interface FileRouteTypes {
@@ -906,6 +952,10 @@ export interface FileRouteTypes {
     | '/tips/'
     | '/admin/go'
     | '/admin/partners'
+    | '/api/public/account'
+    | '/api/public/registrations'
+    | '/api/public/saved-starts'
+    | '/api/public/site-links'
     | '/api/public/starts'
     | '/api/public/version'
     | '/events/$id/participants'
@@ -922,6 +972,7 @@ export interface FileRouteTypes {
     | '/organizer/events/$id/changes'
     | '/organizer/events/$id/promo-codes'
     | '/organizer/events/$id/'
+    | '/api/public/saved-starts/$source/$id'
     | '/api/public/starts/$source/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -997,6 +1048,10 @@ export interface FileRouteTypes {
     | '/tips'
     | '/admin/go'
     | '/admin/partners'
+    | '/api/public/account'
+    | '/api/public/registrations'
+    | '/api/public/saved-starts'
+    | '/api/public/site-links'
     | '/api/public/starts'
     | '/api/public/version'
     | '/events/$id/participants'
@@ -1013,6 +1068,7 @@ export interface FileRouteTypes {
     | '/organizer/events/$id/changes'
     | '/organizer/events/$id/promo-codes'
     | '/organizer/events/$id'
+    | '/api/public/saved-starts/$source/$id'
     | '/api/public/starts/$source/$id'
   id:
     | '__root__'
@@ -1089,6 +1145,10 @@ export interface FileRouteTypes {
     | '/tips/'
     | '/_authenticated/admin/go'
     | '/_authenticated/admin/partners'
+    | '/api/public/account'
+    | '/api/public/registrations'
+    | '/api/public/saved-starts'
+    | '/api/public/site-links'
     | '/api/public/starts'
     | '/api/public/version'
     | '/events/$id/participants'
@@ -1105,6 +1165,7 @@ export interface FileRouteTypes {
     | '/organizer/events/$id/changes'
     | '/organizer/events/$id/promo-codes'
     | '/organizer/events/$id/'
+    | '/api/public/saved-starts/$source/$id'
     | '/api/public/starts/$source/$id'
   fileRoutesById: FileRoutesById
 }
@@ -1180,6 +1241,10 @@ export interface RootRouteChildren {
   PaymentSuccessIndexRoute: typeof PaymentSuccessIndexRoute
   StartsIndexRoute: typeof StartsIndexRoute
   TipsIndexRoute: typeof TipsIndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicRegistrationsRoute: typeof ApiPublicRegistrationsRoute
+  ApiPublicSavedStartsRoute: typeof ApiPublicSavedStartsRouteWithChildren
+  ApiPublicSiteLinksRoute: typeof ApiPublicSiteLinksRoute
   ApiPublicStartsRoute: typeof ApiPublicStartsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   EventsIdParticipantsRoute: typeof EventsIdParticipantsRoute
@@ -1711,6 +1776,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPartnersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/registrations': {
+      id: '/api/public/registrations'
+      path: '/api/public/registrations'
+      fullPath: '/api/public/registrations'
+      preLoaderRoute: typeof ApiPublicRegistrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/saved-starts': {
+      id: '/api/public/saved-starts'
+      path: '/api/public/saved-starts'
+      fullPath: '/api/public/saved-starts'
+      preLoaderRoute: typeof ApiPublicSavedStartsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/site-links': {
+      id: '/api/public/site-links'
+      path: '/api/public/site-links'
+      fullPath: '/api/public/site-links'
+      preLoaderRoute: typeof ApiPublicSiteLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/starts': {
       id: '/api/public/starts'
       path: '/api/public/starts'
@@ -1823,6 +1916,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrganizerEventsIdPromoCodesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/saved-starts/$source/$id': {
+      id: '/api/public/saved-starts/$source/$id'
+      path: '/$source/$id'
+      fullPath: '/api/public/saved-starts/$source/$id'
+      preLoaderRoute: typeof ApiPublicSavedStartsSourceIdRouteImport
+      parentRoute: typeof ApiPublicSavedStartsRoute
+    }
     '/api/public/starts/$source/$id': {
       id: '/api/public/starts/$source/$id'
       path: '/$source/$id'
@@ -1845,6 +1945,17 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface ApiPublicSavedStartsRouteChildren {
+  ApiPublicSavedStartsSourceIdRoute: typeof ApiPublicSavedStartsSourceIdRoute
+}
+
+const ApiPublicSavedStartsRouteChildren: ApiPublicSavedStartsRouteChildren = {
+  ApiPublicSavedStartsSourceIdRoute: ApiPublicSavedStartsSourceIdRoute,
+}
+
+const ApiPublicSavedStartsRouteWithChildren =
+  ApiPublicSavedStartsRoute._addFileChildren(ApiPublicSavedStartsRouteChildren)
 
 interface ApiPublicStartsRouteChildren {
   ApiPublicStartsSourceIdRoute: typeof ApiPublicStartsSourceIdRoute
@@ -1930,6 +2041,10 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentSuccessIndexRoute: PaymentSuccessIndexRoute,
   StartsIndexRoute: StartsIndexRoute,
   TipsIndexRoute: TipsIndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicRegistrationsRoute: ApiPublicRegistrationsRoute,
+  ApiPublicSavedStartsRoute: ApiPublicSavedStartsRouteWithChildren,
+  ApiPublicSiteLinksRoute: ApiPublicSiteLinksRoute,
   ApiPublicStartsRoute: ApiPublicStartsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   EventsIdParticipantsRoute: EventsIdParticipantsRoute,
