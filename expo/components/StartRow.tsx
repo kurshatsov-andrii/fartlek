@@ -15,7 +15,8 @@ export function StartRow({ start, today, showMonth = false }: { start: Start; to
       href={{ pathname: "/start/[source]/[id]", params: { source: start.source, id: start.id } }}
       accessibilityLabel={`${start.title}, ${dayOf(start.date)}.${month}${start.city ? `, ${start.city}` : ""}`}
     >
-      <View className="min-h-[72px] flex-row items-center gap-item px-margin py-item active:bg-secondary">
+      {/* No pressed-state class here: it would make this View take the tap away from the link on a phone. ZoomLink shows the pressed state. */}
+      <View className="min-h-[72px] flex-row items-center gap-item px-margin py-item">
         <View className="w-[52px] items-center">
           <Text className="text-foreground" style={{ fontFamily: numerals, fontSize: 28, lineHeight: 34 }}>
             {dayOf(start.date)}
