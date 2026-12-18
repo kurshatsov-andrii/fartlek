@@ -11,8 +11,10 @@ import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { getStart, type GetStartOutput } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
+import { entriesForEvent } from "@/lib/registrations";
 import { categoryLabel, dayOf, longDate, startKey } from "@/lib/starts";
 import { numerals, useThemeColors } from "@/lib/theme";
+import { useCabinet } from "@/lib/use-registrations";
 import { type SavedStart, useSaved } from "@/lib/use-saved";
 import { useStarts } from "@/lib/use-starts";
 
@@ -44,6 +46,7 @@ export default function StartScreen() {
   const router = useRouter();
   const { starts } = useStarts();
   const saved = useSaved();
+  const { registrations } = useCabinet();
   const known = starts.find((s) => startKey(s) === `${params.source}:${params.id}`);
   const [detail, setDetail] = useState<GetStartOutput | null>(null);
   const [ratio, setRatio] = useState(1);
@@ -75,8 +78,15 @@ export default function StartScreen() {
       ].filter((fact): fact is [string, string] => Boolean(fact[1]))
     : [];
   // A start that is about to begin no longer takes entries, so "open" is said only while the button is offered.
-  const state = detail && (detail.registration !== "open" || detail.canRegister) ? REGISTRATION[detail.registration] : undefined;
-  const hasAction = Boolean(link || detail?.siteUrl);
+  // Someone already entered sees their ticket instead of a second registration.
+  const entries = detail?.source === "event" ? entriesForEvent(registrations, detail.id) : [];
+  const entered = entries.length > 0;
+  const state = entered
+    ? "Ви вже зареєстровані"
+    : detail && (detail.registration !== "open" || detail.canRegister)
+      ? REGISTRATION[detail.registration]
+      : undefined;
+  const hasAction = Boolean(entered || link || detail?.siteUrl);
   const isSaved = start ? saved.isSaved(start) : false;
 
   return (
@@ -206,7 +216,14 @@ export default function StartScreen() {
       {detail && hasAction ? (
         <View className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
           <View style={readable}>
-            {link ? (
+            {entered ? (
+              <Button
+                className="min-h-[52px]"
+                onPress={() => (entries.length === 1 && entries[0] ? router.push({ pathname: "/ticket/[id]", params: { id: entries[0].id } }) : router.push("/account"))}
+              >
+                {entries.length === 1 ? "Переглянути квиток" : "Мої реєстрації"}
+              </Button>
+            ) : link ? (
               detail.source === "event" ? (
                 // Platform events are entered here; the registration shows up in the cabinet and on the site alike.
                 <Button className="min-h-[52px]" onPress={() => router.push(`/register/${detail.id}`)}>

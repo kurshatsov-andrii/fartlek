@@ -24,3 +24,7 @@ export const paymentLabel = (status: string) => STATUS[status] ?? "Стан оп
 
 /** Only an unpaid registration still needs something from the person. */
 export const needsPayment = (status: string) => status === "pending" || status === "failed";
+
+/** The person's entries for one event; a refunded entry no longer counts, so they can enter again. */
+export const entriesForEvent = <T extends { eventId: string; status: string }>(registrations: T[], eventId: string) =>
+  registrations.filter((r) => r.eventId === eventId && r.status !== "refunded");
