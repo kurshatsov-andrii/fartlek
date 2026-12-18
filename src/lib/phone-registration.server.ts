@@ -135,7 +135,10 @@ export async function registerForEvent(supabase: Client, userId: string, input: 
     // A code that stopped being valid leaves the registration in place at the full price, as on the site.
     promoApplied = !applied.error;
   }
-  return { registrationId: reg.id, needsPayment: paid, promoApplied };
+  // Read the durable status: a full promo discount is confirmed atomically with its redemption.
+  const { data: saved, error: savedError } = await supabase.from("registrations").select("payment_status").eq("id", reg.id).eq("user_id", userId).single();
+  if (savedError) throw savedError;
+  return { registrationId: reg.id, needsPayment: saved.payment_status === "pending" || saved.payment_status === "failed", promoApplied };
 }
 
 /** The page where the caller pays for their own unpaid registration. */
@@ -157,6 +160,8 @@ export async function startPayment(supabase: Client, userId: string, registratio
       const query = new URLSearchParams({ data: liqpay.checkout.data, signature: liqpay.checkout.signature });
       return { url: `${liqpay.checkout.action}?${query.toString()}`, manual: false };
     }
+    if (!liqpay.error?.includes("не налаштував реквізити LiqPay")) throw apiError(409, "PAYMENT_FAILED");
+    throw apiError(409, "PAYMENT_UNAVAILABLE");
   }
-  throw apiError(409, "PAYMENT_UNAVAILABLE");
+  throw apiError(409, "PAYMENT_FAILED");
 }

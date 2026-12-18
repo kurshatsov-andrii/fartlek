@@ -232,6 +232,13 @@
       "when": 1797418886542,
       "tag": "0032_create_go_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797591214195,
+      "tag": "0033_confirm_fully_discounted_registration",
+      "breakpoints": true
     }
   ]
 }

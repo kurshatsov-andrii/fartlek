@@ -25,6 +25,7 @@ const PROBLEMS: Record<string, string> = {
   EVENT_FULL: "На цій події вже немає вільних місць",
   ALREADY_PAID: "Цю реєстрацію вже оплачено",
   PAYMENT_UNAVAILABLE: "Організатор ще не налаштував оплату для цієї події",
+  PAYMENT_FAILED: "Не вдалося відкрити оплату. Спробуйте ще раз із квитка",
 };
 
 /** A plain sentence for what the server refused; anything else is a connection or server fault. */

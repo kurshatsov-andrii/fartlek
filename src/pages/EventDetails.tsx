@@ -287,7 +287,9 @@ const EventDetails = () => {
       if (pErr) toast.error(pErr.message);
       else toast.success(t.promo.discountApplied);
     }
-    if (isPaidReg) {
+    const { data: savedRegistration, error: savedRegistrationError } = await supabase.from("registrations").select("payment_status").eq("id", reg.id).single();
+    if (savedRegistrationError) { setBusy(false); toast.error(t.common.error); navigate(`/ticket/${reg.id}`); return; }
+    if (savedRegistration.payment_status === "pending" || savedRegistration.payment_status === "failed") {
       if (event.payment_url) {
         window.open(event.payment_url, "_blank", "noopener,noreferrer");
       } else {

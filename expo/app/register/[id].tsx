@@ -66,6 +66,7 @@ export default function RegisterScreen() {
   const [checking, setChecking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
+  const [completed, setCompleted] = useState<{ id: string; note: string } | null>(null);
   const signedIn = Boolean(session);
 
   const load = useCallback(() => {
@@ -116,12 +117,19 @@ export default function RegisterScreen() {
   }
 
   async function submit() {
-    if (!id || !distance || !participant || busy) return;
+    if (!id || !distance || !participant || busy || completed) return;
     setBusy(true);
     setRefusal(null);
     try {
       const result = await registerForEvent({ id, distanceId: distance.id, participantId: participant.id, ...(discount > 0 && promo ? { promoCode: promo.code } : {}) });
       success();
+      if (discount > 0 && promo && !result.promoApplied) {
+        setPromo(null);
+        setPromoNote("Промокод не застосовано");
+        setCompleted({ id: result.registrationId, note: `Реєстрацію створено, але промокод уже не діє. До сплати — ${money(distance.price)}. Оплату можна відкрити з квитка.` });
+        await reloadCabinet();
+        return;
+      }
       if (result.needsPayment) {
         try {
           const payment = await startPayment({ id: result.registrationId });
@@ -292,10 +300,10 @@ export default function RegisterScreen() {
         {options && !blocked && options.profileComplete ? (
           <View className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
             <View style={readable} className="gap-stack">
-              {refusal || already ? <Text className="text-center text-[15px] text-destructive">{refusal ?? "Цього учасника вже зареєстровано на цю дистанцію"}</Text> : null}
-              <Button className={`min-h-[52px] ${ready && !busy ? "" : "opacity-50"}`} disabled={!ready || busy} onPress={() => void submit()}>
+              {completed ? <Text className="text-center text-[15px] text-foreground">{completed.note}</Text> : refusal || already ? <Text className="text-center text-[15px] text-destructive">{refusal ?? "Цього учасника вже зареєстровано на цю дистанцію"}</Text> : null}
+              {completed ? <Button className="min-h-[52px]" onPress={() => router.replace(`/ticket/${completed.id}`)}>Перейти до квитка</Button> : <Button className={`min-h-[52px] ${ready && !busy ? "" : "opacity-50"}`} disabled={!ready || busy} onPress={() => void submit()}>
                 {busy ? "Реєструю…" : paid && due > 0 ? `Зареєструватися й оплатити ${money(due)}` : "Зареєструватися"}
-              </Button>
+              </Button>}
             </View>
           </View>
         ) : null}
