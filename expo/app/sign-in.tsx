@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, type TextInputInstance, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { GoogleButton } from "@/components/GoogleButton";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { lovable, NativeSignInError } from "@/integrations/lovable";
 import { getSiteLinks } from "@/lib/api.gen";
 import { readable } from "@/lib/layout";
 import { signIn } from "@/lib/supabase-auth";
@@ -37,6 +39,28 @@ export default function SignInScreen() {
     );
   }, []);
 
+  const leave = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace("/account");
+  };
+
+  const withGoogle = async () => {
+    if (busy) return;
+    setBusy(true);
+    setProblem(null);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google");
+      // Closing the browser is a change of mind, not a failure.
+      if (result.error instanceof NativeSignInError && result.error.code === "cancelled") return;
+      if (result.error) setProblem("Не вдалося увійти через Google. Спробуйте ще раз.");
+      else if (!result.redirected) leave();
+    } catch {
+      setProblem("Не вдалося увійти через Google. Спробуйте ще раз.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const submit = async () => {
     if (busy) return;
     const address = email.trim();
@@ -48,8 +72,7 @@ export default function SignInScreen() {
     setProblem(null);
     try {
       await signIn(address, password);
-      if (router.canGoBack()) router.back();
-      else router.replace("/account");
+      leave();
     } catch (error) {
       setProblem(problemOf(error));
     } finally {
@@ -76,6 +99,7 @@ export default function SignInScreen() {
       >
         <View className="gap-group px-margin pt-inset">
           <Text className="text-[17px] leading-[22px] text-muted-foreground">Той самий акаунт, що й на сайті Фартлек.</Text>
+          <GoogleButton label="Продовжити з Google" disabled={busy} onPress={() => void withGoogle()} />
           <View className="gap-item">
             <Input
               value={email}
@@ -114,7 +138,7 @@ export default function SignInScreen() {
           {accountUrl ? (
             <View className="gap-stack">
               <Text className="text-[15px] leading-[20px] text-muted-foreground">
-                Немає акаунта або забули пароль? Це робиться на сайті. Якщо ви входите там через Google, спершу задайте пароль через «Забули пароль».
+                Немає акаунта або забули пароль? Це робиться на сайті.
               </Text>
               <Button variant="tinted" onPress={() => void WebBrowser.openBrowserAsync(accountUrl)}>
                 Відкрити сайт Фартлек
