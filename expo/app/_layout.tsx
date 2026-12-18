@@ -19,6 +19,8 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { SpaceGrotesk_700Bold, useFonts } from "@expo-google-fonts/space-grotesk";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -57,6 +59,8 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  // Date numerals fall back to the system face until the font arrives.
+  useFonts({ SpaceGrotesk_700Bold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -84,14 +88,16 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
-                <StatusBar style="auto" />
+                <StatusBar style="light" />
                 <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
+                  <LovableApiGate>
+                    <Stack
+                      screenOptions={{
+                        headerShown: false,
+                        ...platformStackOptions,
+                      }}
+                    />
+                  </LovableApiGate>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>

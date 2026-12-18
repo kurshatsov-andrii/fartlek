@@ -176,3 +176,19 @@
 - [x] Let the administrator edit every NGO page in the admin panel, with automatic English translation of changed text
 - [x] Verified all seven pages in the browser in both languages, one-row menu at 1280 px and phone layout without overflow; tests and typecheck pass
 - [ ] Verify saving in the live administrator editor — no administrator session was available for browser testing
+
+## Мобільний застосунок Фартлек (iOS та Android)
+
+Спільні акаунти й дані з сайтом. Телефон читає дані лише через операції в `src/routes/api/public/` (`expo/lib/api.gen.ts`).
+
+- [x] Календар стартів із пошуком і фільтром за видом
+- [x] Схематична мапа України з містами стартів
+- [x] Сторінка старту з афішею, описом і переходом до реєстрації
+- [ ] Вхід у застосунку (email і пароль) — чекає на клієнт входу, який платформа створює на початку наступного запиту; після цього запустити встановлення `supabase-auth-expo`
+- [ ] Збережені старти (ті самі, що на сайті)
+- [ ] Кабінет: реєстрації та квитки з QR
+- [ ] Видалення акаунта в застосунку й сторінка політики конфіденційності — вимога App Store та Google Play
+- [ ] Власна іконка застосунку (зараз тимчасова)
+- [ ] Англійська мова в застосунку
+- [ ] Записати правило про застосунок в AGENTS.md, коли там зʼявиться місце
+- [ ] Після встановлення входу перевірити: публічні операції з простроченим токеном мають відповідати як гостю (зараз 500 на недійсний токен)
