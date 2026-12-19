@@ -112,7 +112,7 @@ const Starts = () => {
   }, [localizedRows, q, month, city, region, organizer, sport, distance, paid, distanceBucket, year]);
 
   const todayStr = new Date().toISOString().slice(0, 10);
-  // Owner rule: a start counts as finished from the day before its date,
+  // Owner rule: a start counts as finished from its own date,
   // unless the organizer kept registration open until a later date.
   const upcomingAll = filtered
     .filter((r) => !r.event_date || !isEventCompleted(r.event_date, r.registration_open_until, todayStr))

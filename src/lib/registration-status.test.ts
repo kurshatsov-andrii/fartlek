@@ -12,11 +12,11 @@ describe("registration state", () => {
   it("platform announcement opens on the specified date", () => expect(d({ explicit: "expected", opensOn: today, defaultOpen: true, date: "2027-05-01", today })).toBe("open"));
   it("card hides register button when admin closed registration", () => expect(show({ explicit: "closed", date: "2027-05-01", today })).toBe(false));
   it("card hides register button for cancelled start", () => expect(show({ explicit: "cancelled", date: "2027-05-01", today })).toBe(false));
-  it("card hides register button on event day — finished from the day before", () => expect(show({ date: today, today })).toBe(false));
-  it("card hides register button the day before the start", () => expect(show({ date: "2027-01-11", today })).toBe(false));
+  it("card hides register button on event day", () => expect(show({ date: today, today })).toBe(false));
+  it("card keeps register button the day before the start", () => expect(show({ date: "2027-01-11", today })).toBe(true));
   it("owner override keeps register button the day before the start", () => expect(show({ date: "2027-01-11", openUntil: "2027-01-11", today })).toBe(true));
   it("owner override keeps register button on the event day itself", () => expect(show({ date: today, openUntil: today, today })).toBe(true));
-  it("owner override stops working after its date", () => expect(show({ date: "2027-01-11", openUntil: "2027-01-09", today })).toBe(false));
+  it("owner override stops working after its date", () => expect(show({ date: "2027-01-10", openUntil: "2027-01-09", today })).toBe(false));
   it("owner override keeps a past start open until its date", () => expect(show({ date: "2027-01-01", openUntil: "2027-02-01", today })).toBe(true));
   it("owner override keeps a past start registered as open", () => expect(d({ explicit: "open", date: "2027-01-01", openUntil: "2027-02-01", today })).toBe("open"));
   it("closed registration still wins over the override", () => expect(d({ explicit: "closed", date: "2027-05-01", openUntil: "2027-02-01", today })).toBe("closed"));
@@ -39,6 +39,7 @@ describe("entries are accepted only while registration is open", () => {
     expect(accepts(base)).toBe(true);
     expect(accepts({ ...base, closed: true })).toBe(false);
     expect(accepts({ ...base, cancelled: true })).toBe(false);
-    expect(accepts({ ...base, date: "2026-12-19" })).toBe(false);
+    expect(accepts({ ...base, date: "2026-12-19" })).toBe(true);
+    expect(accepts({ ...base, date: "2026-12-18" })).toBe(false);
   });
 });

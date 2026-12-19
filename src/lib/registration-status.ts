@@ -67,7 +67,7 @@ export function sourceHost(url: string | null): string | null {
 }
 
 /** Listing cards must not offer registration once it is closed or cancelled; a past event date counts as closed,
- *  and per the owner rule a start is already finished the day before its date — unless the owner kept
+ *  and per the owner rule a start is finished from its own date (the day before is still open) — unless the owner kept
  *  registration open until a later date (openUntil). */
 export function canShowRegisterButton(input: RegistrationInput): boolean {
   const state = deriveRegistrationState(input);

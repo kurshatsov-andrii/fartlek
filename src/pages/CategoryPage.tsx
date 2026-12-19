@@ -195,7 +195,7 @@ const CategoryPage = () => {
     });
   }, [items, q, month, city, organizer, distanceBucket, paid]);
 
-  // Owner rule: a start counts as finished from the day before its date,
+  // Owner rule: a start counts as finished from its own date,
   // unless the organizer kept registration open until a later date.
   const upcomingAll = filtered
     .filter((i) => !i.date || !isEventCompleted(i.date, i.openUntil, todayStr))
