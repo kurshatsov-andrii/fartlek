@@ -111,41 +111,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://fartlek.com.ua/go</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/chlenstvo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/oseredky</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/zmagannya</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/volonterstvo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/partnery</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://fartlek.com.ua/go/zvity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://fartlek.com.ua/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -153,6 +118,11 @@
   <url>
     <loc>https://fartlek.com.ua/results</loc>
     <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/pidsumky-2026</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
@@ -276,8 +246,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/tips/starty/run-kharkiv-autumn-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/tips/starty/run-kharkiv-tg-insta</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -290,6 +266,12 @@
   <url>
     <loc>https://fartlek.com.ua/blog/sarzhyn-yar-run-2026</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/blog/maydan-winter-run-kharkiv</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -384,6 +366,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/blog/day-stayer</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/blog/winter-run</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/blog/fartlek-run-7</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/events/kharkiv-half-marathon-harkiv-2027</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://fartlek.com.ua/starts/11-y-blagodiynyy-zabig-do-dnya-svyatogo-mykolaya-probizhy-dopomozhy-2026-12-05</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -404,6 +404,12 @@
   <url>
     <loc>https://fartlek.com.ua/starts/newrun-l-viv-napivmarafon-2027-05-09</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/starts/4cup-run-2027-2027-01-17</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -434,6 +440,12 @@
   <url>
     <loc>https://fartlek.com.ua/starts/q-endurance-race-shlyah-nezlamnyh-2026-09-12</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/starts/jingle-bells-run-2026-12-19</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -516,6 +528,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/starts/gps-art-zabig-2027-01-01</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/starts/marafon-do-it-fast-2026-11-01</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -582,6 +600,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/starts/onlayn-zabig-run-amrap-season-1-2026-12-20</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/starts/treyl-stara-fortecya-2027-02-28</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/starts/open-water-fest-2026-2026-07-11</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -636,6 +666,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/starts/final-nyy-zabig-dnipro-2026-12-12</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/starts/35-rokiv-stiykosti-2026-08-24</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -654,13 +690,19 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fartlek.com.ua/starts/estafeta-pokolin-2026-09-20</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://fartlek.com.ua/starts/final-nyy-zabig-kyiv-2026-12-27</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://fartlek.com.ua/starts/final-nyy-zabig-kyiv-2026-12-27</loc>
+    <loc>https://fartlek.com.ua/starts/gucul-treyl-2027-04-17</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/starts/estafeta-pokolin-2026-09-20</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -680,6 +722,12 @@
   <url>
     <loc>https://fartlek.com.ua/starts/bigozbir-speka-2026-07-22</loc>
     <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/starts/iv-seaside-marathon-odesa-2027-04-25</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -876,6 +924,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://fartlek.com.ua/starts/indoor-aquathlon-2027-01-17</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://fartlek.com.ua/starts/litniy-blagodiynyy-treyl-bezdryk-2026-kremenec-2026-08-02</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -974,6 +1028,12 @@
   <url>
     <loc>https://fartlek.com.ua/clubs/bigovyc-klub-igorya-vedmedya</loc>
     <lastmod>2026-10-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fartlek.com.ua/clubs/odesa-running</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

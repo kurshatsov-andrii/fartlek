@@ -91,6 +91,7 @@ function ResultsPage() {
         </section>
 
         <section className="rounded-2xl border border-border bg-card p-6 flex flex-wrap gap-3">
+          <Link to="/pidsumky-2026" className="rounded-full border border-primary/60 px-5 py-2 font-medium text-primary hover:bg-primary/10">{L("Підсумки 2026", "2026 in review")}</Link>
           <Link to="/starts" className="rounded-full bg-primary text-primary-foreground px-5 py-2 font-medium">{L("Знайти старт", "Find a race")}</Link>
           <Link to="/for-organizers" className="rounded-full border border-border px-5 py-2 font-medium hover:text-primary">{L("Організаторам", "For organizers")}</Link>
           <Link to="/contacts" className="rounded-full border border-border px-5 py-2 font-medium hover:text-primary">{L("Контакти", "Contacts")}</Link>

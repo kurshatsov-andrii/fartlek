@@ -21,6 +21,7 @@ import { Route as ForOrganizersRouteImport } from './routes/for-organizers'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MyEventsRouteImport } from './routes/my-events'
+import { Route as Pidsumky2026RouteImport } from './routes/pidsumky-2026'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PublicOfferRouteImport } from './routes/public-offer'
@@ -165,6 +166,11 @@ const MapRoute = MapRouteImport.update({
 const MyEventsRoute = MyEventsRouteImport.update({
   id: '/my-events',
   path: '/my-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Pidsumky2026Route = Pidsumky2026RouteImport.update({
+  id: '/pidsumky-2026',
+  path: '/pidsumky-2026',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -619,6 +625,7 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
+  '/pidsumky-2026': typeof Pidsumky2026Route
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/public-offer': typeof PublicOfferRoute
@@ -718,6 +725,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
+  '/pidsumky-2026': typeof Pidsumky2026Route
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/public-offer': typeof PublicOfferRoute
@@ -819,6 +827,7 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/map': typeof MapRoute
   '/my-events': typeof MyEventsRoute
+  '/pidsumky-2026': typeof Pidsumky2026Route
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/public-offer': typeof PublicOfferRoute
@@ -920,6 +929,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/map'
     | '/my-events'
+    | '/pidsumky-2026'
     | '/privacy'
     | '/profile'
     | '/public-offer'
@@ -1019,6 +1029,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/map'
     | '/my-events'
+    | '/pidsumky-2026'
     | '/privacy'
     | '/profile'
     | '/public-offer'
@@ -1119,6 +1130,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/map'
     | '/my-events'
+    | '/pidsumky-2026'
     | '/privacy'
     | '/profile'
     | '/public-offer'
@@ -1220,6 +1232,7 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   MapRoute: typeof MapRoute
   MyEventsRoute: typeof MyEventsRoute
+  Pidsumky2026Route: typeof Pidsumky2026Route
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   PublicOfferRoute: typeof PublicOfferRoute
@@ -1387,6 +1400,13 @@ declare module '@tanstack/react-router' {
       path: '/my-events'
       fullPath: '/my-events'
       preLoaderRoute: typeof MyEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pidsumky-2026': {
+      id: '/pidsumky-2026'
+      path: '/pidsumky-2026'
+      fullPath: '/pidsumky-2026'
+      preLoaderRoute: typeof Pidsumky2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -2057,6 +2077,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   MapRoute: MapRoute,
   MyEventsRoute: MyEventsRoute,
+  Pidsumky2026Route: Pidsumky2026Route,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   PublicOfferRoute: PublicOfferRoute,

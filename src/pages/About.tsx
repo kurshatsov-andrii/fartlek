@@ -123,7 +123,8 @@ const About = () => {
               {L("Це всі ми разом. ❤️", "It’s all of us together. ❤️")}
             </p>
             <p className="mt-4">
-              <Link to="/results" className="font-semibold text-primary hover:underline">{L("Фартлек у цифрах →", "Fartlek in numbers →")}</Link>
+              <Link to="/results" className="font-semibold text-primary hover:underline">{L("Фартлек у цифрах →", "Fartlek in numbers →")}</Link>{" · "}
+              <Link to="/pidsumky-2026" className="font-semibold text-primary hover:underline">{L("Підсумки 2026 →", "2026 in review →")}</Link>
             </p>
           </div>
         </section>

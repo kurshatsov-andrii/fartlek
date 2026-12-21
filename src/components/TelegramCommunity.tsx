@@ -30,6 +30,7 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
         aboutText: "Ми — бігова спільнота Фартлек: за свободу вибору бігуна, єдність бігунів Харкова та інших міст і бігову культуру без поділу на «наших» і «чужих».",
         aboutCta: "Дізнатися більше про нас",
         statsCta: "Фартлек у цифрах",
+        reviewCta: "Підсумки 2026",
         contactsCta: "Контакти",
         channelTitle: "Телеграм-канал",
         channelText: "Анонси стартів, новини та важливі оновлення.",
@@ -48,6 +49,7 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
         aboutText: "We are the Fartlek running community: for the runner's freedom of choice, unity of runners in Kharkiv and beyond, and running culture without division into 'ours' and 'theirs'.",
         aboutCta: "Learn more about us",
         statsCta: "Fartlek in numbers",
+        reviewCta: "2026 in review",
         contactsCta: "Contacts",
         channelTitle: "Telegram channel",
         channelText: "Race announcements, news and important updates.",
@@ -78,6 +80,7 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
               {T.aboutText}{" "}
               <Link to="/about" className="font-semibold text-primary hover:underline">{T.aboutCta}</Link>{" · "}
               <Link to="/results" className="font-semibold text-primary hover:underline">{T.statsCta}</Link>{" · "}
+              <Link to="/pidsumky-2026" className="font-semibold text-primary hover:underline">{T.reviewCta}</Link>{" · "}
               <Link to="/contacts" className="font-semibold text-primary hover:underline">{T.contactsCta}</Link>
             </p>
           </div>
