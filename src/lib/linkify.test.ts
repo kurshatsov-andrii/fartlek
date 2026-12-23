@@ -58,3 +58,24 @@ describe("race dates are never phone links", () => {
     ]);
   });
 });
+
+describe("named article links", () => {
+  const text = "Реєстрація: [Kharkiv Half Marathon](https://fartlek.com.ua/events/kharkiv-half-marathon-harkiv-2027).";
+  const flat = (nodes: ReactNode[]): string =>
+    nodes.map((n) => (isValidElement(n) ? flat([(n.props as { children?: ReactNode }).children].flat()) : String(n ?? ""))).join("");
+
+  it("shows the name as the link and hides the address in articles", () => {
+    const nodes = linkifyText(text, false, true);
+    expect(collect(nodes).hrefs).toEqual(["https://fartlek.com.ua/events/kharkiv-half-marathon-harkiv-2027"]);
+    expect(flat(nodes)).toBe("Реєстрація: Kharkiv Half Marathon.");
+  });
+
+  it("leaves the brackets as written outside articles", () => {
+    expect(flat(linkifyText(text))).toContain("[Kharkiv Half Marathon](");
+  });
+
+  it("never turns a non-web address into a named link", () => {
+    const nodes = linkifyText("[натисни](javascript:alert(1))", false, true);
+    expect(collect(nodes).hrefs).toEqual([]);
+  });
+});
