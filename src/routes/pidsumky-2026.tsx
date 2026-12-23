@@ -1,3 +1,4 @@
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
@@ -106,7 +107,8 @@ function Review2026Page() {
           </p>
           <p className="mt-3 text-lg font-semibold">{L("До зустрічі на старті! 💙💛", "See you at the start! 💙💛")}</p>
         </article>
-        <section className="mt-10 rounded-2xl border border-border bg-card p-6 flex flex-wrap gap-3">
+        <KharkivSeasonLink className="mt-10" />
+        <section className="mt-4 rounded-2xl border border-border bg-card p-6 flex flex-wrap gap-3">
           <Link to="/starts" className="rounded-full bg-primary text-primary-foreground px-5 py-2 font-medium">{L("Знайти старт", "Find a race")}</Link>
           <Link to="/results" className="rounded-full border border-border px-5 py-2 font-medium hover:text-primary">{L("Фартлек у цифрах", "Fartlek in numbers")}</Link>
           <Link to="/blog" className="rounded-full border border-border px-5 py-2 font-medium hover:text-primary">{L("Звіти про пробіжки", "Run reports")}</Link>

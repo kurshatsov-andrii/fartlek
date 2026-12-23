@@ -1,3 +1,4 @@
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { useL } from "@/lib/use-l";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/lib/router-compat";
@@ -124,7 +125,8 @@ const About = () => {
             </p>
             <p className="mt-4">
               <Link to="/results" className="font-semibold text-primary hover:underline">{L("Фартлек у цифрах →", "Fartlek in numbers →")}</Link>{" · "}
-              <Link to="/pidsumky-2026" className="font-semibold text-primary hover:underline">{L("Підсумки 2026 →", "2026 in review →")}</Link>
+              <Link to="/pidsumky-2026" className="font-semibold text-primary hover:underline">{L("Підсумки 2026 →", "2026 in review →")}</Link>{" · "}
+              <KharkivSeasonLink variant="inline" arrow />
             </p>
           </div>
         </section>

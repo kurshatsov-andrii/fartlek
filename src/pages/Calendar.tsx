@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { SiSPartnerBanner } from "@/components/SiSPartnerBanner";
 import { InsuranceBanner } from "@/components/InsuranceBanner";
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -353,6 +354,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
             <PageViews pageKey={`page:${path.slice(1)}`} className="mt-3" />
           </div>
         </div>
+        {scope === "kharkiv" && <KharkivSeasonLink className="mb-8" />}
 
 
         <div className="flex justify-end mb-4">

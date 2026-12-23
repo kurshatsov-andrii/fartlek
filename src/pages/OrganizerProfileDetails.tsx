@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { ArrowLeft, Loader2, MapPin, Globe, Mail, Phone, Calendar, Users, Instagram, Facebook, Youtube, Send } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -145,6 +146,8 @@ const OrganizerProfileDetails = () => {
                 <p className="text-sm whitespace-pre-wrap text-muted-foreground">{org.description}</p>
               </div>
             )}
+
+            {(org.slug === "fartlek-events" || org.slug === "total-run") && <KharkivSeasonLink />}
 
             {(org.founded_year || org.members_count) && (
               <div className="bg-card p-6 rounded-2xl shadow-card">

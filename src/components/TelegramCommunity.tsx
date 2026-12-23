@@ -1,3 +1,4 @@
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { useEffect, useState } from "react";
 import { Send, MessagesSquare, Music2, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,7 @@ export const TelegramCommunity = ({ showBlog = false }: { showBlog?: boolean }) 
               <Link to="/about" className="font-semibold text-primary hover:underline">{T.aboutCta}</Link>{" · "}
               <Link to="/results" className="font-semibold text-primary hover:underline">{T.statsCta}</Link>{" · "}
               <Link to="/pidsumky-2026" className="font-semibold text-primary hover:underline">{T.reviewCta}</Link>{" · "}
+              <KharkivSeasonLink variant="inline" />{" · "}
               <Link to="/contacts" className="font-semibold text-primary hover:underline">{T.contactsCta}</Link>
             </p>
           </div>

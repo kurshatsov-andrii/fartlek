@@ -1,3 +1,4 @@
+import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "@/lib/router-compat";
 import { ArrowLeft, Calendar, MapPin, Images, Loader2, X } from "lucide-react";
@@ -68,6 +69,7 @@ const BlogPostPage = () => {
             )}
           </>
         )}
+        {post && <KharkivSeasonLink />}
         <BlogSocialLinks />
       </main>
       <Footer />
