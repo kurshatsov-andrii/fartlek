@@ -1160,7 +1160,7 @@
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/ticket-identity.ts": "sha256:10b51f1d07d3b2acfe94f85dbd251390808563840a30b8be26539cc1d0eac8a3",
     "src/lib/translit-city.ts": "sha256:5787e818c07cb6989c7280c582041ab22c6bb8d7ad002dfd46fd8a922116683f",
-    "src/lib/uaCities.ts": "sha256:048fa24fd1b777a7ca73a3ced0a1c953f8f4d4847f086fe5d04403f78a6bd2dc",
+    "src/lib/uaCities.ts": "sha256:6cef70f292bd9d4b6cc054f96840c5d1375cd4ea20bb095e410c6bff5a36219d",
     "src/routes/api/public/account.ts": "sha256:139aa1dd8c258b0944ecad9dcc0712d5f9be6449ba5024fc46283bb194880330",
     "src/routes/api/public/events.$id.promo.ts": "sha256:386e58bc6162f7498be224ca382cec1a3d20ccbf20868a77f11263c310e831da",
     "src/routes/api/public/events.$id.registration.ts": "sha256:72ccc7f385b8d7cb12dca3e38a97bcd04629926423d2d8249b1ed4ceb60c17af",
