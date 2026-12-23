@@ -21,7 +21,11 @@ export const Route = createFileRoute("/api/public/events/$id/registration")({
         summary: "Registers one of the signed-in person's participants for a distance of an event.",
         input: RegisterInput,
         output: RegisterResult,
-        handler: async ({ input, supabase, userId }) => registerForEvent(supabase, userId, input),
+        handler: async ({ input, supabase, userId, request }) =>
+          registerForEvent(supabase, userId, input, {
+            ip: request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+            userAgent: request.headers.get("user-agent"),
+          }),
       }),
     ),
   },

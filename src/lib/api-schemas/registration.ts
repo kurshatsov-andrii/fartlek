@@ -25,6 +25,14 @@ export const RegistrationOptions = z.object({
     }),
   ),
   participants: z.array(z.object({ id: z.uuid(), name: z.string(), isSelf: z.boolean(), registeredDistanceIds: z.array(z.uuid()) })),
+  /** The consent every participant signs before registering, with the emergency contact from their last one. */
+  consent: z.object({
+    title: z.string(),
+    intro: z.string(),
+    clauses: z.array(z.object({ title: z.string(), text: z.string() })),
+    emergencyName: z.string(),
+    emergencyPhone: z.string(),
+  }),
 });
 
 export const RegisterInput = z.object({
@@ -32,7 +40,15 @@ export const RegisterInput = z.object({
   distanceId: z.uuid(),
   participantId: z.uuid(),
   promoCode: z.string().trim().max(64).optional(),
+  /** Signed on the phone before the entry is made, for free and paid events alike. */
+  consent: z.object({
+    accepted: z.literal(true),
+    emergencyName: z.string().trim().min(1).max(120),
+    emergencyPhone: z.string().trim().min(1).max(40),
+  }),
 });
+
+export type RegisterInputData = z.output<typeof RegisterInput>;
 
 export const RegisterResult = z.object({ registrationId: z.uuid(), needsPayment: z.boolean(), promoApplied: z.boolean() });
 

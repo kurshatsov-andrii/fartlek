@@ -86,6 +86,16 @@ export interface GetRegistrationOptionsOutput {
     isSelf: boolean;
     registeredDistanceIds: string[];
   }[];
+  consent: {
+    title: string;
+    intro: string;
+    clauses: {
+      title: string;
+      text: string;
+    }[];
+    emergencyName: string;
+    emergencyPhone: string;
+  };
 }
 /** Distances, participants and prices the signed-in person can register with for one event. */
 export function getRegistrationOptions(input: GetRegistrationOptionsInput): Promise<GetRegistrationOptionsOutput> {
@@ -209,6 +219,11 @@ export interface RegisterForEventInput {
   distanceId: string;
   participantId: string;
   promoCode?: string;
+  consent: {
+    accepted: true;
+    emergencyName: string;
+    emergencyPhone: string;
+  };
 }
 export interface RegisterForEventOutput {
   registrationId: string;

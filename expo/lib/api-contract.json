@@ -226,6 +226,50 @@
               ],
               "additionalProperties": false
             }
+          },
+          "consent": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "intro": {
+                "type": "string"
+              },
+              "clauses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "emergencyName": {
+                "type": "string"
+              },
+              "emergencyPhone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "intro",
+              "clauses",
+              "emergencyName",
+              "emergencyPhone"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -239,7 +283,8 @@
           "eventUrl",
           "hasPromoCodes",
           "distances",
-          "participants"
+          "participants",
+          "consent"
         ],
         "additionalProperties": false
       }
@@ -979,12 +1024,37 @@
           "promoCode": {
             "type": "string",
             "maxLength": 64
+          },
+          "consent": {
+            "type": "object",
+            "properties": {
+              "accepted": {
+                "type": "boolean",
+                "const": true
+              },
+              "emergencyName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "emergencyPhone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "accepted",
+              "emergencyName",
+              "emergencyPhone"
+            ]
           }
         },
         "required": [
           "id",
           "distanceId",
-          "participantId"
+          "participantId",
+          "consent"
         ]
       },
       "output": {
@@ -1144,15 +1214,16 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/account.ts": "sha256:fc8e07b0d89163c790ff66c3f5cf7c527f8a60616c8edd71466a7d8f74cfd50e",
-    "src/lib/api-schemas/registration.ts": "sha256:111c513736705e7c327fd1efd343b4097803f6df1fac5e743c99a3e12c8f4798",
+    "src/lib/api-schemas/registration.ts": "sha256:5fc34db8c01299023f19d886158ebbce67f1c799944662c63f4eb4edcbbc9b6e",
     "src/lib/api-schemas/start.ts": "sha256:e5f330bc0c3caa55642431571e5f9606b0f943043b95c802341bb16240550083",
     "src/lib/calendar-discovery.ts": "sha256:0787abae1c05c52bfbc56ae78bfe9afce39cd665be62b85f4df94f7fb3ee1fef",
     "src/lib/calendar-location.ts": "sha256:6fd1a621681fd99702f161b5b4c392c74ac13a44dbe1885b02e1f7e3e7dd27c8",
+    "src/lib/consent-terms.ts": "sha256:521cfcdbd82c2bea07f7b06468ac4ce311c962cd630d52d044a591fbb9efd9d2",
     "src/lib/event-date.ts": "sha256:e4b2488b5a147b3a134efa25594e7a4805a521ee42f1bc0a008e8d5195896cbb",
     "src/lib/image-delivery.ts": "sha256:091a2719147d15c7f021061043dec1625ab4f8fcad68aeaac3af776260ed201e",
     "src/lib/payment-create.server.ts": "sha256:9f42544b3bb8632f395a40d6af787605259f8154e1a5b30430ca2073bcbfbb4b",
     "src/lib/phone-account.server.ts": "sha256:426b341aa6721583a444c5cb08888e06caf29e3b93764d3201b39056f7c252a9",
-    "src/lib/phone-registration.server.ts": "sha256:fae567fdbc362eb8c8ba224a3becd022d62949a296f4f8af8b4611c605574fc9",
+    "src/lib/phone-registration.server.ts": "sha256:9420dd46f72c7cc5d1f403afdd66ff0526f25c416ab57fa8a71eb5e6e5ec80ee",
     "src/lib/phone-starts.server.ts": "sha256:70d11815a9fb34c1c75722576b8f75892ab64f9c8099ce12d7b9190393fbae6a",
     "src/lib/registration-status.ts": "sha256:f3fa45290a080c803e3614cd6b825f05f02cc4f1aa18c71efb70f64789b304fe",
     "src/lib/start-filters.ts": "sha256:2e2eb259c7c77faf4c8d80dfd638b86f381146c8d12ad45eacf0a0a7767f323f",
@@ -1163,7 +1234,7 @@
     "src/lib/uaCities.ts": "sha256:6cef70f292bd9d4b6cc054f96840c5d1375cd4ea20bb095e410c6bff5a36219d",
     "src/routes/api/public/account.ts": "sha256:139aa1dd8c258b0944ecad9dcc0712d5f9be6449ba5024fc46283bb194880330",
     "src/routes/api/public/events.$id.promo.ts": "sha256:386e58bc6162f7498be224ca382cec1a3d20ccbf20868a77f11263c310e831da",
-    "src/routes/api/public/events.$id.registration.ts": "sha256:72ccc7f385b8d7cb12dca3e38a97bcd04629926423d2d8249b1ed4ceb60c17af",
+    "src/routes/api/public/events.$id.registration.ts": "sha256:b409817116664a543551a17249c3488b0d079386f655bf570f6f056e1747e603",
     "src/routes/api/public/registrations.$id.payment.ts": "sha256:0b02e2f7903f109a334842d4d0da25132c838821a46f28d463d23d3e3c81b946",
     "src/routes/api/public/registrations.ts": "sha256:2f436eb0f45cd45f9bb7c944029bb02cd09ffe1e3b6247d4792cec78b488e79d",
     "src/routes/api/public/saved-starts.$source.$id.ts": "sha256:be6338d9d6939a8eeb6e9c474ba178adde2e1191189a26bc75e04073487179a1",

@@ -17,7 +17,12 @@ export const amountDue = (price: number, discount: number) => Math.max(Math.roun
 
 export const money = (value: number) => `${Number.isInteger(value) ? value : value.toFixed(2)} грн`;
 
+/** The consent is signed once it was opened and accepted and an emergency contact is given. */
+export const consentSigned = (c: { accepted: boolean; emergencyName: string; emergencyPhone: string }) =>
+  c.accepted && Boolean(c.emergencyName.trim()) && Boolean(c.emergencyPhone.trim());
+
 const PROBLEMS: Record<string, string> = {
+  CONSENT_REQUIRED: "Спершу відкрийте й підпишіть Згоду на участь",
   REGISTRATION_CLOSED: "Реєстрацію на цю подію вже закрито",
   PROFILE_INCOMPLETE: "Спершу заповніть профіль: імʼя, дату народження, стать і місто",
   ALREADY_REGISTERED: "Цього учасника вже зареєстровано на цю дистанцію",

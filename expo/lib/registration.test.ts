@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { amountDue, canPick, firstPickable, money, problemText } from "./registration";
+import { amountDue, canPick, consentSigned, firstPickable, money, problemText } from "./registration";
 
 const distance = (id: string, over: Partial<{ spotsLeft: number | null; siteOnly: boolean }> = {}) => ({ id, price: 300, spotsLeft: null, siteOnly: false, ...over });
 
@@ -27,4 +27,12 @@ test("a promo code lowers the amount but never below zero", () => {
 test("a refusal from the server is said in plain words, anything else by the fallback", () => {
   expect(problemText({ body: { error: "DISTANCE_FULL" } }, "x")).toBe("На цій дистанції вже немає вільних місць");
   expect(problemText(new Error("network"), "Не вдалося зареєструватися")).toBe("Не вдалося зареєструватися");
+});
+
+test("registration waits for an opened, accepted consent with an emergency contact", () => {
+  const contact = { emergencyName: "Олена", emergencyPhone: "+380501112233" };
+  expect(consentSigned({ accepted: false, ...contact })).toBe(false);
+  expect(consentSigned({ accepted: true, emergencyName: " ", emergencyPhone: "+380501112233" })).toBe(false);
+  expect(consentSigned({ accepted: true, emergencyName: "Олена", emergencyPhone: "" })).toBe(false);
+  expect(consentSigned({ accepted: true, ...contact })).toBe(true);
 });

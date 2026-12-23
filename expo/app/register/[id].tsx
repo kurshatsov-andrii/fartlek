@@ -2,7 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { checkPromoCode, getRegistrationOptions, registerForEvent, startPayment,
 import { success, tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
 import { BackendUnavailableError } from "@/lib/lovable-api";
-import { amountDue, canPick, firstPickable, money, problemText } from "@/lib/registration";
+import { amountDue, canPick, consentSigned, firstPickable, money, problemText } from "@/lib/registration";
 import { longDate } from "@/lib/starts";
 import { useSession } from "@/lib/supabase-auth";
 import { symbolProps } from "@/lib/symbols";
@@ -49,6 +49,48 @@ function ChoiceRow({ title, note, trailing, selected, disabled, first, onPress }
   );
 }
 
+/** The consent in full, opened before it can be ticked; accepting it here is the participant's signature. */
+function ConsentSheet({ visible, consent, participant, event, date, onAccept, onClose }: { visible: boolean; consent: Options["consent"]; participant: string; event: string; date: string; onAccept: () => void; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+      <View className="flex-1 bg-background">
+        <ScrollView contentContainerStyle={{ ...readable, paddingTop: Platform.OS === "ios" ? 24 : insets.top + 16, paddingBottom: 24 }}>
+          <View className="gap-group px-margin">
+            <Text accessibilityRole="header" className="text-[20px] font-bold leading-[26px] text-foreground">
+              {consent.title}
+            </Text>
+            <View className="gap-inline">
+              <Text className="text-[17px] leading-[22px] text-foreground">Учасник: {participant}</Text>
+              <Text className="text-[17px] leading-[22px] text-foreground">Захід: {event}</Text>
+              <Text className="text-[17px] leading-[22px] text-foreground">Дата: {longDate(date)}</Text>
+            </View>
+            <Text className="text-[17px] font-semibold leading-[22px] text-foreground">{consent.intro}</Text>
+            {consent.clauses.map((clause, i) => (
+              <View key={clause.title} className="gap-inline">
+                <Text className="text-[17px] font-semibold leading-[22px] text-foreground">
+                  {i + 1}. {clause.title}
+                </Text>
+                <Text className="text-[16px] leading-[23px] text-foreground">{clause.text}</Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+        <View className="bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
+          <View style={readable} className="gap-stack">
+            <Button className="min-h-[52px]" onPress={onAccept}>
+              Ознайомився(-лася) і погоджуюсь
+            </Button>
+            <Button variant="ghost" onPress={onClose}>
+              Закрити
+            </Button>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 export default function RegisterScreen() {
   const c = useThemeColors();
   const insets = useSafeAreaInsets();
@@ -67,6 +109,10 @@ export default function RegisterScreen() {
   const [busy, setBusy] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
   const [completed, setCompleted] = useState<{ id: string; note: string } | null>(null);
+  const [consentOpen, setConsentOpen] = useState(false);
+  const [accepted, setAccepted] = useState(false);
+  const [emergencyName, setEmergencyName] = useState("");
+  const [emergencyPhone, setEmergencyPhone] = useState("");
   const signedIn = Boolean(session);
 
   const load = useCallback(() => {
@@ -77,6 +123,8 @@ export default function RegisterScreen() {
         setOptions(next);
         setDistanceId((current) => current ?? firstPickable(next.distances)?.id ?? null);
         setParticipantId((current) => current ?? next.participants[0]?.id ?? null);
+        setEmergencyName((current) => current || next.consent.emergencyName);
+        setEmergencyPhone((current) => current || next.consent.emergencyPhone);
       },
       (error: unknown) => {
         const status = (error as { status?: number }).status;
@@ -93,7 +141,9 @@ export default function RegisterScreen() {
   const due = distance ? amountDue(distance.price, discount) : 0;
   const paid = Boolean(distance && distance.price > 0);
   const blocked = !options ? null : !options.open ? "Реєстрацію на цю подію зараз закрито." : options.eventFull ? "На цій події вже немає вільних місць." : null;
-  const ready = Boolean(options && !blocked && options.profileComplete && distance && canPick(distance) && participant && !already);
+  const canEnter = Boolean(options && !blocked && options.profileComplete && distance && canPick(distance) && participant && !already);
+  const signed = consentSigned({ accepted, emergencyName, emergencyPhone });
+  const ready = canEnter && signed;
 
   async function applyPromo() {
     const value = code.trim();
@@ -121,7 +171,14 @@ export default function RegisterScreen() {
     setBusy(true);
     setRefusal(null);
     try {
-      const result = await registerForEvent({ id, distanceId: distance.id, participantId: participant.id, ...(discount > 0 && promo ? { promoCode: promo.code } : {}) });
+      if (!signed) return;
+      const result = await registerForEvent({
+        id,
+        distanceId: distance.id,
+        participantId: participant.id,
+        consent: { accepted: true, emergencyName: emergencyName.trim(), emergencyPhone: emergencyPhone.trim() },
+        ...(discount > 0 && promo ? { promoCode: promo.code } : {}),
+      });
       success();
       if (discount > 0 && promo && !result.promoApplied) {
         setPromo(null);
@@ -238,6 +295,7 @@ export default function RegisterScreen() {
                           selected={p.id === participantId}
                           onPress={() => {
                             tick();
+                            if (p.id !== participantId) setAccepted(false);
                             setParticipantId(p.id);
                             setRefusal(null);
                           }}
@@ -274,6 +332,34 @@ export default function RegisterScreen() {
                       {discount > 0 ? <Text className="text-[15px] text-primary">Знижка {money(discount)}</Text> : promoNote ? <Text className="text-[15px] text-muted-foreground">{promoNote}</Text> : null}
                     </View>
                   ) : null}
+                  <View className="gap-item">
+                    <Text className="text-[17px] font-semibold text-foreground">Згода на участь</Text>
+                    <Text className="text-[15px] leading-[20px] text-muted-foreground">
+                      Перед реєстрацією учасник має підписати Згоду: вкажіть контактну особу на випадок екстреної ситуації, відкрийте Згоду й підтвердьте її.
+                    </Text>
+                    <Input value={emergencyName} onChangeText={setEmergencyName} placeholder="Імʼя контактної особи" accessibilityLabel="Імʼя контактної особи" autoCorrect={false} returnKeyType="next" />
+                    <Input value={emergencyPhone} onChangeText={setEmergencyPhone} placeholder="Телефон контактної особи" accessibilityLabel="Телефон контактної особи" keyboardType="phone-pad" />
+                    <Pressable
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: accepted }}
+                      aria-checked={accepted}
+                      accessibilityLabel="Згода на участь"
+                      onPress={() => setConsentOpen(true)}
+                      className="min-h-[56px] flex-row items-center gap-item py-item active:opacity-70"
+                    >
+                      <SymbolView
+                        {...symbolProps(accepted ? "checkmark.square.fill" : "square", { android: accepted ? "check_box" : "check_box_outline_blank" })}
+                        size={24}
+                        tintColor={accepted ? c.primary : c.mutedForeground}
+                        style={{ width: 24, height: 24 }}
+                      />
+                      <View className="flex-1 gap-inline">
+                        <Text className="text-[17px] text-foreground">{accepted ? "Згоду підписано" : "Відкрити й підписати Згоду"}</Text>
+                        <Text className="text-[13px] text-muted-foreground">{accepted ? "Натисніть, щоб перечитати" : "Обовʼязково для платних і безкоштовних подій"}</Text>
+                      </View>
+                      <SymbolView {...symbolProps("chevron.right")} size={18} tintColor={c.mutedForeground} style={{ width: 18, height: 18 }} />
+                    </Pressable>
+                  </View>
                 </>
               ) : null}
             </View>
@@ -300,12 +386,27 @@ export default function RegisterScreen() {
         {options && !blocked && options.profileComplete ? (
           <View className="absolute bottom-0 left-0 right-0 bg-background px-margin pt-item" style={{ paddingBottom: insets.bottom + 12 }}>
             <View style={readable} className="gap-stack">
-              {completed ? <Text className="text-center text-[15px] text-foreground">{completed.note}</Text> : refusal || already ? <Text className="text-center text-[15px] text-destructive">{refusal ?? "Цього учасника вже зареєстровано на цю дистанцію"}</Text> : null}
+              {completed ? <Text className="text-center text-[15px] text-foreground">{completed.note}</Text> : refusal || already ? <Text className="text-center text-[15px] text-destructive">{refusal ?? "Цього учасника вже зареєстровано на цю дистанцію"}</Text> : canEnter && !signed ? <Text className="text-center text-[15px] text-muted-foreground">{accepted ? "Вкажіть контактну особу для Згоди" : "Щоб продовжити, відкрийте й підпишіть Згоду"}</Text> : null}
               {completed ? <Button className="min-h-[52px]" onPress={() => router.replace(`/ticket/${completed.id}`)}>Перейти до квитка</Button> : <Button className={`min-h-[52px] ${ready && !busy ? "" : "opacity-50"}`} disabled={!ready || busy} onPress={() => void submit()}>
                 {busy ? "Реєструю…" : paid && due > 0 ? `Зареєструватися й оплатити ${money(due)}` : "Зареєструватися"}
               </Button>}
             </View>
           </View>
+        ) : null}
+        {options && participant ? (
+          <ConsentSheet
+            visible={consentOpen}
+            consent={options.consent}
+            participant={participant.name}
+            event={options.title}
+            date={options.date}
+            onClose={() => setConsentOpen(false)}
+            onAccept={() => {
+              success();
+              setAccepted(true);
+              setConsentOpen(false);
+            }}
+          />
         ) : null}
       </View>
     </KeyboardAvoidingView>

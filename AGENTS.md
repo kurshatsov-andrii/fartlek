@@ -57,3 +57,5 @@
 - Keep English legal documents as trusted static translations selected with the existing language picker; preserve Ukrainian clauses and payment details so switching language never changes the agreement.
 
 - Derive calendar organizer options in calendar-discovery with source-language keys, so language switches preserve the selected organizer.
+
+- Keep the participation consent text and version in the shared consent-terms module and sign it before the registration row is created on both the site and the phone API, so every entry has the same consent regardless of price or surface.

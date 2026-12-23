@@ -33,6 +33,8 @@ import { isEventCompleted } from "@/lib/event-date";
 import { StartActions } from "@/components/StartActions";
 import { PromoCodeInput, PromoPreview } from "@/components/PromoCodeInput";
 import { EventChat } from "@/components/EventChat";
+import { ConsentGateDialog, type ConsentParticipant, type EmergencyContact } from "@/components/ConsentGateDialog";
+import { CONSENT_VERSION } from "@/lib/consent-terms";
 import { NovaPoshtaDelivery, DeliveryData, emptyDelivery, validateDelivery } from "@/components/NovaPoshtaDelivery";
 import type { EventCategory } from "@/lib/i18n";
 
@@ -89,6 +91,8 @@ const EventDetails = () => {
   const [relayMembers, setRelayMembers] = useState<RelayMember[]>([]);
   const [delivery, setDelivery] = useState<DeliveryData>(emptyDelivery());
   const [hasExternalResults, setHasExternalResults] = useState(false);
+  // The person whose consent is being signed; set once the form passes its checks, cleared when the dialog closes.
+  const [consentFor, setConsentFor] = useState<ConsentParticipant | null>(null);
 
   const selectedDist = distances.find((d) => d.id === selectedDistance);
   const registrationState = event ? deriveRegistrationState({
@@ -207,7 +211,7 @@ const EventDetails = () => {
     // Require complete profile (self-athlete) before registering
     const { data: profile } = await supabase
       .from("profiles")
-      .select("full_name, birth_date, gender, city")
+      .select("full_name, birth_date, gender, city, email, phone")
       .eq("id", user.id)
       .maybeSingle();
     const profileComplete =
@@ -245,6 +249,25 @@ const EventDetails = () => {
     const deliveryError = validateDelivery(delivery, lang);
     if (deliveryError) { setBusy(false); toast.error(deliveryError); return; }
 
+    // Nobody is registered, paid or free, before the consent is read and ticked.
+    const athlete = athletes.find((a) => a.id === selectedAthlete);
+    setBusy(false);
+    setConsentFor({
+      fullName: athlete?.full_name || profile?.full_name || user.email || "",
+      birthDate: athlete?.birth_date || profile?.birth_date || null,
+      city: athlete?.city || profile?.city || null,
+      email: profile?.email || user.email || null,
+      phone: profile?.phone || null,
+    });
+  };
+
+  const completeRegistration = async (contact: EmergencyContact) => {
+    if (!user || !event || !consentFor) return;
+    const dist = distances.find((d) => d.id === selectedDistance);
+    if (!dist) return;
+    const distIsRelay = !!dist.is_relay;
+    setBusy(true);
+
     const isPaidReg = event.is_paid && dist.price > 0;
     const qrPayload = JSON.stringify({ e: event.id, u: user.id, a: distIsRelay ? null : selectedAthlete, d: dist.id, t: Date.now() });
     const insertPayload: any = {
@@ -279,6 +302,34 @@ const EventDetails = () => {
     }
     const { data: reg, error } = await supabase.from("registrations").insert(insertPayload).select("id").single();
     if (error) { setBusy(false); toast.error(error.message); return; }
+    // The signer's address is part of the electronic signature record, as in the consent signed from My events.
+    let signedIp: string | null = null;
+    try {
+      const res = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(2500) });
+      signedIp = ((await res.json()) as { ip?: string }).ip ?? null;
+    } catch { /* the consent is saved without it */ }
+    const { error: consentError } = await supabase.from("participant_consents").insert({
+      registration_id: reg.id,
+      user_id: user.id,
+      event_id: event.id,
+      full_name: consentFor.fullName,
+      birth_date: consentFor.birthDate,
+      city: consentFor.city,
+      email: consentFor.email,
+      phone: consentFor.phone,
+      emergency_contact_name: contact.name,
+      emergency_contact_phone: contact.phone,
+      event_title: event.title,
+      event_date: event.event_date,
+      event_location: event.location ?? null,
+      signed_ip: signedIp,
+      signed_user_agent: navigator.userAgent.slice(0, 500),
+      consent_version: CONSENT_VERSION,
+    });
+    if (consentError) {
+      toast.error(lang === "uk" ? "Реєстрацію створено, але Згоду не вдалося зберегти. Підпишіть її в розділі «Мої події»." : "You are registered, but the consent was not saved. Sign it under My events.");
+    }
+    setConsentFor(null);
     // Apply promo code if previewed and event is paid
     if (isPaidReg && promo) {
       const { error: pErr } = await supabase.rpc("apply_promo_code", {
@@ -817,6 +868,23 @@ const EventDetails = () => {
             </aside>
           </div>
         </div>
+
+        {user && consentFor && (
+          <ConsentGateDialog
+            open
+            onOpenChange={(open) => { if (!open) setConsentFor(null); }}
+            userId={user.id}
+            participant={consentFor}
+            event={{ title: event.title, date: event.event_date, location: event.location ?? null }}
+            confirmLabel={
+              event.is_paid && (selectedDist?.price ?? 0) > 0 && !(promo && promo.final_price <= 0)
+                ? (lang === "uk" ? "Підписати Згоду й перейти до оплати" : "Sign the consent and pay")
+                : (lang === "uk" ? "Підписати Згоду й зареєструватися" : "Sign the consent and register")
+            }
+            busy={busy}
+            onConfirm={(contact) => void completeRegistration(contact)}
+          />
+        )}
 
         {user && (
           <AthleteFormDialog

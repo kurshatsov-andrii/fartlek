@@ -7,6 +7,7 @@ vi.mock("@/lib/api-route", () => ({ apiError: (status: number, message: string) 
 const payment = vi.hoisted(() => ({ wfp: vi.fn(), liqpay: vi.fn() }));
 vi.mock("@/lib/payment-create.server", () => ({ createWayForPayCheckout: payment.wfp, createLiqPayCheckout: payment.liqpay }));
 
+import { RegisterInput } from "@/lib/api-schemas/registration";
 import { registerForEvent, startPayment } from "./phone-registration.server";
 
 function client(status: string, promoError: boolean = false, registrationStatus: string | null = null) {
@@ -15,7 +16,8 @@ function client(status: string, promoError: boolean = false, registrationStatus:
     const data = table === "events" ? { id: "event", event_date: "2027-05-01", status: "published", is_paid: true, registration_status: registrationStatus }
       : table === "profiles" ? { full_name: "Test", birth_date: "1990-01-01", gender: "male", city: "Київ" }
         : table === "distances" ? { id: "distance", price: 300, is_relay: false }
-          : table === "athletes" ? { id: "athlete" }
+          : table === "athletes" ? { id: "athlete", full_name: "Test", birth_date: "1990-01-01", city: "Київ" }
+            : table === "participant_consents" ? null
             : ++registrations === 1 ? [] : registrations === 2 ? { id: "registration" } : { payment_status: status };
     const result = { data, error: null };
     const query = { select: vi.fn(), eq: vi.fn(), in: vi.fn(), insert: vi.fn(), maybeSingle: vi.fn(), single: vi.fn(), limit: vi.fn() };
@@ -28,7 +30,7 @@ function client(status: string, promoError: boolean = false, registrationStatus:
 }
 
 describe("phone registration promos", () => {
-  const input = { id: "event", distanceId: "distance", participantId: "athlete", promoCode: "TEST" };
+  const input = { id: "event", distanceId: "distance", participantId: "athlete", promoCode: "TEST", consent: { accepted: true as const, emergencyName: "Олена", emergencyPhone: "+380501112233" } };
   it("a full discount reads the confirmed free status and does not require payment", async () => {
     const { db, rpc } = client("free");
     await expect(registerForEvent(db, "user", input)).resolves.toEqual({ registrationId: "registration", needsPayment: false, promoApplied: true });
@@ -42,10 +44,33 @@ describe("phone registration promos", () => {
   });
 });
 
+const consent = { accepted: true as const, emergencyName: "Олена", emergencyPhone: "+380501112233" };
+
+describe("consent before registration", () => {
+  const entry = { id: "11111111-1111-4111-8111-111111111111", distanceId: "22222222-2222-4222-8222-222222222222", participantId: "33333333-3333-4333-8333-333333333333" };
+  it("the phone cannot send an entry without an accepted consent and an emergency contact", () => {
+    expect(RegisterInput.safeParse(entry).success).toBe(false);
+    expect(RegisterInput.safeParse({ ...entry, consent: { ...consent, accepted: false } }).success).toBe(false);
+    expect(RegisterInput.safeParse({ ...entry, consent: { ...consent, emergencyPhone: " " } }).success).toBe(false);
+    expect(RegisterInput.safeParse({ ...entry, consent }).success).toBe(true);
+  });
+  it("an entry without a consent is refused before anything is saved, free or paid", async () => {
+    const { db } = client("free");
+    const unsigned = { id: "event", distanceId: "distance", participantId: "athlete" } as unknown as Parameters<typeof registerForEvent>[2];
+    await expect(registerForEvent(db, "user", unsigned)).rejects.toThrow("CONSENT_REQUIRED");
+    expect(db.from).not.toHaveBeenCalled();
+  });
+  it("the signed consent is saved with the new registration", async () => {
+    const { db } = client("free");
+    await registerForEvent(db, "user", { id: "event", distanceId: "distance", participantId: "athlete", consent });
+    expect(db.from).toHaveBeenCalledWith("participant_consents");
+  });
+});
+
 describe("phone registration before it opens", () => {
   it("an announced but not yet open registration is refused and nothing is saved", async () => {
     const { db, rpc } = client("free", false, "expected");
-    await expect(registerForEvent(db, "user", { id: "event", distanceId: "distance", participantId: "athlete" })).rejects.toThrow("REGISTRATION_CLOSED");
+    await expect(registerForEvent(db, "user", { id: "event", distanceId: "distance", participantId: "athlete", consent })).rejects.toThrow("REGISTRATION_CLOSED");
     expect(db.from).not.toHaveBeenCalledWith("registrations");
     expect(rpc).not.toHaveBeenCalled();
   });
