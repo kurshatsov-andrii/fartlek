@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { SEO } from "@/components/SEO";
 import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { ArrowLeft, Loader2, MapPin, Globe, Mail, Phone, Calendar, Users, Instagram, Facebook, Youtube, Send } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -69,8 +70,8 @@ const ClubDetails = () => {
   }, [slug]);
 
   // SEO: title, meta description, canonical, OG, JSON-LD
-  useEffect(() => {
-    if (!club) return;
+  const seo = useMemo(() => {
+    if (!club) return null;
 
     const types = (club.activity_types ?? []) as string[];
     const isRoad = (types as string[]).includes("road_run");
@@ -95,40 +96,9 @@ const ClubDetails = () => {
     const descFallback = buildAutoDescription(club, lang as "uk" | "en");
     const description = (descBase && descBase.length > 40 ? descBase : descFallback).slice(0, 160);
 
-    const url = `${window.location.origin}/clubs/${club.slug ?? club.id}`;
-    const image = club.logo_url || `${window.location.origin}/og-image.png`;
+    const image = club.logo_url ?? undefined;
 
-    document.title = title;
-
-    const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(selector);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    setMeta(`meta[name="description"]`, "name", "description", description);
-    setMeta(`meta[property="og:title"]`, "property", "og:title", title);
-    setMeta(`meta[property="og:description"]`, "property", "og:description", description);
-    setMeta(`meta[property="og:type"]`, "property", "og:type", "profile");
-    setMeta(`meta[property="og:url"]`, "property", "og:url", url);
-    setMeta(`meta[property="og:image"]`, "property", "og:image", image);
-    setMeta(`meta[name="twitter:card"]`, "name", "twitter:card", "summary_large_image");
-    setMeta(`meta[name="twitter:title"]`, "name", "twitter:title", title);
-    setMeta(`meta[name="twitter:description"]`, "name", "twitter:description", description);
-    setMeta(`meta[name="twitter:image"]`, "name", "twitter:image", image);
-
-    let canonical = document.head.querySelector<HTMLLinkElement>(`link[rel="canonical"]`);
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", url);
-
+    return { title, description, canonical: `/clubs/${club.slug ?? club.id}`, image };
   }, [club, lang]);
 
   if (notFound) return <Navigate to="/clubs" replace />;
@@ -136,6 +106,7 @@ const ClubDetails = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      {seo && <SEO {...seo} useOverride={lang === "uk"} />}
       <main className="flex-1 container max-w-4xl py-10">
         <Link to="/clubs" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
           <ArrowLeft className="h-4 w-4" /> {T.back}

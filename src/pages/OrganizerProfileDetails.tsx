@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
+import { SEO } from "@/components/SEO";
 import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
 import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { ArrowLeft, Loader2, MapPin, Globe, Mail, Phone, Calendar, Users, Instagram, Facebook, Youtube, Send } from "lucide-react";
@@ -62,42 +63,17 @@ const OrganizerProfileDetails = () => {
     })();
   }, [slug]);
 
-  useEffect(() => {
-    if (!org) return;
+  const seo = useMemo(() => {
+    if (!org) return null;
     const titleUk = org.city ? `Організатор ${org.name} в ${org.city}` : `Організатор ${org.name}`;
     const titleEn = org.city ? `Organizer ${org.name} in ${org.city}` : `Organizer ${org.name}`;
     const title = (lang === "uk" ? titleUk : titleEn).slice(0, 60);
     const descBase = org.description?.replace(/\s+/g, " ").trim();
     const descFallback = buildAutoDescription(org, lang as "uk" | "en");
     const description = (descBase && descBase.length > 40 ? descBase : descFallback).slice(0, 160);
-    const url = `${window.location.origin}/organizers/${org.slug ?? org.id}`;
-    const image = org.logo_url || `${window.location.origin}/og-image.png`;
+    const image = org.logo_url ?? undefined;
 
-    document.title = title;
-    const setMeta = (selector: string, attr: "name" | "property", key: string, content: string) => {
-      let el = document.head.querySelector<HTMLMetaElement>(selector);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-    setMeta(`meta[name="description"]`, "name", "description", description);
-    setMeta(`meta[property="og:title"]`, "property", "og:title", title);
-    setMeta(`meta[property="og:description"]`, "property", "og:description", description);
-    setMeta(`meta[property="og:type"]`, "property", "og:type", "profile");
-    setMeta(`meta[property="og:url"]`, "property", "og:url", url);
-    setMeta(`meta[property="og:image"]`, "property", "og:image", image);
-
-    let canonical = document.head.querySelector<HTMLLinkElement>(`link[rel="canonical"]`);
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", url);
-
+    return { title, description, canonical: `/organizers/${org.slug ?? org.id}`, image };
   }, [org, lang]);
 
   if (notFound) return <Navigate to="/organizers" replace />;
@@ -105,6 +81,7 @@ const OrganizerProfileDetails = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
+      {seo && <SEO {...seo} useOverride={lang === "uk"} />}
       <main className="flex-1 container max-w-4xl py-10">
         <Link to="/organizers" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
           <ArrowLeft className="h-4 w-4" /> {T.back}
