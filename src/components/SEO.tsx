@@ -38,11 +38,21 @@ const setLink = (rel: string, href: string) => {
 // Tiny in-memory cache to avoid refetching on every nav
 const overrideCache = new Map<string, { title: string | null; description: string | null }>();
 
+// Mounted pages re-read their override when the administrator saves or resets it.
+const overrideListeners = new Set<(path: string) => void>();
+
 export const SEO = ({ title, description, canonical, image, jsonLd, path, useOverride = true }: SEOProps) => {
   const location = useLocation();
   const key = path ?? location.pathname;
   const [overrideEntry, setOverrideEntry] = useState<{ key: string; value: { title: string | null; description: string | null } } | null>(null);
   const override = useOverride && overrideEntry?.key === key ? overrideEntry.value : null;
+  const [refresh, setRefresh] = useState(0);
+
+  useEffect(() => {
+    const onChange = (path: string) => { if (path === key) setRefresh((n) => n + 1); };
+    overrideListeners.add(onChange);
+    return () => { overrideListeners.delete(onChange); };
+  }, [key]);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,7 +78,7 @@ export const SEO = ({ title, description, canonical, image, jsonLd, path, useOve
     return () => {
       cancelled = true;
     };
-  }, [key, useOverride]);
+  }, [key, useOverride, refresh]);
 
   useEffect(() => {
     const finalTitle = override?.title?.trim() ? override.title : title;
@@ -113,4 +123,5 @@ export const SEO = ({ title, description, canonical, image, jsonLd, path, useOve
 /** Invalidate cached SEO override for a path (used after admin save). */
 export const invalidateSeoOverride = (path: string) => {
   overrideCache.delete(path);
+  overrideListeners.forEach((notify) => notify(path));
 };
