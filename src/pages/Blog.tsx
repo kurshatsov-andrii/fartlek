@@ -12,7 +12,7 @@ import { PageViews } from "@/components/PageViews";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { BlogPost, localizePost, formatBlogDate } from "@/lib/blog";
-import logo from "@/assets/logo-fartlek.jpg";
+import { BRAND_LOGO_SMALL as logo } from "@/lib/brand-logo";
 import { BlogHeadingEditor } from "@/components/BlogHeadingEditor";
 
 const DEFAULT_H1 = "Блог Фартлек";

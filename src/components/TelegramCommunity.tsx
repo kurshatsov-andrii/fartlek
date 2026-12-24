@@ -6,7 +6,7 @@ import { useApp } from "@/contexts/AppContext";
 import { Link } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { BlogPost, localizePost, formatBlogDate } from "@/lib/blog";
-import logo from "@/assets/logo-fartlek.jpg";
+import { BRAND_LOGO_SMALL as logo } from "@/lib/brand-logo";
 import { imageDeliveryUrl } from "@/lib/image-delivery";
 
 import { TELEGRAM_CHANNEL_URL, TELEGRAM_CHAT_URL, TELEGRAM_MUSIC_URL } from "@/lib/social";

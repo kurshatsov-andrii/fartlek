@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { formatBlogDate } from "@/lib/blog";
 import { localizeTip, TIP_CATEGORIES, tipCategory, tipPath, type RunningTip } from "@/lib/tips";
-import logo from "@/assets/logo-fartlek.jpg";
+import { BRAND_LOGO_SMALL as logo } from "@/lib/brand-logo";
 
 const TIP_NAMES_EN: Record<string, string> = {
   ekipiruvannia: "Gear", hodynnyky: "Watches", trenuvannia: "Training",

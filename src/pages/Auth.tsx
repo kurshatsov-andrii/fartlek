@@ -2,7 +2,7 @@ import { useL } from "@/lib/use-l";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { Loader2, Eye, EyeOff } from "lucide-react";
-import logoFartlek from "@/assets/logo-fartlek.jpg";
+import { BRAND_LOGO_SMALL as logoFartlek } from "@/lib/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

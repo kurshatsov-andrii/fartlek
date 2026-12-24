@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { GoBody } from "@/components/GoBody";
+import { GoLogoCard } from "@/components/GoLogoCard";
 import { useApp } from "@/contexts/AppContext";
 import { GO_MAIN_SLUG, goText, type GoPage as GoPageRecord } from "@/lib/go-page-model";
 
@@ -43,6 +44,7 @@ export default function GoPage({ page, pages }: { page: GoPageRecord; pages: GoP
               : <Link key={s.slug} to="/go/$slug" params={{ slug: s.slug }} className="rounded-full border border-border px-3 py-1 text-sm text-muted-foreground transition-base hover:border-primary/60 hover:text-foreground">{goText(s.nav, k) || goText(s.title, k)}</Link>)}
           </nav>
         )}
+        {(isMain || page.slug === "partnery") && <GoLogoCard lang={k} />}
         <GoBody text={goText(page.body, k)} />
         <Button asChild className="mt-4"><Link to="/contacts">{k === "uk" ? "Зв'язатися з нами" : "Contact us"}</Link></Button>
       </main>

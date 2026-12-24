@@ -14,7 +14,7 @@ import { SEO } from "@/components/SEO";
 import { CommunityIntro } from "@/components/CommunityIntro";
 import { FounderInvite } from "@/components/FounderInvite";
 import { AnthemPlayer } from "@/components/AnthemPlayer";
-import logoFartlek from "@/assets/fartlek-logo.png.asset.json";
+import { BRAND_LOGO_SMALL } from "@/lib/brand-logo";
 import photo3465 from "@/assets/about/DSC_3465.jpg.asset.json";
 import photo4308 from "@/assets/about/DSC_4308.jpg.asset.json";
 import photo5718 from "@/assets/about/DSC_5718.jpg.asset.json";
@@ -108,7 +108,7 @@ const About = () => {
               <ArrowLeft className="h-4 w-4" /> {L("На головну", "Home")}
             </Link>
             <img
-              src={logoFartlek.url}
+              src={BRAND_LOGO_SMALL}
               alt={L("Фартлек — бігова спільнота Харкова", "Fartlek — Kharkiv running community")}
               width={112}
               height={112}

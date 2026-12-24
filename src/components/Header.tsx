@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "@/lib/router-compat";
 import { Flag, LogOut, User, LayoutDashboard, Ticket, Shield, Mail, Users, Sparkles, Star, Menu, Megaphone, BookOpen, Heart, Bookmark, HelpCircle } from "lucide-react";
-import logoFartlek from "@/assets/logo-fartlek.jpg";
+import { BRAND_LOGO_SMALL as logoFartlek } from "@/lib/brand-logo";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/contexts/AppContext";
 import { useAuth } from "@/hooks/useAuth";
