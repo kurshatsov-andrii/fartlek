@@ -7,6 +7,9 @@
  */
 export const INSTAGRAM_URL = "https://www.instagram.com/fartlekua/";
 
+/** Public Facebook group of the Fartlek running community. */
+export const FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/fartlekua";
+
 /** Public Telegram channel of the Fartlek running community. */
 export const TELEGRAM_CHANNEL_URL = "https://t.me/fartlekua";
 

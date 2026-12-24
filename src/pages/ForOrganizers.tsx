@@ -2,16 +2,19 @@ import { Link } from "@/lib/router-compat";
 import {
   ArrowRight, ArrowLeft, Check, CreditCard, Users, Trophy, MessageSquare, BarChart3, Megaphone,
   ClipboardList, CalendarDays, QrCode, Sparkles, ShieldCheck, HelpCircle, Truck, Route, BadgeCheck,
-  Send, Gift, Globe, Share2, Infinity as InfinityIcon, Calculator,
+  Send, Gift, Globe, Share2, Infinity as InfinityIcon, Calculator, Search, Wallet,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/contexts/AppContext";
 import { useAuth } from "@/hooks/useAuth";
+import { FACEBOOK_GROUP_URL, INSTAGRAM_URL, TELEGRAM_CHANNEL_URL } from "@/lib/social";
 
 const TELEGRAM_CONTACT_URL = "https://t.me/Andres_K";
 const TELEGRAM_CONTACT_HANDLE = "@Andres_K";
+const PAY_ANY_AMOUNT_URL = "https://secure.wayforpay.com/button/b09b8f61c9f10";
+const PAY_AD_SERVICES_URL = "https://secure.wayforpay.com/button/bd7477dcad11d";
 
 const ForOrganizers = () => {
   const { lang } = useApp();
@@ -32,11 +35,26 @@ const ForOrganizers = () => {
     audienceTitle: "Аудиторія Фартлек",
     audienceSub: "Інформаційні ресурси Фартлек об'єднують бігунів та любителів спорту",
     audience: [
-      { v: "4 057+", l: "підписників у Telegram" },
-      { v: "2 185+", l: "підписників в Instagram" },
-      { v: "990+", l: "учасників у Facebook" },
-      { v: "700+", l: "спортсменів в аудиторії сайту" },
+      { v: "3 980+", l: "підписників у Telegram", href: TELEGRAM_CHANNEL_URL },
+      { v: "2 210+", l: "підписників в Instagram", href: INSTAGRAM_URL },
+      { v: "1 045+", l: "учасників у Facebook", href: FACEBOOK_GROUP_URL },
+      { v: "770+", l: "спортсменів в аудиторії сайту", href: "" },
     ],
+    searchTitle: "Фартлек легко знайти в Google",
+    searchValue: "100+",
+    searchLabel: "відвідувань сайту щодня",
+    searchText: "Сайт просунутий у пошуку Google та в ШІ-пошуку, тож ваше змагання знаходять і ті, хто ще не підписаний на наші соцмережі.",
+    otherAdTitle: "Інша реклама в Telegram-каналі",
+    otherAdPrice: "1000 грн",
+    otherAdPriceNote: "за рекламну публікацію",
+    otherAdText: "У Telegram-каналі Фартлек можна розмістити рекламу не лише змагань, а й товарів та послуг для спортсменів.",
+    otherAdOnly: "Тільки спортивна тематика",
+    otherAdSports: "біг · вело · плавання · триатлон",
+    otherAdExamples: "одяг, кросівки, конференції, сервіси та інше спортивної тематики",
+    otherAdPay: "Сплатити рекламні послуги",
+    payTitle: "Оплата послуг",
+    payText: "Оплата приймається на рахунок ФОП через платіжну систему WayForPay. Суму узгодьте з нами в Telegram, а потім сплатіть за посиланням.",
+    payBtn: "Сплатити будь-яку суму",
     freeBadge: "Безкоштовно",
     freeTitle: "Безкоштовні можливості",
     free: [
@@ -119,7 +137,7 @@ const ForOrganizers = () => {
     ],
     faqTitle: "Часті питання",
     faq: [
-      { q: "Скільки це коштує?", a: "Сторінка клубу чи організації та додавання події до календаря — безкоштовно. Повне рекламне розміщення або реєстрація через Фартлек разом із рекламою коштують як найдорожчий дорослий слот на вашому змаганні. Додаткова публікація в Telegram — 300 грн." },
+      { q: "Скільки це коштує?", a: "Сторінка клубу чи організації та додавання події до календаря — безкоштовно. Повне рекламне розміщення або реєстрація через Фартлек разом із рекламою коштують як найдорожчий дорослий слот на вашому змаганні. Додаткова публікація в Telegram — 300 грн, інша реклама спортивної тематики в Telegram-каналі — 1000 грн. Оплата — на рахунок ФОП через WayForPay." },
       { q: "Чи треба платити окремо за рекламу, якщо реєстрація йде через Фартлек?", a: "Ні. Повне рекламне розміщення вже включене у вартість реєстрації — ви платите один раз." },
       { q: "Чи можна проводити подію без хронометражу?", a: "Так. Реєстрація, оплати, список учасників і стартові номери працюють і без офіційного хронометражу — результати можна додати пізніше або не додавати." },
       { q: "Чи можна редагувати подію після публікації?", a: "Так, у будь-який момент. Зміни та відміни показуються учасникам, а про важливі оновлення можна надіслати розсилку." },
@@ -146,11 +164,26 @@ const ForOrganizers = () => {
     audienceTitle: "Fartlek audience",
     audienceSub: "Fartlek channels bring together runners and sports enthusiasts",
     audience: [
-      { v: "4,057+", l: "Telegram subscribers" },
-      { v: "2,185+", l: "Instagram followers" },
-      { v: "990+", l: "Facebook members" },
-      { v: "700+", l: "athletes in the site audience" },
+      { v: "3,980+", l: "Telegram subscribers", href: TELEGRAM_CHANNEL_URL },
+      { v: "2,210+", l: "Instagram followers", href: INSTAGRAM_URL },
+      { v: "1,045+", l: "Facebook members", href: FACEBOOK_GROUP_URL },
+      { v: "770+", l: "athletes in the site audience", href: "" },
     ],
+    searchTitle: "Fartlek is easy to find on Google",
+    searchValue: "100+",
+    searchLabel: "site visits every day",
+    searchText: "The site ranks in Google search and in AI search, so your race is found even by people who do not follow our social channels yet.",
+    otherAdTitle: "Other advertising in the Telegram channel",
+    otherAdPrice: "1000 UAH",
+    otherAdPriceNote: "per promotional post",
+    otherAdText: "The Fartlek Telegram channel can also promote products and services for athletes, not only races.",
+    otherAdOnly: "Sports topics only",
+    otherAdSports: "running · cycling · swimming · triathlon",
+    otherAdExamples: "apparel, running shoes, conferences, services and other sports-related offers",
+    otherAdPay: "Pay for advertising services",
+    payTitle: "Payment",
+    payText: "Payments are accepted to a sole proprietor (FOP) account through the WayForPay payment system. Agree the amount with us on Telegram, then pay via the link.",
+    payBtn: "Pay any amount",
     freeBadge: "Free",
     freeTitle: "Free options",
     free: [
@@ -233,7 +266,7 @@ const ForOrganizers = () => {
     ],
     faqTitle: "Frequently asked questions",
     faq: [
-      { q: "How much does it cost?", a: "A club or organization page and a calendar listing are free. Full promotional placement, or registration through Fartlek with promotion included, costs the same as the most expensive adult entry at your race. An additional Telegram post is 300 UAH." },
+      { q: "How much does it cost?", a: "A club or organization page and a calendar listing are free. Full promotional placement, or registration through Fartlek with promotion included, costs the same as the most expensive adult entry at your race. An additional Telegram post is 300 UAH; other sports-related advertising in the Telegram channel is 1000 UAH. Payment goes to a sole proprietor account via WayForPay." },
       { q: "Do I pay separately for promotion if registration runs through Fartlek?", a: "No. Full promotional placement is already included in the registration price — you pay once." },
       { q: "Can I run an event without official timing?", a: "Yes. Registration, payments, participant lists and bib numbers work without official timing — results can be added later or not at all." },
       { q: "Can I edit an event after publishing?", a: "Anytime. Changes and cancellations are shown to participants, and you can send an email campaign about important updates." },
@@ -314,9 +347,23 @@ const ForOrganizers = () => {
             {t.audience.map((a) => (
               <div key={a.l} className="rounded-2xl border border-border bg-card p-5">
                 <div className="font-display text-3xl sm:text-4xl font-bold text-gradient">{a.v}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{a.l}</div>
+                <div className="mt-1 text-sm text-muted-foreground">
+                  {a.href ? (
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:text-primary">{a.l}</a>
+                  ) : a.l}
+                </div>
               </div>
             ))}
+          </div>
+          <div className="mt-4 grid gap-4 rounded-2xl border border-primary/25 bg-primary/10 p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-6">
+            <div>
+              <div className="font-display text-3xl sm:text-4xl font-bold text-gradient">{t.searchValue}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{t.searchLabel}</div>
+            </div>
+            <div className="min-w-0">
+              <h3 className="flex items-center gap-2 font-display text-xl font-bold leading-snug"><Search className="h-5 w-5 shrink-0 text-primary" /> {t.searchTitle}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t.searchText}</p>
+            </div>
           </div>
         </section>
 
@@ -401,6 +448,40 @@ const ForOrganizers = () => {
             <div className="lg:pt-1">
               <CheckList items={t.tg} />
             </div>
+          </div>
+
+          <div className="mt-4 grid gap-5 rounded-2xl border border-border bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+            <div className="flex flex-col gap-5">
+              <h3 className="font-display text-xl font-bold leading-snug">{t.otherAdTitle}</h3>
+              <PriceBox value={t.otherAdPrice} note={t.otherAdPriceNote} />
+              <p className="text-sm text-muted-foreground leading-relaxed">{t.otherAdText}</p>
+            </div>
+            <div className="flex flex-col gap-4 lg:pt-1">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.otherAdOnly}</div>
+                <div className="mt-1 font-display text-lg font-bold">{t.otherAdSports}</div>
+                <p className="mt-1 text-sm text-muted-foreground">({t.otherAdExamples})</p>
+              </div>
+              <div>
+                <Button asChild>
+                  <a href={PAY_AD_SERVICES_URL} target="_blank" rel="noopener noreferrer">
+                    <CreditCard className="h-4 w-4" /> {t.otherAdPay}
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div id="payment" className="mt-4 grid scroll-mt-24 gap-5 rounded-2xl border border-primary/40 bg-card p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+            <div className="min-w-0">
+              <h3 className="flex items-center gap-2 font-display text-xl font-bold leading-snug"><Wallet className="h-5 w-5 shrink-0 text-primary" /> {t.payTitle}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t.payText}</p>
+            </div>
+            <Button asChild size="lg" className="text-base">
+              <a href={PAY_ANY_AMOUNT_URL} target="_blank" rel="noopener noreferrer">
+                <CreditCard className="h-4 w-4" /> {t.payBtn}
+              </a>
+            </Button>
           </div>
         </section>
 
