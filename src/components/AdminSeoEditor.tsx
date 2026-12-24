@@ -17,10 +17,13 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { invalidateSeoOverride } from "@/components/SEO";
 import { toast } from "sonner";
+import { useRouter } from "@tanstack/react-router";
+import { isSeoEditorHidden, seoPathKey } from "@/lib/seo-editor-paths";
 
 export const AdminSeoEditor = () => {
   const { isAdmin, user } = useAuth();
   const location = useLocation();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -28,9 +31,8 @@ export const AdminSeoEditor = () => {
   const [description, setDescription] = useState("");
   const [defaults, setDefaults] = useState({ title: "", description: "" });
 
-  const path = location.pathname;
-  const hideOnRoutes = ["/auth", "/reset-password"];
-  if (!isAdmin || !user || hideOnRoutes.includes(path) || path.startsWith("/admin") || path.startsWith("/organizer")) return null;
+  const path = seoPathKey(location.pathname);
+  if (!isAdmin || !user || isSeoEditorHidden(path)) return null;
 
   const load = async () => {
     setLoading(true);
@@ -72,7 +74,8 @@ export const AdminSeoEditor = () => {
       return;
     }
     invalidateSeoOverride(path);
-    toast.success("SEO збережено. Оновіть сторінку для перевірки.");
+    void router.invalidate();
+    toast.success("SEO збережено.");
     setOpen(false);
   };
 
@@ -85,6 +88,7 @@ export const AdminSeoEditor = () => {
       return;
     }
     invalidateSeoOverride(path);
+    void router.invalidate();
     setTitle("");
     setDescription("");
     toast.success("Скинуто до шаблону.");

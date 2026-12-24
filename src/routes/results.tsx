@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { PLATFORM_SINCE_UK, PLATFORM_SINCE_EN } from "@/lib/platform-since";
 import { GrowthCharts } from "@/components/GrowthCharts";
+import { getSeoOverride } from "@/lib/page-seo.functions";
+import { pageHead } from "@/lib/route-head";
 import { getPlatformStats } from "@/lib/platform-stats.functions";
 
 const TITLE = "Фартлек у цифрах — результати бігової платформи";
@@ -13,20 +15,12 @@ const DESCRIPTION = "Ключові показники Фартлек: заре�
 const URL = "https://fartlek.com.ua/results";
 
 export const Route = createFileRoute("/results")({
-  loader: () => getPlatformStats(),
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: URL },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: URL }],
+  loader: async () => {
+    const [data, override] = await Promise.all([getPlatformStats(), getSeoOverride({ data: { path: "/results" } })]);
+    return { ...data, override };
+  },
+  head: ({ loaderData }) => ({
+    ...pageHead({ title: TITLE, description: DESCRIPTION, path: "/results", override: loaderData?.override ?? null }),
     scripts: [jsonLdScript(breadcrumbJsonLd([{ name: "Головна", path: "/" }, { name: "Фартлек у цифрах", path: "/results" }]))],
   }),
   component: ResultsPage,

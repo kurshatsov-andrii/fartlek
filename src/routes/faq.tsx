@@ -4,27 +4,26 @@ import { Footer } from "@/components/Footer";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { PLATFORM_SINCE_UK, PLATFORM_SINCE_EN } from "@/lib/platform-since";
 import { useL } from "@/lib/use-l";
+import { getSeoOverride } from "@/lib/page-seo.functions";
+import { pageHead } from "@/lib/route-head";
 
 const TITLE = "Часті питання про Фартлек — забіги, реєстрація, організаторам";
 const DESCRIPTION = "Відповіді на часті питання про Фартлек: календар забігів України, пошук стартів, онлайн-реєстрація, результати, бігові клуби та можливості для організаторів.";
 const linkClass = "text-primary underline underline-offset-4 hover:text-foreground transition-colors";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://fartlek.com.ua/faq" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://fartlek.com.ua/faq" }],
+  loader: () => getSeoOverride({ data: { path: "/faq" } }),
+  head: ({ loaderData }) => {
+    const h = pageHead({ title: TITLE, description: DESCRIPTION, path: "/faq", override: loaderData ?? null });
+    // The approved default title is kept in full; only an administrator's own title replaces it.
+    const meta = loaderData?.title?.trim() ? h.meta : h.meta.map((m) =>
+      "title" in m ? { title: TITLE } : m["property"] === "og:title" || m["name"] === "twitter:title" ? { ...m, content: TITLE } : m);
+    return {
+    ...h,
+    meta,
     scripts: [jsonLdScript(breadcrumbJsonLd([{ name: "Головна", path: "/" }, { name: "FAQ", path: "/faq" }]))],
-  }),
+    };
+  },
   component: FaqPage,
 });
 
