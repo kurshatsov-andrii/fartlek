@@ -1,13 +1,17 @@
 import { Link } from "@/lib/router-compat";
 import {
   ArrowRight, ArrowLeft, Check, CreditCard, Users, Trophy, MessageSquare, BarChart3, Megaphone,
-  ClipboardList, MapPin, CalendarDays, QrCode, Sparkles, ShieldCheck, HelpCircle, Truck, Route, BadgeCheck,
+  ClipboardList, CalendarDays, QrCode, Sparkles, ShieldCheck, HelpCircle, Truck, Route, BadgeCheck,
+  Send, Gift, Globe, Share2, Infinity as InfinityIcon, Calculator,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useApp } from "@/contexts/AppContext";
 import { useAuth } from "@/hooks/useAuth";
+
+const TELEGRAM_CONTACT_URL = "https://t.me/Andres_K";
+const TELEGRAM_CONTACT_HANDLE = "@Andres_K";
 
 const ForOrganizers = () => {
   const { lang } = useApp();
@@ -16,33 +20,85 @@ const ForOrganizers = () => {
 
   const t = uk ? {
     back: "На головну",
-    badge: "Для організаторів забігів",
-    h1a: "Проводьте забіги,",
-    h1b: "ми подбаємо про решту",
-    sub: "Фартлек — українська платформа для реєстрації учасників на забіги, трейли та мультиспорт. Реєстрація, оплати, стартові номери, результати та спілкування з учасниками — в одній панелі.",
-    ctaPrimary: isOrganizer ? "Панель організатора" : "Створити перший забіг",
-    ctaSecondary: "Подивитись можливості",
-    statsFree: "0 ₴",
-    statsFreeLabel: "за розміщення події",
-    statsSteps: "5 хв",
-    statsStepsLabel: " щоб створити подію",
-    statsUa: "UA",
-    statsUaLabel: "платежі та підтримка",
-    benefitsTitle: "Що ви отримуєте",
+    badge: "Послуги для організаторів · 2027",
+    h1a: "Просувайте свої старти,",
+    h1b: "залучайте нових учасників",
+    lead: "Розвивайте спортивну спільноту разом із Фартлек!",
+    sub: "Фартлек — інформаційний спортивний портал та платформа пошуку спортивних подій. Ми допомагаємо бігунам знаходити цікаві змагання, а організаторам — представляти свої старти, залучати нових учасників і приймати реєстрації на платформі.",
+    sub2: "На сайті Фартлек зібрані сторінки змагань, календар, каталог стартів та інтерактивна мапа спортивних подій. Організатори можуть скористатися як безкоштовними можливостями, так і платними послугами просування та реєстрації.",
+    since: "Умови й ціни діють з 1 січня 2027 року",
+    ctaOrder: "Замовити в Telegram",
+    ctaServices: "Переглянути послуги",
+    audienceTitle: "Аудиторія Фартлек",
+    audienceSub: "Інформаційні ресурси Фартлек об'єднують бігунів та любителів спорту",
+    audience: [
+      { v: "4 057+", l: "підписників у Telegram" },
+      { v: "2 185+", l: "підписників в Instagram" },
+      { v: "990+", l: "учасників у Facebook" },
+      { v: "700+", l: "спортсменів в аудиторії сайту" },
+    ],
+    freeBadge: "Безкоштовно",
+    freeTitle: "Безкоштовні можливості",
+    free: [
+      {
+        icon: Users,
+        title: "Сторінка бігового клубу або спортивної організації",
+        text: "Кожен біговий клуб, спортивна організація або ініціатива може безкоштовно створити власну сторінку на сайті Фартлек.",
+        items: ["назва та опис клубу або організації", "логотип чи фотографія", "контактна інформація", "посилання на сайт і соціальні мережі"],
+        cta: isOrganizer ? "Панель організатора" : "Створити сторінку",
+        to: isOrganizer ? "/organizer" : "/auth?role=organizer",
+      },
+      {
+        icon: CalendarDays,
+        title: "Безкоштовне додавання події до календаря",
+        text: "Організатори можуть самостійно та безкоштовно додавати спортивні події на сторінку календаря Фартлек.",
+        items: ["назва, дата та місце проведення події", "основна інформація про захід", "дистанції та інші деталі", "посилання на зовнішню реєстрацію"],
+        cta: "Відкрити календар",
+        to: "/calendar",
+      },
+    ],
+    freeNote: "Безкоштовне додавання події до календаря не включає рекламних публікацій у соціальних мережах та окремого рекламного просування.",
+    paidBadge: "Платні послуги",
+    paidTitle: "Платні послуги",
+    priceLabel: "Вартість",
+    slotPrice: "як найдорожчий дорослий слот",
+    slotPriceNote: "на вашому змаганні",
+    adTitle: "Повне рекламне розміщення змагання",
+    adText: "Повне рекламне розміщення допомагає представити змагання на всіх основних інформаційних ресурсах Фартлек.",
+    adSiteTitle: "Сайт Фартлек",
+    adSite: ["окрема сторінка змагання з описом та основною інформацією", "розміщення в каталозі стартів", "додавання до календаря спортивних подій", "відображення на інтерактивній мапі", "посилання на офіційну реєстрацію"],
+    adSocialTitle: "Соціальні мережі Фартлек",
+    adSocial: ["Telegram — рекламна публікація для бігової аудиторії", "Facebook — публікація про змагання", "Instagram — візуальна презентація старту"],
+    regTitle: "Організація реєстрації на змагання через Фартлек",
+    regText: "Фартлек створює сторінку змагання на платформі, де учасники можуть ознайомитися з умовами, обрати доступний стартовий пакет і зареєструватися безпосередньо на сайті.",
+    regIncludes: "У послугу входить",
+    reg: ["створення сторінки змагання", "налаштування реєстрації учасників", "розміщення інформації про дистанції та стартові пакети", "прийом реєстрацій через платформу Фартлек", "повне рекламне розміщення на сайті, у Telegram, Facebook та Instagram"],
+    includedTitle: "Реклама вже включена у вартість реєстрації",
+    includedText: "Якщо ви організовуєте реєстрацію учасників через платформу Фартлек, повне рекламне розміщення вашого змагання на всіх наших інформаційних ресурсах уже включене у вартість.",
+    includedStrong: "Ви платите один раз — і отримуєте реєстрацію та рекламу!",
+    includedNote: "Якщо організатор замовляє і рекламу, і реєстрацію через Фартлек, послуги не оплачуються окремо. Загальна вартість залишається рівною вартості найдорожчого дорослого слоту.",
+    tgTitle: "Додаткова рекламна публікація у Telegram",
+    tgPrice: "300 грн",
+    tgPriceNote: "за кожну додаткову публікацію",
+    tgText: "Для змагань, які вже розміщені на Фартлек, можна замовити додаткові рекламні публікації в Telegram-каналі. Це допоможе повторно привернути увагу до старту та нагадати про реєстрацію.",
+    tg: ["відкриття реєстрації", "зміна вартості стартових пакетів", "завершення реєстрації або обмежена кількість місць", "наближення дати змагання", "інші важливі новини та оновлення"],
+    exampleTitle: "Приклад розрахунку",
+    exampleSub: "Якщо найдорожчий дорослий слот на вашому змаганні коштує 800 грн:",
+    exampleHead: ["Послуга", "Вартість"],
+    example: [
+      ["Повне рекламне розміщення", "800 грн"],
+      ["Реєстрація через Фартлек разом із рекламою", "800 грн"],
+      ["Додаткова публікація в Telegram", "300 грн"],
+    ],
+    foreverTitle: "Розміщення без обмеження терміну",
+    foreverText: "Інформація про змагання залишається на сайті Фартлек без обмеження терміну. Сторінка старту продовжує бути доступною після завершення події, що допомагає зберігати історію спортивних заходів та формувати архів змагань.",
+    whyTitle: "Чому варто співпрацювати з Фартлек?",
+    why: ["залучати нових учасників з різних міст України", "отримувати додаткове охоплення цільової аудиторії", "підвищувати впізнаваність спортивного заходу", "просувати змагання за межами власних соціальних мереж", "нагадувати потенційним учасникам про реєстрацію", "формувати постійну аудиторію для майбутніх стартів"],
+    whySlogan: "Один старт — кілька каналів комунікації з біговою аудиторією",
+    benefitsTitle: "Інструменти для реєстрації на платформі",
     benefitsSub: "Все, що потрібно організатору — без Excel-таблиць і ручних списків",
     howTitle: "Як це працює",
     howSub: "Від реєстрації до протоколу результатів — за 5 кроків",
-    promoTitle: "Ваші події стають помітними",
-    promoSub: "Платформа працює на вас: учасники знаходять ваші старти самі",
-    promoList: [
-      "Календар подій з фільтрами по містах, місяцях і видах спорту",
-      "Міські календарі (Харків 2027, Вінниця) — ваш старт бачать у своєму місті",
-      "Мапа спортивних подій України",
-      "Каталог організаторів з профілем вашого клубу",
-      "Учасники зберігають ваш старт, порівнюють забіги й отримують нагадування про відкриття реєстрації",
-      "Старти з телеграм-каналу Фартлек — ми допомагаємо з публікацією",
-      "Сторінки подій з SEO та посиланням для соцмереж",
-    ],
     steps: [
       { icon: ClipboardList, title: "Зареєструйтесь як організатор", text: "Створіть акаунт і профіль організатора або клубу — це безкоштовно." },
       { icon: CalendarDays, title: "Створіть подію та дистанції", text: "Назва, дата, місто, дистанції, ціни, ліміт учасників і фото траси." },
@@ -61,47 +117,102 @@ const ForOrganizers = () => {
       { icon: BarChart3, title: "Аналітика події", text: "Перегляди сторінок, реєстрації, хто з учасників онлайн — бачите, як йде підготовка." },
       { icon: ShieldCheck, title: "Захист від ботів", text: "Cloudflare Turnstile, валідація даних і контроль тимчасових email — чистий список учасників." },
     ],
-    promoBadge: "Просування",
     faqTitle: "Часті питання",
     faq: [
-      { q: "Скільки це коштує?", a: "Розміщення події та панель організатора — безкоштовно. Ви платите лише стандартну комісію платіжної системи з оплачених реєстрацій." },
+      { q: "Скільки це коштує?", a: "Сторінка клубу чи організації та додавання події до календаря — безкоштовно. Повне рекламне розміщення або реєстрація через Фартлек разом із рекламою коштують як найдорожчий дорослий слот на вашому змаганні. Додаткова публікація в Telegram — 300 грн." },
+      { q: "Чи треба платити окремо за рекламу, якщо реєстрація йде через Фартлек?", a: "Ні. Повне рекламне розміщення вже включене у вартість реєстрації — ви платите один раз." },
       { q: "Чи можна проводити подію без хронометражу?", a: "Так. Реєстрація, оплати, список учасників і стартові номери працюють і без офіційного хронометражу — результати можна додати пізніше або не додавати." },
       { q: "Чи можна редагувати подію після публікації?", a: "Так, у будь-який момент. Зміни та відміни показуються учасникам, а про важливі оновлення можна надіслати розсилку." },
       { q: "Як учасники платять?", a: "Карткою через LiqPay або WayForPay. Статус оплати оновлюється автоматично, а ви бачите його в списку учасників і можете експортувати в XLSX." },
       { q: "Чи можна організувати подію разом з іншими?", a: "Так, ви можете додати співорганізаторів до будь-якої події — вони матимуть доступ до учасників і налаштувань." },
     ],
-    finalTitle: "Готові провести свій перший забіг?",
-    finalSub: "Створіть подію за 5 хвилин — а якщо є питання, ми на зв'язку в Telegram та по телефону.",
-    contactBtn: "Зв'язатись з нами",
+    finalTitle: "Замовити послугу",
+    finalLead: "Ви організовуєте змагання — Фартлек допомагає знайти учасників!",
+    finalSub: "Щоб додати клуб або організацію, безкоштовно розмістити подію в календарі, замовити рекламне просування чи організувати реєстрацію на Фартлек — напишіть нам у Telegram.",
+    tgContact: "Telegram для зв'язку",
+    contactBtn: "Інші контакти",
+    tagline: "Фартлек — допомагаємо спортивним подіям знаходити своїх учасників.",
   } : {
     back: "Back home",
-    badge: "For race organizers",
-    h1a: "Run your race,",
-    h1b: "we handle the rest",
-    sub: "Fartlek is a Ukrainian platform for participant registration in running, trail and multisport events. Registration, payments, bib numbers, results and participant communication — all in one dashboard.",
-    ctaPrimary: isOrganizer ? "Organizer dashboard" : "Create your first race",
-    ctaSecondary: "Explore features",
-    statsFree: "0 ₴",
-    statsFreeLabel: "to list your event",
-    statsSteps: "5 min",
-    statsStepsLabel: " to create an event",
-    statsUa: "UA",
-    statsUaLabel: "payments & support",
-    benefitsTitle: "What you get",
+    badge: "Services for organizers · 2027",
+    h1a: "Promote your races,",
+    h1b: "reach new participants",
+    lead: "Grow the sports community together with Fartlek!",
+    sub: "Fartlek is a sports information portal and a platform for finding sports events. We help runners discover interesting races, and organizers present their events, reach new participants and accept registrations on the platform.",
+    sub2: "The Fartlek website brings together race pages, a calendar, a catalog of starts and an interactive map of sports events. Organizers can use both the free options and paid promotion and registration services.",
+    since: "Terms and prices apply from 1 January 2027",
+    ctaOrder: "Order via Telegram",
+    ctaServices: "View services",
+    audienceTitle: "Fartlek audience",
+    audienceSub: "Fartlek channels bring together runners and sports enthusiasts",
+    audience: [
+      { v: "4,057+", l: "Telegram subscribers" },
+      { v: "2,185+", l: "Instagram followers" },
+      { v: "990+", l: "Facebook members" },
+      { v: "700+", l: "athletes in the site audience" },
+    ],
+    freeBadge: "Free",
+    freeTitle: "Free options",
+    free: [
+      {
+        icon: Users,
+        title: "Running club or sports organization page",
+        text: "Every running club, sports organization or initiative can create its own page on Fartlek for free.",
+        items: ["club or organization name and description", "logo or photo", "contact details", "links to the website and social media"],
+        cta: isOrganizer ? "Organizer dashboard" : "Create a page",
+        to: isOrganizer ? "/organizer" : "/auth?role=organizer",
+      },
+      {
+        icon: CalendarDays,
+        title: "Free calendar listing",
+        text: "Organizers can add sports events to the Fartlek calendar themselves, free of charge.",
+        items: ["event name, date and venue", "key information about the event", "distances and other details", "link to external registration"],
+        cta: "Open the calendar",
+        to: "/calendar",
+      },
+    ],
+    freeNote: "A free calendar listing does not include promotional posts on social media or separate advertising.",
+    paidBadge: "Paid services",
+    paidTitle: "Paid services",
+    priceLabel: "Price",
+    slotPrice: "equal to the most expensive adult entry",
+    slotPriceNote: "at your race",
+    adTitle: "Full promotional placement of a race",
+    adText: "Full promotional placement presents your race across all of Fartlek's main channels.",
+    adSiteTitle: "Fartlek website",
+    adSite: ["a dedicated race page with a description and key information", "placement in the catalog of starts", "listing in the sports events calendar", "display on the interactive map", "link to the official registration"],
+    adSocialTitle: "Fartlek social media",
+    adSocial: ["Telegram — a promotional post for the running audience", "Facebook — a post about the race", "Instagram — a visual presentation of the race"],
+    regTitle: "Race registration through Fartlek",
+    regText: "Fartlek creates a race page on the platform where participants can read the terms, choose an available start package and register right on the site.",
+    regIncludes: "The service includes",
+    reg: ["creating the race page", "setting up participant registration", "publishing distances and start packages", "accepting registrations through the Fartlek platform", "full promotional placement on the site, Telegram, Facebook and Instagram"],
+    includedTitle: "Promotion is already included in the registration price",
+    includedText: "If you run participant registration through the Fartlek platform, full promotional placement of your race across all our channels is already included in the price.",
+    includedStrong: "You pay once — and get both registration and promotion!",
+    includedNote: "If an organizer orders both promotion and registration through Fartlek, the services are not charged separately. The total stays equal to the price of the most expensive adult entry.",
+    tgTitle: "Additional promotional post on Telegram",
+    tgPrice: "300 UAH",
+    tgPriceNote: "per additional post",
+    tgText: "For races already listed on Fartlek you can order additional promotional posts in the Telegram channel. This brings attention back to the race and reminds people about registration.",
+    tg: ["registration opening", "start package price change", "registration closing or limited places", "the race date approaching", "other important news and updates"],
+    exampleTitle: "Sample calculation",
+    exampleSub: "If the most expensive adult entry at your race costs 800 UAH:",
+    exampleHead: ["Service", "Price"],
+    example: [
+      ["Full promotional placement", "800 UAH"],
+      ["Registration through Fartlek with promotion", "800 UAH"],
+      ["Additional Telegram post", "300 UAH"],
+    ],
+    foreverTitle: "Placement with no time limit",
+    foreverText: "Race information stays on the Fartlek website with no time limit. The race page remains available after the event ends, which helps preserve the history of sports events and build a race archive.",
+    whyTitle: "Why work with Fartlek?",
+    why: ["attract new participants from different cities of Ukraine", "get extra reach among your target audience", "raise awareness of your sports event", "promote the race beyond your own social media", "remind potential participants about registration", "build a lasting audience for future races"],
+    whySlogan: "One race — several channels to reach the running audience",
+    benefitsTitle: "Tools for registration on the platform",
     benefitsSub: "Everything an organizer needs — no more spreadsheets and manual lists",
     howTitle: "How it works",
     howSub: "From sign-up to the results protocol — in 5 steps",
-    promoTitle: "Your events get discovered",
-    promoSub: "The platform works for you: participants find your races on their own",
-    promoList: [
-      "Event calendar with city, month and sport filters",
-      "City calendars (Kharkiv 2027, Vinnytsia) — your race shows up in its own city",
-      "Map of sports events across Ukraine",
-      "Organizer catalog with your club profile",
-      "Participants save your race, compare events and get registration-opening reminders",
-      "Races from the Fartlek Telegram channel — we help with publishing",
-      "Event pages with SEO and shareable links",
-    ],
     steps: [
       { icon: ClipboardList, title: "Sign up as an organizer", text: "Create an account and your organizer or club profile — it's free." },
       { icon: CalendarDays, title: "Create the event and distances", text: "Name, date, city, distances, pricing, participant limit and course photos." },
@@ -120,21 +231,45 @@ const ForOrganizers = () => {
       { icon: BarChart3, title: "Event analytics", text: "Page views, registrations, who is online — see how preparations are going." },
       { icon: ShieldCheck, title: "Bot protection", text: "Cloudflare Turnstile, data validation and disposable-email blocking — a clean participant list." },
     ],
-    promoBadge: "Promotion",
     faqTitle: "Frequently asked questions",
     faq: [
-      { q: "How much does it cost?", a: "Listing an event and the organizer dashboard are free. You only pay the standard payment processor fee on paid registrations." },
+      { q: "How much does it cost?", a: "A club or organization page and a calendar listing are free. Full promotional placement, or registration through Fartlek with promotion included, costs the same as the most expensive adult entry at your race. An additional Telegram post is 300 UAH." },
+      { q: "Do I pay separately for promotion if registration runs through Fartlek?", a: "No. Full promotional placement is already included in the registration price — you pay once." },
       { q: "Can I run an event without official timing?", a: "Yes. Registration, payments, participant lists and bib numbers work without official timing — results can be added later or not at all." },
       { q: "Can I edit an event after publishing?", a: "Anytime. Changes and cancellations are shown to participants, and you can send an email campaign about important updates." },
       { q: "How do participants pay?", a: "By card via LiqPay or WayForPay. Payment status updates automatically and is visible in the participant list, exportable to XLSX." },
       { q: "Can I co-organize with others?", a: "Yes, you can add co-organizers to any event — they get access to participants and settings." },
     ],
-    finalTitle: "Ready to run your first race?",
-    finalSub: "Create an event in 5 minutes — and if you have questions, we're on Telegram or by phone.",
-    contactBtn: "Contact us",
+    finalTitle: "Order a service",
+    finalLead: "You organize the race — Fartlek helps you find participants!",
+    finalSub: "To add a club or organization, list an event in the calendar for free, order promotion or set up registration on Fartlek — message us on Telegram.",
+    tgContact: "Telegram contact",
+    contactBtn: "Other contacts",
+    tagline: "Fartlek — helping sports events find their participants.",
   };
 
-  const ctaTo = isOrganizer ? "/organizer" : "/auth?role=organizer";
+  const CheckList = ({ items }: { items: string[] }) => (
+    <ul className="space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <Check className="h-3 w-3 text-primary" strokeWidth={3} />
+          </span>
+          <span className="min-w-0 text-sm text-foreground/90">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const PriceBox = ({ value, note }: { value: string; note: string }) => (
+    <div className="rounded-xl border border-primary/25 bg-primary/10 p-4">
+      <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t.priceLabel}</div>
+      <div className="mt-1 font-display text-2xl sm:text-3xl font-bold leading-tight text-gradient">{value}</div>
+      <div className="mt-1 text-sm text-muted-foreground">{note}</div>
+    </div>
+  );
+
+  const outlineBtn = "text-base border-border bg-secondary/40 text-foreground hover:bg-secondary hover:text-secondary-foreground";
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -151,56 +286,194 @@ const ForOrganizers = () => {
                 <Sparkles className="h-3.5 w-3.5" /> {t.badge}
               </span>
             </div>
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-tight">
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-tight">
               {t.h1a}<br className="hidden sm:block" /> <span className="text-gradient">{t.h1b}</span>
             </h1>
-            <p className="mt-5 text-lg text-muted-foreground">{t.sub}</p>
+            <p className="mt-5 text-xl font-semibold">{t.lead}</p>
+            <p className="mt-3 text-lg text-muted-foreground">{t.sub}</p>
+            <p className="mt-3 text-muted-foreground">{t.sub2}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="text-base">
-                <Link to={ctaTo}>
-                  {t.ctaPrimary} <ArrowRight className="h-4 w-4" />
-                </Link>
+                <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+                  <Send className="h-4 w-4" /> {t.ctaOrder}
+                </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="text-base border-border bg-secondary/40 text-foreground hover:bg-secondary hover:text-secondary-foreground">
-                <Link to="/features">{t.ctaSecondary}</Link>
+              <Button asChild size="lg" variant="outline" className={outlineBtn}>
+                <a href="#services">{t.ctaServices}</a>
               </Button>
             </div>
-            <div className="mt-10 grid max-w-2xl grid-cols-3 gap-6">
-              {[
-                { v: t.statsFree, l: t.statsFreeLabel },
-                { v: t.statsSteps, l: t.statsStepsLabel },
-                { v: t.statsUa, l: t.statsUaLabel },
-              ].map((s) => (
-                <div key={s.l}>
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-gradient">{s.v}</div>
-                  <div className="mt-1 text-xs sm:text-sm text-muted-foreground">{s.l}</div>
-                </div>
-              ))}
-            </div>
+            <p className="mt-5 text-sm text-muted-foreground">{t.since}</p>
           </div>
         </section>
 
-        {/* Benefits */}
-        <section className="container py-16 sm:py-20">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.benefitsTitle}</h2>
-          <p className="mt-2 text-muted-foreground">{t.benefitsSub}</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {t.benefits.map((b) => (
-              <div key={b.title} className="rounded-2xl border border-border bg-card p-6 transition-bounce hover:-translate-y-1 hover:shadow-elevated">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-                  <b.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="mt-4 font-display text-lg font-bold">{b.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.text}</p>
+        {/* Audience */}
+        <section className="container py-12 sm:py-16">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.audienceTitle}</h2>
+          <p className="mt-2 text-muted-foreground">{t.audienceSub}</p>
+          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {t.audience.map((a) => (
+              <div key={a.l} className="rounded-2xl border border-border bg-card p-5">
+                <div className="font-display text-3xl sm:text-4xl font-bold text-gradient">{a.v}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{a.l}</div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* How it works */}
+        {/* Free */}
         <section className="bg-secondary/50 border-y border-border/60 py-16 sm:py-20">
           <div className="container">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.howTitle}</h2>
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+              <Gift className="h-3.5 w-3.5" /> {t.freeBadge}
+            </span>
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.freeTitle}</h2>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {t.free.map((f) => (
+                <div key={f.title} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
+                    <f.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold leading-snug">{f.title}</h3>
+                  <p className="mt-2 mb-4 text-sm text-muted-foreground leading-relaxed">{f.text}</p>
+                  <CheckList items={f.items} />
+                  <div className="mt-6 pt-1">
+                    <Button asChild variant="outline" size="sm">
+                      <Link to={f.to}>{f.cta} <ArrowRight className="h-4 w-4" /></Link>
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm text-muted-foreground">{t.freeNote}</p>
+          </div>
+        </section>
+
+        {/* Paid */}
+        <section id="services" className="container scroll-mt-24 py-16 sm:py-20">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+            <Megaphone className="h-3.5 w-3.5" /> {t.paidBadge}
+          </span>
+          <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.paidTitle}</h2>
+          <p className="mt-2 text-sm text-muted-foreground">{t.since}</p>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6">
+              <h3 className="font-display text-xl font-bold leading-snug">{t.adTitle}</h3>
+              <PriceBox value={t.slotPrice} note={t.slotPriceNote} />
+              <p className="text-sm text-muted-foreground leading-relaxed">{t.adText}</p>
+              <div>
+                <div className="mb-3 flex items-center gap-2 text-sm font-semibold"><Globe className="h-4 w-4 text-primary" /> {t.adSiteTitle}</div>
+                <CheckList items={t.adSite} />
+              </div>
+              <div>
+                <div className="mb-3 flex items-center gap-2 text-sm font-semibold"><Share2 className="h-4 w-4 text-primary" /> {t.adSocialTitle}</div>
+                <CheckList items={t.adSocial} />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5 rounded-2xl border border-primary/40 bg-card p-6 shadow-elevated">
+              <h3 className="font-display text-xl font-bold leading-snug">{t.regTitle}</h3>
+              <PriceBox value={t.slotPrice} note={t.slotPriceNote} />
+              <p className="text-sm text-muted-foreground leading-relaxed">{t.regText}</p>
+              <div>
+                <div className="mb-3 text-sm font-semibold">{t.regIncludes}:</div>
+                <CheckList items={t.reg} />
+              </div>
+            </div>
+          </div>
+
+          <div className="panel-brand relative mt-4 overflow-hidden rounded-2xl p-6 sm:p-8">
+            <div className="glow-soft pointer-events-none absolute inset-0" aria-hidden />
+            <div className="relative">
+              <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight">{t.includedTitle}</h3>
+              <p className="mt-3 text-muted-foreground">{t.includedText}</p>
+              <p className="mt-3 text-lg font-bold text-gradient">{t.includedStrong}</p>
+              <p className="mt-3 text-sm text-muted-foreground">{t.includedNote}</p>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-5 rounded-2xl border border-border bg-card p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+            <div className="flex flex-col gap-5">
+              <h3 className="font-display text-xl font-bold leading-snug">{t.tgTitle}</h3>
+              <PriceBox value={t.tgPrice} note={t.tgPriceNote} />
+              <p className="text-sm text-muted-foreground leading-relaxed">{t.tgText}</p>
+            </div>
+            <div className="lg:pt-1">
+              <CheckList items={t.tg} />
+            </div>
+          </div>
+        </section>
+
+        {/* Example + no time limit */}
+        <section className="bg-secondary/50 border-y border-border/60 py-16 sm:py-20">
+          <div className="container grid gap-4 lg:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
+                <Calculator className="h-5 w-5 text-primary" />
+              </div>
+              <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight">{t.exampleTitle}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{t.exampleSub}</p>
+              <table className="mt-5 w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left text-xs uppercase tracking-wider text-muted-foreground">
+                    <th className="py-2 pr-3 font-semibold">{t.exampleHead[0]}</th>
+                    <th className="py-2 text-right font-semibold">{t.exampleHead[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.example.map(([name, price]) => (
+                    <tr key={name} className="border-b border-border/60 last:border-0">
+                      <td className="py-3 pr-3">{name}</td>
+                      <td className="py-3 text-right font-display font-bold whitespace-nowrap">{price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
+                <InfinityIcon className="h-5 w-5 text-primary" />
+              </div>
+              <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight">{t.foreverTitle}</h2>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{t.foreverText}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Why */}
+        <section className="container py-16 sm:py-20">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.whyTitle}</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {t.why.map((item) => (
+              <div key={item} className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
+                  <Check className="h-3 w-3 text-primary" strokeWidth={3} />
+                </span>
+                <span className="min-w-0 text-sm text-foreground/90">{item}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-gradient">{t.whySlogan}</p>
+        </section>
+
+        {/* Platform tools */}
+        <section className="bg-secondary/50 border-y border-border/60 py-16 sm:py-20">
+          <div className="container">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.benefitsTitle}</h2>
+            <p className="mt-2 text-muted-foreground">{t.benefitsSub}</p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {t.benefits.map((b) => (
+                <div key={b.title} className="rounded-2xl border border-border bg-card p-6 transition-bounce hover:-translate-y-1 hover:shadow-elevated">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
+                    <b.icon className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-bold">{b.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{b.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="mt-16 font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.howTitle}</h2>
             <p className="mt-2 text-muted-foreground">{t.howSub}</p>
             <ol className="mt-10 grid gap-4 md:grid-cols-5">
               {t.steps.map((s, i) => (
@@ -217,56 +490,8 @@ const ForOrganizers = () => {
           </div>
         </section>
 
-        {/* Promotion */}
-        <section className="container py-16 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
-                <Megaphone className="h-3.5 w-3.5" /> {t.promoBadge}
-              </span>
-              <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.promoTitle}</h2>
-              <p className="mt-2 text-muted-foreground">{t.promoSub}</p>
-              <ul className="mt-6 space-y-3">
-                {t.promoList.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                      <Check className="h-3 w-3 text-primary" strokeWidth={3} />
-                    </span>
-                    <span className="text-sm text-foreground/90">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap gap-2 text-sm">
-                <Button asChild variant="outline" size="sm"><Link to="/calendar"><CalendarDays className="h-4 w-4" /> {uk ? "Календар" : "Calendar"}</Link></Button>
-                <Button asChild variant="outline" size="sm"><Link to="/map"><MapPin className="h-4 w-4" /> {uk ? "Мапа" : "Map"}</Link></Button>
-                <Button asChild variant="outline" size="sm"><Link to="/organizers"><Users className="h-4 w-4" /> {uk ? "Організатори" : "Organizers"}</Link></Button>
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2 rounded-2xl border border-border bg-card p-6">
-                <div className="font-display text-lg font-bold">{uk ? "Живі приклади на платформі" : "Live examples on the platform"}</div>
-                <p className="mt-1 text-sm text-muted-foreground">{uk ? "Побачте, як виглядають події, створені тут" : "See how events created here look"}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Button asChild size="sm"><Link to="/">{uk ? "Події" : "Events"}</Link></Button>
-                  <Button asChild size="sm" variant="outline"><Link to="/starts">{uk ? "Старти" : "Starts"}</Link></Button>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-border bg-card p-5">
-                <BarChart3 className="h-5 w-5 text-primary" />
-                <div className="mt-2 text-sm font-semibold">{uk ? "Аналітика події" : "Event analytics"}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{uk ? "Реєстрації, перегляди, учасники онлайн" : "Registrations, views, participants online"}</div>
-              </div>
-              <div className="rounded-2xl border border-border bg-card p-5">
-                <MessageSquare className="h-5 w-5 text-primary" />
-                <div className="mt-2 text-sm font-semibold">{uk ? "Чат події" : "Event chat"}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{uk ? "Учасники та організатор в одному місці" : "Participants and organizer in one place"}</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* FAQ */}
-        <section className="container pb-16 sm:pb-20">
+        <section className="container py-16 sm:py-20">
           <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.faqTitle}</h2>
           <div className="mt-8 grid gap-3 md:grid-cols-2">
             {t.faq.map((f) => (
@@ -284,24 +509,30 @@ const ForOrganizers = () => {
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="container pb-20">
+        {/* Order */}
+        <section id="order" className="container scroll-mt-24 pb-20">
           <div className="panel-brand relative overflow-hidden rounded-3xl p-8 sm:p-12 text-center">
             <div className="glow-soft pointer-events-none absolute inset-0" aria-hidden />
             <div className="relative">
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{t.finalTitle}</h2>
+              <p className="mt-3 text-lg font-semibold">{t.finalLead}</p>
               <p className="mx-auto mt-3 text-muted-foreground">{t.finalSub}</p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <Button asChild size="lg" className="text-base">
-                  <Link to={ctaTo}>{t.ctaPrimary} <ArrowRight className="h-4 w-4" /></Link>
+                  <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+                    <Send className="h-4 w-4" /> {t.ctaOrder}
+                  </a>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="text-base border-border bg-secondary/40 text-foreground hover:bg-secondary hover:text-secondary-foreground">
+                <Button asChild size="lg" variant="outline" className={outlineBtn}>
                   <Link to="/contacts">{t.contactBtn}</Link>
                 </Button>
               </div>
               <p className="mt-6 text-sm text-muted-foreground">
-                info@fartlek.com.ua · +38 097 252 05 51
+                {t.tgContact}:{" "}
+                <a href={TELEGRAM_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4">{TELEGRAM_CONTACT_HANDLE}</a>
+                {" "}· info@fartlek.com.ua · +38 097 252 05 51
               </p>
+              <p className="mt-3 text-sm text-muted-foreground">{t.tagline}</p>
             </div>
           </div>
         </section>
