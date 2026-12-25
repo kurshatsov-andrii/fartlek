@@ -3,6 +3,7 @@ import { HomeSearchHero } from "@/components/HomeSearchHero";
 import { HomeDirectory } from "@/components/HomeDirectory";
 import { EventsSection } from "@/components/EventsSection";
 import { CompletedEventsSection } from "@/components/CompletedEventsSection";
+import { HomeCategoryLinks } from "@/components/HomeCategoryLinks";
 import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { Footer } from "@/components/Footer";
 import { DeferredSection } from "@/components/DeferredSection";
@@ -26,6 +27,7 @@ const Index = () => {
         <DeferredSection>
           <TelegramCommunity showBlog />
         </DeferredSection>
+        <HomeCategoryLinks />
         <DeferredSection>
           <CompletedEventsSection />
         </DeferredSection>
