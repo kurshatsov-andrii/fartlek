@@ -9,16 +9,16 @@ const rows = [
 ];
 
 describe("seasonSummary", () => {
-  it("counts only the season year and lists upcoming starts by date", () => {
-    const s = seasonSummary(rows, "2027-02-01");
-    expect(s.total).toBe(3);
-    expect(s.next.map((n) => n.title)).toEqual(["A", "B"]);
+  it("counts only the season year", () => expect(seasonSummary(rows).total).toBe(3));
+  it("does not name individual starts in the season answer", () => {
+    const items = calendarFaq({ lang: "uk", summary: seasonSummary(rows), cities: [] });
+    expect(JSON.stringify(items)).not.toContain("Past 2027");
   });
 });
 
 describe("calendar and category questions", () => {
   it("says so when a city has no season starts instead of inventing them", () => {
-    const items = calendarFaq({ lang: "uk", summary: seasonSummary([], "2027-02-01"), fmtDate: (d) => d, city: { scope: "khust", ukGen: "Хуста", en: "Khust" }, cities: [] });
+    const items = calendarFaq({ lang: "uk", summary: seasonSummary([]), city: { scope: "khust", ukGen: "Хуста", en: "Khust" }, cities: [] });
     expect(JSON.stringify(items)).toContain("ще не опубліковано");
   });
   it("has questions for marathons, half marathons, trails and triathlon only", () => {

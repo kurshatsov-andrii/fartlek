@@ -266,8 +266,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const seo = discoverySeo(path, lang);
   const faqItems = useMemo(() => calendarFaq({
     lang,
-    summary: seasonSummary(allRows, new Date().toISOString().slice(0, 10)),
-    fmtDate: (iso) => calendarDate(iso, lang === "uk" ? "uk-UA" : "en-US"),
+    summary: seasonSummary(allRows),
     ...(cityCal ? { city: cityCal } : {}),
     cities: CITY_CALENDARS,
   }), [allRows, lang, cityCal]);

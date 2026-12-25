@@ -14,41 +14,27 @@ export const SEASON_YEAR = "2027";
 
 const link = (text: string, to: string): FaqPart => ({ text, to });
 
-export interface SeasonSummary { total: number; next: { title: string; date: string; location: string | null }[] }
+export interface SeasonSummary { total: number }
 
-/** Counts the season's published starts and picks the nearest ones that have not started yet. */
-export function seasonSummary(
-  rows: { title: string; event_date: string; location: string | null }[],
-  today: string,
-  year: string = SEASON_YEAR,
-  limit = 3,
-): SeasonSummary {
-  const season = rows.filter((r) => r.event_date.startsWith(year));
-  const next = season
-    .filter((r) => r.event_date >= today)
-    .sort((a, b) => a.event_date.localeCompare(b.event_date))
-    .slice(0, limit)
-    .map((r) => ({ title: r.title, date: r.event_date, location: r.location }));
-  return { total: season.length, next };
+/** Counts the season's published starts; individual starts are never named, so the answer does not go stale. */
+export function seasonSummary(rows: { event_date: string }[], year: string = SEASON_YEAR): SeasonSummary {
+  return { total: rows.filter((r) => r.event_date.startsWith(year)).length };
 }
 
-function seasonAnswer(s: SeasonSummary, lang: Lang, fmt: (iso: string) => string, where: { uk: string; en: string }): FaqPart[] {
+function seasonAnswer(s: SeasonSummary, lang: Lang, where: { uk: string; en: string }): FaqPart[] {
   if (s.total === 0) {
     return [lang === "uk"
       ? `На ${SEASON_YEAR} рік у календарі забігів ${where.uk} стартів ще не опубліковано. Календар поповнюється, щойно організатори оголошують дати, тож загляньте сюди пізніше.`
       : `No ${SEASON_YEAR} races ${where.en} have been published in the calendar yet. It is updated as organizers announce dates, so check back later.`];
   }
-  const list = s.next.map((n) => `${n.title} — ${fmt(n.date)}${n.location ? `, ${n.location.split(",")[0]!.trim()}` : ""}`).join("; ");
   if (lang === "uk") {
     return [
       `Зараз у календарі забігів ${where.uk} на ${SEASON_YEAR} рік опубліковано стартів: ${s.total}.`,
-      list ? ` Найближчі: ${list}.` : "",
       " Повний перелік із датами, місцями й дистанціями — у таблиці вище. Календар поповнюється, а дати можуть змінюватися, тому перед реєстрацією звіряйте їх на сторінці старту та в організатора.",
     ];
   }
   return [
     `The calendar currently lists ${s.total} ${SEASON_YEAR} race${s.total === 1 ? "" : "s"} ${where.en}.`,
-    list ? ` Coming up next: ${list}.` : "",
     " The full list with dates, venues and distances is in the table above. The calendar keeps growing and dates may change, so check the race page and the organizer before registering.",
   ];
 }
@@ -56,11 +42,10 @@ function seasonAnswer(s: SeasonSummary, lang: Lang, fmt: (iso: string) => string
 export function calendarFaq(opts: {
   lang: Lang;
   summary: SeasonSummary;
-  fmtDate: (iso: string) => string;
   city?: { scope: string; ukGen: string; en: string };
   cities: { scope: string; uk: string; en: string }[];
 }): FaqItem[] {
-  const { lang, summary, fmtDate, city, cities } = opts;
+  const { lang, summary, city, cities } = opts;
   const uk = lang === "uk";
   const cityLinks: FaqPart[] = cities
     .filter((c) => c.scope !== city?.scope)
@@ -72,12 +57,12 @@ export function calendarFaq(opts: {
   if (city) {
     return uk ? [
       { q: `Де знайти календар забігів ${city.ukGen}?`, a: [`На цій сторінці зібрані опубліковані забіги та пробіги ${city.ukGen}: дати, місця проведення, дистанції й організатори. Старти можна відібрати за роком, місяцем, категорією та організатором.`] },
-      { q: `Які забіги ${city.ukGen} заплановані на ${SEASON_YEAR} рік?`, a: seasonAnswer(summary, lang, fmtDate, { uk: city.ukGen, en: `in ${city.en}` }) },
+      { q: `Які забіги ${city.ukGen} заплановані на ${SEASON_YEAR} рік?`, a: seasonAnswer(summary, lang, { uk: city.ukGen, en: `in ${city.en}` }) },
       register,
       { q: "Де подивитися забіги в інших містах України?", a: ["Усі старти зібрані в ", link("календарі забігів України", "/calendar"), ". Окремі міські календарі: ", ...cityLinks, ". Старти також можна знайти на ", link("мапі", "/map"), "."] },
     ] : [
       { q: `Where can I find the ${city.en} race calendar?`, a: [`This page lists the published races in ${city.en}: dates, venues, distances and organizers. You can filter them by year, month, category and organizer.`] },
-      { q: `Which races are planned in ${city.en} in ${SEASON_YEAR}?`, a: seasonAnswer(summary, lang, fmtDate, { uk: city.ukGen, en: `in ${city.en}` }) },
+      { q: `Which races are planned in ${city.en} in ${SEASON_YEAR}?`, a: seasonAnswer(summary, lang, { uk: city.ukGen, en: `in ${city.en}` }) },
       register,
       { q: "Where can I see races in other Ukrainian cities?", a: ["All races are in the ", link("Ukraine race calendar", "/calendar"), ". City calendars: ", ...cityLinks, ". You can also find races on the ", link("map", "/map"), "."] },
     ];
@@ -85,7 +70,7 @@ export function calendarFaq(opts: {
 
   return uk ? [
     { q: "Де знайти календар забігів України?", a: ["Календар забігів України — на цій сторінці Фартлек. У ньому зібрані опубліковані забіги, пробіги, марафони, напівмарафони, трейли та інші спортивні старти з датами, місцями проведення, дистанціями й організаторами. Старти можна відібрати за роком, місяцем, містом, категорією та організатором."] },
-    { q: `Які старти будуть у ${SEASON_YEAR} році?`, a: seasonAnswer(summary, lang, fmtDate, { uk: "України", en: "in Ukraine" }) },
+    { q: `Які старти будуть у ${SEASON_YEAR} році?`, a: seasonAnswer(summary, lang, { uk: "України", en: "in Ukraine" }) },
     { q: "Як знайти забіг у своєму місті?", a: ["Виберіть місто у фільтрі над таблицею або відкрийте міський календар: ", ...cityLinks, ". Місця проведення також показані на ", link("мапі стартів", "/map"), "."] },
     { q: "Де знайти марафони, напівмарафони, трейли та триатлони?", a: ["Виберіть категорію у фільтрі календаря або відкрийте окрему сторінку: ", link("марафони", "/category/marathon"), ", ", link("напівмарафони", "/category/half_marathon"), ", ", link("трейли", "/category/trail"), ", ", link("триатлон", "/category/triathlon"), ". Усі види стартів — у ", link("категоріях змагань", "/category"), "."] },
     register,
@@ -93,7 +78,7 @@ export function calendarFaq(opts: {
     { q: "Як додати свій старт у календар?", a: ["Організатори можуть самостійно й безкоштовно додати подію до календаря. Умови розміщення та рекламні послуги описані на сторінці ", link("«Організаторам»", "/for-organizers"), "."] },
   ] : [
     { q: "Where can I find the Ukraine race calendar?", a: ["The Ukraine race calendar is on this Fartlek page. It collects published runs, marathons, half marathons, trail races and other sports events with dates, venues, distances and organizers. You can filter by year, month, city, category and organizer."] },
-    { q: `Which races will take place in ${SEASON_YEAR}?`, a: seasonAnswer(summary, lang, fmtDate, { uk: "України", en: "in Ukraine" }) },
+    { q: `Which races will take place in ${SEASON_YEAR}?`, a: seasonAnswer(summary, lang, { uk: "України", en: "in Ukraine" }) },
     { q: "How do I find a race in my city?", a: ["Choose a city in the filter above the table or open a city calendar: ", ...cityLinks, ". Venues are also shown on the ", link("race map", "/map"), "."] },
     { q: "Where can I find marathons, half marathons, trail races and triathlons?", a: ["Choose a category in the calendar filter or open a dedicated page: ", link("marathons", "/category/marathon"), ", ", link("half marathons", "/category/half_marathon"), ", ", link("trail races", "/category/trail"), ", ", link("triathlon", "/category/triathlon"), ". All event types are in ", link("event categories", "/category"), "."] },
     register,
