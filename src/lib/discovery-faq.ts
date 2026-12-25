@@ -149,7 +149,181 @@ export function categoryFaq(category: EventCategory, lang: Lang): FaqItem[] {
         ...commonCategoryFaq(lang, { ukWhat: "", ukOn: "", enWhat: "triathlon races", enOne: "a triathlon" }),
         { q: "What other multisport races are there?", a: ["Fartlek also lists ", link("aquathlon", "/category/aquathlon"), " (swim and run) and ", link("duathlon", "/category/duathlon"), " (run and bike), as well as ", link("swims", "/category/swim"), " and ", link("cycling races", "/category/cycling"), "."] },
       ];
-    default:
-      return [];
+    default: {
+      const spec = OTHER_CATEGORY_FAQ[category];
+      if (!spec) return [];
+      const own = (items: Record<Lang, FaqItem>[]) => items.map((i) => i[lang]);
+      return [...own(spec.lead), ...commonCategoryFaq(lang, spec.names), ...own(spec.tail)];
+    }
   }
 }
+
+interface CategorySpec {
+  names: { ukWhat: string; ukOn: string; enWhat: string; enOne: string };
+  lead: Record<Lang, FaqItem>[];
+  tail: Record<Lang, FaqItem>[];
+}
+
+const organizerNote = {
+  uk: " Точні дистанції та умови участі дивіться в описі старту.",
+  en: " See the race description for exact distances and entry rules.",
+};
+
+/** Categories other than marathon, half marathon, trail and triathlon. */
+const OTHER_CATEGORY_FAQ: Partial<Record<EventCategory, CategorySpec>> = {
+  run: {
+    names: { ukWhat: "забіги", ukOn: "забіг", enWhat: "running races", enOne: "a running race" },
+    lead: [
+      {
+        uk: { q: "Які дистанції бувають на забігах?", a: ["Найчастіше це 5 км і 10 км, а також короткі дистанції на 1–3 км і дитячі забіги. Довші дистанції зібрані окремо: ", link("напівмарафони", "/category/half_marathon"), " і ", link("марафони", "/category/marathon"), "." + organizerNote.uk] },
+        en: { q: "What distances do running races have?", a: ["Most often 5 km and 10 km, plus short 1–3 km distances and kids' runs. Longer distances are listed separately: ", link("half marathons", "/category/half_marathon"), " and ", link("marathons", "/category/marathon"), "." + organizerNote.en] },
+      },
+    ],
+    tail: [
+      {
+        uk: { q: "Чи можна брати участь у забігу початківцю?", a: ["Так, для першого старту зазвичай обирають коротку дистанцію. Перед реєстрацією перевірте часовий ліміт, вікові обмеження та вимоги організатора, зокрема щодо медичної довідки. Матеріали про підготовку зібрані в ", link("порадах бігунам", "/tips"), "."] },
+        en: { q: "Can a beginner take part in a race?", a: ["Yes, a short distance is the usual choice for a first race. Before registering, check the time limit, age restrictions and the organizer's requirements, including any medical certificate. Training articles are in our ", link("running tips", "/tips"), "."] },
+      },
+    ],
+  },
+  cross: {
+    names: { ukWhat: "кроси", ukOn: "крос", enWhat: "cross country races", enOne: "a cross country race" },
+    lead: [
+      {
+        uk: { q: "Що таке крос?", a: ["Крос — це біг пересіченою місцевістю: парком, лісом, полем або ґрунтовими доріжками, зазвичай колами на порівняно короткій трасі." + organizerNote.uk] },
+        en: { q: "What is cross country running?", a: ["Cross country is running over natural ground — parks, forest, fields or dirt paths — usually in laps on a fairly short course." + organizerNote.en] },
+      },
+      {
+        uk: { q: "Чим крос відрізняється від трейлу?", a: ["Крос зазвичай коротший і проходить колами по відносно рівній місцевості. ", link("Трейл", "/category/trail"), " — це довші маршрути зі значним набором висоти, часто в горах."] },
+        en: { q: "How is cross country different from trail running?", a: ["Cross country is usually shorter and run in laps on fairly even ground. ", link("Trail running", "/category/trail"), " means longer routes with significant elevation gain, often in the mountains."] },
+      },
+    ],
+    tail: [],
+  },
+  ultra: {
+    names: { ukWhat: "ультрамарафони", ukOn: "ультрамарафон", enWhat: "ultramarathons", enOne: "an ultramarathon" },
+    lead: [
+      {
+        uk: { q: "Що таке ультрамарафон?", a: ["Ультрамарафон — це забіг на дистанцію, довшу за ", link("марафонську", "/category/marathon"), " (42,195 км). Буває на фіксовану дистанцію, наприклад 50 чи 100 км, або на час — 6, 12 чи 24 години." + organizerNote.uk] },
+        en: { q: "What is an ultramarathon?", a: ["An ultramarathon is a race longer than the ", link("marathon distance", "/category/marathon"), " (42.195 km). It can be a fixed distance, such as 50 or 100 km, or timed — 6, 12 or 24 hours." + organizerNote.en] },
+      },
+    ],
+    tail: [
+      {
+        uk: { q: "Що перевірити перед реєстрацією на ультрамарафон?", a: ["Прочитайте в організатора часові ліміти й контрольні точки, розташування пунктів харчування, перелік обов'язкового спорядження та вимоги до досвіду чи медичної довідки. Ультрадистанції на природному рельєфі також є серед ", link("трейлів", "/category/trail"), "."] },
+        en: { q: "What should I check before registering for an ultramarathon?", a: ["Read the organizer's time limits and cut-offs, aid station locations, mandatory gear list and any experience or medical certificate requirements. Ultra distances on natural terrain are also listed among ", link("trail races", "/category/trail"), "."] },
+      },
+    ],
+  },
+  ocr: {
+    names: { ukWhat: "перегони з перешкодами (OCR)", ukOn: "перегони з перешкодами", enWhat: "obstacle course races (OCR)", enOne: "an obstacle course race" },
+    lead: [
+      {
+        uk: { q: "Що таке OCR?", a: ["OCR (Obstacle Course Racing) — це перегони з перешкодами: учасники біжать трасою й долають стіни, канати, рукоходи, перенесення вантажів, воду та бруд."] },
+        en: { q: "What is OCR?", a: ["OCR (Obstacle Course Racing) is running a course while clearing obstacles: walls, ropes, monkey bars, carries, water and mud."] },
+      },
+      {
+        uk: { q: "Які формати бувають на перегонах з перешкодами?", a: ["Організатори зазвичай пропонують кілька форматів із різною довжиною траси й кількістю перешкод: індивідуальний, командний, дитячий і сімейний. Правила проходження перешкод і штрафи за непройдену перешкоду в кожного організатора свої." + organizerNote.uk] },
+        en: { q: "What formats do obstacle races have?", a: ["Organizers usually offer several formats with different course lengths and obstacle counts: individual, team, kids and family. Each organizer sets its own obstacle rules and penalties for a failed obstacle." + organizerNote.en] },
+      },
+    ],
+    tail: [],
+  },
+  online: {
+    names: { ukWhat: "онлайн-забіги", ukOn: "онлайн-забіг", enWhat: "online races", enOne: "an online race" },
+    lead: [
+      {
+        uk: { q: "Що таке онлайн-забіг?", a: ["Онлайн-забіг, або віртуальний забіг, — це старт, у якому учасник долає дистанцію самостійно, у зручному місці, у визначений організатором день або період."] },
+        en: { q: "What is an online race?", a: ["An online, or virtual, race is one where you cover the distance on your own, wherever suits you, on the day or within the period the organizer sets."] },
+      },
+      {
+        uk: { q: "Як зараховують результат онлайн-забігу?", a: ["Зазвичай учасник записує пробіжку у спортивному застосунку або на годиннику й надсилає організатору підтвердження — трек чи знімок екрана. Спосіб підтвердження, строки та умови отримання медалі визначає організатор, тож перевірте їх в описі старту."] },
+        en: { q: "How is an online race result recorded?", a: ["Usually you record the run in a sports app or on a watch and send the organizer proof — a track or a screenshot. The organizer sets the proof method, deadlines and medal terms, so check them in the race description."] },
+      },
+    ],
+    tail: [],
+  },
+  swim: {
+    names: { ukWhat: "запливи", ukOn: "заплив", enWhat: "swimming events", enOne: "a swim" },
+    lead: [
+      {
+        uk: { q: "Які бувають запливи?", a: ["Запливи проходять на відкритій воді — у річці, озері чи морі — або в басейні. Дистанції різні: від кількох сотень метрів до кількох кілометрів." + organizerNote.uk] },
+        en: { q: "What kinds of swimming events are there?", a: ["Swims are held in open water — a river, lake or the sea — or in a pool. Distances range from a few hundred metres to several kilometres." + organizerNote.en] },
+      },
+    ],
+    tail: [
+      {
+        uk: { q: "Що перевірити перед запливом на відкритій воді?", a: ["Дізнайтеся в організатора очікувану температуру води, чи дозволений або обов'язковий гідрокостюм, чи потрібен сигнальний буй, який часовий ліміт і як організовано безпеку на воді. Плавання разом із бігом — це ", link("акватлон", "/category/aquathlon"), ", а з велогонкою й бігом — ", link("триатлон", "/category/triathlon"), "."] },
+        en: { q: "What should I check before an open water swim?", a: ["Ask the organizer about the expected water temperature, whether a wetsuit is allowed or required, whether a tow float is needed, the time limit and how water safety is arranged. Swimming plus running is ", link("aquathlon", "/category/aquathlon"), ", and with cycling and running it is ", link("triathlon", "/category/triathlon"), "."] },
+      },
+    ],
+  },
+  aquathlon: {
+    names: { ukWhat: "старти з акватлону", ukOn: "акватлон", enWhat: "aquathlon races", enOne: "an aquathlon" },
+    lead: [
+      {
+        uk: { q: "Що таке акватлон?", a: ["Акватлон — це мультиспортивний старт із двох видів: плавання та бігу, без велоетапу. Формат буває «плавання — біг» або «біг — плавання — біг»." + organizerNote.uk] },
+        en: { q: "What is aquathlon?", a: ["Aquathlon is a multisport race with two disciplines: swimming and running, with no bike leg. The format is either swim–run or run–swim–run." + organizerNote.en] },
+      },
+      {
+        uk: { q: "Чим акватлон відрізняється від триатлону й дуатлону?", a: ["У ", link("триатлоні", "/category/triathlon"), " три етапи — плавання, велогонка й біг. В акватлоні немає велоетапу, а в ", link("дуатлоні", "/category/duathlon"), " немає плавання: там біг поєднано з велогонкою."] },
+        en: { q: "How is aquathlon different from triathlon and duathlon?", a: [link("Triathlon", "/category/triathlon"), " has three legs — swim, bike and run. Aquathlon has no bike leg, and ", link("duathlon", "/category/duathlon"), " has no swim: it combines running and cycling."] },
+      },
+    ],
+    tail: [],
+  },
+  duathlon: {
+    names: { ukWhat: "старти з дуатлону", ukOn: "дуатлон", enWhat: "duathlon races", enOne: "a duathlon" },
+    lead: [
+      {
+        uk: { q: "Що таке дуатлон?", a: ["Дуатлон — це мультиспортивний старт без плавання: учасник поспіль долає біг, велогонку і ще один біговий етап." + organizerNote.uk] },
+        en: { q: "What is duathlon?", a: ["Duathlon is a multisport race without swimming: athletes complete a run, a bike leg and a second run back to back." + organizerNote.en] },
+      },
+      {
+        uk: { q: "Чим дуатлон відрізняється від триатлону й акватлону?", a: ["У ", link("триатлоні", "/category/triathlon"), " перший етап — плавання, а в дуатлоні його замінює біг. В ", link("акватлоні", "/category/aquathlon"), " навпаки немає велоетапу: там лише плавання й біг."] },
+        en: { q: "How is duathlon different from triathlon and aquathlon?", a: ["In ", link("triathlon", "/category/triathlon"), " the first leg is a swim; in duathlon a run replaces it. ", link("Aquathlon", "/category/aquathlon"), " instead has no bike leg: only swimming and running."] },
+      },
+    ],
+    tail: [],
+  },
+  cycling: {
+    names: { ukWhat: "велогонки", ukOn: "велогонку", enWhat: "cycling races", enOne: "a cycling race" },
+    lead: [
+      {
+        uk: { q: "Які бувають велогонки?", a: ["Серед аматорських стартів найчастіше трапляються шосейні гонки, гонки на гірських велосипедах (MTB), гравійні заїзди та веломарафони на довгі дистанції." + organizerNote.uk] },
+        en: { q: "What kinds of cycling races are there?", a: ["Amateur events are most often road races, mountain bike (MTB) races, gravel rides and long-distance cycling marathons." + organizerNote.en] },
+      },
+    ],
+    tail: [
+      {
+        uk: { q: "Що перевірити перед реєстрацією на велогонку?", a: ["Дізнайтеся в організатора, який тип велосипеда допускається, чи обов'язковий шолом, яке покриття й рельєф траси та чи буде перекрито рух транспорту. Велоетап разом із бігом — це ", link("дуатлон", "/category/duathlon"), ", а з плаванням і бігом — ", link("триатлон", "/category/triathlon"), "."] },
+        en: { q: "What should I check before registering for a cycling race?", a: ["Ask the organizer which bike types are allowed, whether a helmet is mandatory, the surface and profile of the course and whether roads will be closed to traffic. Cycling plus running is ", link("duathlon", "/category/duathlon"), ", and with swimming and running it is ", link("triathlon", "/category/triathlon"), "."] },
+      },
+    ],
+  },
+  jumps: {
+    names: { ukWhat: "змагання зі стрибків", ukOn: "змагання зі стрибків", enWhat: "jump events", enOne: "a jump event" },
+    lead: [
+      {
+        uk: { q: "Які змагання є в категорії «Стрибки»?", a: ["У цій категорії зібрані змагання зі стрибкових дисциплін — у довжину, у висоту та інших. Програму, вікові групи й правила визначає організатор, тож дивіться їх в описі конкретного старту."] },
+        en: { q: "Which events are in the Jumps category?", a: ["This category collects jumping events — long jump, high jump and others. The organizer sets the programme, age groups and rules, so see the description of each event."] },
+      },
+    ],
+    tail: [],
+  },
+  ski: {
+    names: { ukWhat: "лижні перегони", ukOn: "лижні перегони", enWhat: "cross-country ski races", enOne: "a ski race" },
+    lead: [
+      {
+        uk: { q: "Які бувають лижні перегони?", a: ["Перегони проходять класичним або вільним (ковзанярським) стилем на підготовлених трасах. Дистанції різні — від коротких до лижних марафонів." + organizerNote.uk] },
+        en: { q: "What kinds of ski races are there?", a: ["Races are held in classic or free (skating) technique on prepared tracks. Distances range from short ones to ski marathons." + organizerNote.en] },
+      },
+    ],
+    tail: [
+      {
+        uk: { q: "Що перевірити перед реєстрацією на лижні перегони?", a: ["Дізнайтеся в організатора, яким стилем проходить дистанція, який рельєф траси й часовий ліміт. Старт залежить від снігу, тому дату можуть перенести — звіряйте її на сторінці старту незадовго до події."] },
+        en: { q: "What should I check before registering for a ski race?", a: ["Ask the organizer which technique the distance uses, the course profile and the time limit. Races depend on snow, so the date may move — check the race page shortly before the event."] },
+      },
+    ],
+  },
+};

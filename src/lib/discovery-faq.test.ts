@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { EVENT_CATEGORIES } from "./i18n";
 import { calendarFaq, categoryFaq, seasonSummary } from "./discovery-faq";
 
 const rows = [
@@ -21,8 +22,19 @@ describe("calendar and category questions", () => {
     const items = calendarFaq({ lang: "uk", summary: seasonSummary([]), city: { scope: "khust", ukGen: "Хуста", en: "Khust" }, cities: [] });
     expect(JSON.stringify(items)).toContain("ще не опубліковано");
   });
-  it("has questions for marathons, half marathons, trails and triathlon only", () => {
-    for (const c of ["marathon", "half_marathon", "trail", "triathlon"] as const) expect(categoryFaq(c, "uk").length).toBeGreaterThan(3);
-    expect(categoryFaq("run", "uk")).toEqual([]);
+  it("has questions in both languages for every category", () => {
+    for (const c of EVENT_CATEGORIES) {
+      for (const lang of ["uk", "en"] as const) {
+        const items = categoryFaq(c, lang);
+        expect(items.length, `${c} ${lang}`).toBeGreaterThanOrEqual(3);
+        expect(new Set(items.map((i) => i.q)).size).toBe(items.length);
+        expect(/[а-яіїє]/i.test(JSON.stringify(items))).toBe(lang === "uk");
+      }
+    }
+  });
+  it("links only to existing category pages", () => {
+    const targets = EVENT_CATEGORIES.flatMap((c) => categoryFaq(c, "uk")).flatMap((i) => i.a)
+      .flatMap((p) => (typeof p === "string" ? [] : [p.to])).filter((to) => to.startsWith("/category/"));
+    for (const to of targets) expect(EVENT_CATEGORIES as readonly string[]).toContain(to.replace("/category/", ""));
   });
 });
