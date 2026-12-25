@@ -3,7 +3,6 @@ import { HomeSearchHero } from "@/components/HomeSearchHero";
 import { HomeDirectory } from "@/components/HomeDirectory";
 import { EventsSection } from "@/components/EventsSection";
 import { CompletedEventsSection } from "@/components/CompletedEventsSection";
-import { SiSPartnerBanner } from "@/components/SiSPartnerBanner";
 import { InsuranceBanner } from "@/components/InsuranceBanner";
 import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { Footer } from "@/components/Footer";
@@ -28,13 +27,7 @@ const Index = () => {
         <DeferredSection>
           <TelegramCommunity showBlog />
         </DeferredSection>
-        <DeferredSection>
-          <section className="container py-6 sm:py-8">
-            <h2 className="mb-4 text-center font-display text-2xl font-bold sm:text-3xl">{lang === "uk" ? "ПАРТНЕРИ" : "PARTNERS"}</h2>
-            <SiSPartnerBanner />
-          </section>
-        </DeferredSection>
-        <div className="container pb-6 sm:pb-8">
+        <div className="container py-6 sm:py-8">
           <InsuranceBanner />
         </div>
         <DeferredSection>

@@ -19,6 +19,8 @@ import { isEventCompleted } from "@/lib/event-date";
 import { canShowRegisterButton } from "@/lib/registration-status";
 import { StartActions } from "@/components/StartActions";
 import { CalendarHint } from "@/components/CalendarHint";
+import { DiscoveryFaq } from "@/components/DiscoveryFaq";
+import { categoryFaq } from "@/lib/discovery-faq";
 import { MONTH_NAMES_UK, type SportType } from "@/lib/parseStart";
 import { distanceLabel,
   DISTANCE_BUCKETS, baseCity, categorySport, detectCity, matchesDistance, monthOf,
@@ -443,6 +445,11 @@ const CategoryPage = () => {
             )}
           </>
         )}
+        <DiscoveryFaq
+          className="mt-14"
+          title={L(`${heading}: запитання й відповіді`, `${heading}: questions and answers`)}
+          items={categoryFaq(cat, L("uk", "en"))}
+        />
       </main>
       <Footer />
     </div>

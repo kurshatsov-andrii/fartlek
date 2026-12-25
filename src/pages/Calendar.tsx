@@ -14,6 +14,8 @@ import { SEO } from "@/components/SEO";
 import { SiSPartnerBanner } from "@/components/SiSPartnerBanner";
 import { InsuranceBanner } from "@/components/InsuranceBanner";
 import { KharkivSeasonLink } from "@/components/KharkivSeasonLink";
+import { DiscoveryFaq } from "@/components/DiscoveryFaq";
+import { calendarFaq, seasonSummary } from "@/lib/discovery-faq";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -262,6 +264,13 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   };
 
   const seo = discoverySeo(path, lang);
+  const faqItems = useMemo(() => calendarFaq({
+    lang,
+    summary: seasonSummary(allRows, new Date().toISOString().slice(0, 10)),
+    fmtDate: (iso) => calendarDate(iso, lang === "uk" ? "uk-UA" : "en-US"),
+    ...(cityCal ? { city: cityCal } : {}),
+    cities: CITY_CALENDARS,
+  }), [allRows, lang, cityCal]);
 
   const renderTitle = (r: Row) => (
     <>
@@ -658,6 +667,14 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
             </div>
           )}
         </div>
+
+        <DiscoveryFaq
+          className="mt-12"
+          title={cityCal
+            ? (lang === "uk" ? `Запитання про календар забігів ${cityCal.ukGen}` : `${cityCal.en} race calendar: questions and answers`)
+            : (lang === "uk" ? "Запитання про календар забігів" : "Race calendar: questions and answers")}
+          items={faqItems}
+        />
 
         <section aria-label={lang === "uk" ? "Партнери" : "Partners"} className="mt-12">
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-center">
