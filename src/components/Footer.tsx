@@ -37,7 +37,7 @@ export const Footer = () => {
         </div>
         <div className="text-xs text-secondary-foreground/50 flex flex-col gap-1 text-center md:text-right">
           <div>{platformSinceLine(lang === "uk")}</div>
-          <div>© {new Date().getFullYear()} Fartlek. {t.footer.rights}</div>
+          <div>© 2027&nbsp;Fartlek. {t.footer.rights}</div>
           <div className="flex flex-wrap gap-3 justify-center md:justify-end">
             <Link to="/about" className="hover:text-primary transition-colors">{L("Про нас", "About")}</Link>
             <Link to="/contacts" className="hover:text-primary transition-colors">{L("Контакти", "Contacts")}</Link>
