@@ -3,7 +3,6 @@ import { HomeSearchHero } from "@/components/HomeSearchHero";
 import { HomeDirectory } from "@/components/HomeDirectory";
 import { EventsSection } from "@/components/EventsSection";
 import { CompletedEventsSection } from "@/components/CompletedEventsSection";
-import { InsuranceBanner } from "@/components/InsuranceBanner";
 import { TelegramCommunity } from "@/components/TelegramCommunity";
 import { Footer } from "@/components/Footer";
 import { DeferredSection } from "@/components/DeferredSection";
@@ -27,9 +26,6 @@ const Index = () => {
         <DeferredSection>
           <TelegramCommunity showBlog />
         </DeferredSection>
-        <div className="container py-6 sm:py-8">
-          <InsuranceBanner />
-        </div>
         <DeferredSection>
           <CompletedEventsSection />
         </DeferredSection>
