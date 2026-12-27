@@ -11,6 +11,7 @@ export type BlogPost = {
   cover_url: string | null;
   photos: string[];
   youtube_url: string | null;
+  youtube_url_2?: string | null;
   photos_album_url: string | null;
   is_published: boolean;
   title_en?: string | null;

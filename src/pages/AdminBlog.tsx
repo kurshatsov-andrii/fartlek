@@ -85,7 +85,7 @@ const AdminBlog = () => {
     const payload = {
       slug, title: edit.title.trim(), event_date: edit.event_date || null, location: edit.location || null,
       excerpt: edit.excerpt || null, content: edit.content || null, cover_url: edit.cover_url,
-      photos: edit.photos, youtube_url: edit.youtube_url || null, photos_album_url: edit.photos_album_url || null,
+      photos: edit.photos, youtube_url: edit.youtube_url || null, youtube_url_2: edit.youtube_url_2?.trim() || null, photos_album_url: edit.photos_album_url || null,
       is_published: edit.is_published,
       title_en: edit.title_en || null, excerpt_en: edit.excerpt_en || null,
       content_en: edit.content_en || null, location_en: edit.location_en || null,
@@ -141,7 +141,8 @@ const AdminBlog = () => {
               <div className="sm:col-span-2"><Label>Адреса сторінки (необов'язково)</Label><Input placeholder="створиться з назви" value={edit.slug} onChange={(e) => set({ slug: translit(e.target.value) })} /></div>
               <div className="sm:col-span-2"><Label>Короткий опис</Label><Textarea rows={2} value={edit.excerpt ?? ""} onChange={(e) => set({ excerpt: e.target.value })} /></div>
               <div className="sm:col-span-2"><Label>Текст</Label><Textarea rows={6} value={edit.content ?? ""} onChange={(e) => set({ content: e.target.value })} /></div>
-              <div><Label>Посилання на відео YouTube</Label><Input placeholder="https://youtube.com/..." value={edit.youtube_url ?? ""} onChange={(e) => set({ youtube_url: e.target.value })} /></div>
+              <div><Label>Відео 1 — посилання YouTube</Label><Input placeholder="https://youtube.com/..." value={edit.youtube_url ?? ""} onChange={(e) => set({ youtube_url: e.target.value })} /></div>
+              <div><Label>Відео 2 — посилання YouTube</Label><Input placeholder="https://youtube.com/..." value={edit.youtube_url_2 ?? ""} onChange={(e) => set({ youtube_url_2: e.target.value })} /></div>
               <div><Label>Посилання на всі фото</Label><Input placeholder="Google Photos, Drive..." value={edit.photos_album_url ?? ""} onChange={(e) => set({ photos_album_url: e.target.value })} /></div>
             </div>
 

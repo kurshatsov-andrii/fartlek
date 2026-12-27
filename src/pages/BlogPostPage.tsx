@@ -24,7 +24,7 @@ const BlogPostPage = () => {
       .then(({ data }) => setPost((data as BlogPost) ?? null));
   }, [slug]);
 
-  const embed = youtubeEmbed(post?.youtube_url ?? null);
+  const embeds = [post?.youtube_url, post?.youtube_url_2].map((u) => youtubeEmbed(u ?? null)).filter((u): u is string => !!u);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -48,11 +48,11 @@ const BlogPostPage = () => {
             {post.cover_url && <img src={post.cover_url} alt={post.title} className="w-full rounded-2xl object-cover max-h-[520px]" />}
             {post.content && <div className="whitespace-pre-line leading-relaxed text-foreground/90">{post.content}</div>}
 
-            {embed && (
-              <div className="aspect-video rounded-2xl overflow-hidden border border-border">
-                <iframe src={embed} title={post.title} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+            {embeds.map((embed, i) => (
+              <div key={embed} className="aspect-video rounded-2xl overflow-hidden border border-border">
+                <iframe src={embed} title={i === 0 ? post.title : `${post.title} — ${en ? "video" : "відео"} ${i + 1}`} loading="lazy" className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
               </div>
-            )}
+            ))}
 
             {post.photos.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">

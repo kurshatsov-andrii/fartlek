@@ -239,6 +239,13 @@
       "when": 1797591214195,
       "tag": "0033_confirm_fully_discounted_registration",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798395166410,
+      "tag": "0034_blog_second_video",
+      "breakpoints": true
     }
   ]
 }

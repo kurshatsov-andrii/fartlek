@@ -83,6 +83,7 @@ export type Database = {
           title_en: string | null
           updated_at: string
           youtube_url: string | null
+          youtube_url_2: string | null
         }
         ComputedFields: never
         Insert: {
@@ -105,6 +106,7 @@ export type Database = {
           title_en?: string | null
           updated_at?: string
           youtube_url?: string | null
+          youtube_url_2?: string | null
         }
         Update: {
           content?: string | null
@@ -126,6 +128,7 @@ export type Database = {
           title_en?: string | null
           updated_at?: string
           youtube_url?: string | null
+          youtube_url_2?: string | null
         }
         Relationships: []
       }
