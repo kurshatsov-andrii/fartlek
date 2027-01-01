@@ -45,6 +45,7 @@ import { Route as AdminUnsubscribesRouteImport } from './routes/admin/unsubscrib
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
+import { Route as CalendarDniproRouteImport } from './routes/calendar/dnipro'
 import { Route as CalendarDrohobychRouteImport } from './routes/calendar/drohobych'
 import { Route as CalendarIvanoFrankivskRouteImport } from './routes/calendar/ivano-frankivsk'
 import { Route as CalendarKharkivRouteImport } from './routes/calendar/kharkiv'
@@ -286,6 +287,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 const CalendarIndexRoute = CalendarIndexRouteImport.update({
   id: '/calendar/',
   path: '/calendar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarDniproRoute = CalendarDniproRouteImport.update({
+  id: '/calendar/dnipro',
+  path: '/calendar/dnipro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarDrohobychRoute = CalendarDrohobychRouteImport.update({
@@ -646,6 +652,7 @@ export interface FileRoutesByFullPath {
   '/admin/tips': typeof AdminTipsRoute
   '/admin/unsubscribes': typeof AdminUnsubscribesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/calendar/dnipro': typeof CalendarDniproRoute
   '/calendar/drohobych': typeof CalendarDrohobychRoute
   '/calendar/ivano-frankivsk': typeof CalendarIvanoFrankivskRoute
   '/calendar/kharkiv': typeof CalendarKharkivRoute
@@ -746,6 +753,7 @@ export interface FileRoutesByTo {
   '/admin/tips': typeof AdminTipsRoute
   '/admin/unsubscribes': typeof AdminUnsubscribesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/calendar/dnipro': typeof CalendarDniproRoute
   '/calendar/drohobych': typeof CalendarDrohobychRoute
   '/calendar/ivano-frankivsk': typeof CalendarIvanoFrankivskRoute
   '/calendar/kharkiv': typeof CalendarKharkivRoute
@@ -848,6 +856,7 @@ export interface FileRoutesById {
   '/admin/tips': typeof AdminTipsRoute
   '/admin/unsubscribes': typeof AdminUnsubscribesRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/calendar/dnipro': typeof CalendarDniproRoute
   '/calendar/drohobych': typeof CalendarDrohobychRoute
   '/calendar/ivano-frankivsk': typeof CalendarIvanoFrankivskRoute
   '/calendar/kharkiv': typeof CalendarKharkivRoute
@@ -950,6 +959,7 @@ export interface FileRouteTypes {
     | '/admin/tips'
     | '/admin/unsubscribes'
     | '/blog/$slug'
+    | '/calendar/dnipro'
     | '/calendar/drohobych'
     | '/calendar/ivano-frankivsk'
     | '/calendar/kharkiv'
@@ -1050,6 +1060,7 @@ export interface FileRouteTypes {
     | '/admin/tips'
     | '/admin/unsubscribes'
     | '/blog/$slug'
+    | '/calendar/dnipro'
     | '/calendar/drohobych'
     | '/calendar/ivano-frankivsk'
     | '/calendar/kharkiv'
@@ -1151,6 +1162,7 @@ export interface FileRouteTypes {
     | '/admin/tips'
     | '/admin/unsubscribes'
     | '/blog/$slug'
+    | '/calendar/dnipro'
     | '/calendar/drohobych'
     | '/calendar/ivano-frankivsk'
     | '/calendar/kharkiv'
@@ -1253,6 +1265,7 @@ export interface RootRouteChildren {
   AdminTipsRoute: typeof AdminTipsRoute
   AdminUnsubscribesRoute: typeof AdminUnsubscribesRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CalendarDniproRoute: typeof CalendarDniproRoute
   CalendarDrohobychRoute: typeof CalendarDrohobychRoute
   CalendarIvanoFrankivskRoute: typeof CalendarIvanoFrankivskRoute
   CalendarKharkivRoute: typeof CalendarKharkivRoute
@@ -1568,6 +1581,13 @@ declare module '@tanstack/react-router' {
       path: '/calendar'
       fullPath: '/calendar/'
       preLoaderRoute: typeof CalendarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar/dnipro': {
+      id: '/calendar/dnipro'
+      path: '/calendar/dnipro'
+      fullPath: '/calendar/dnipro'
+      preLoaderRoute: typeof CalendarDniproRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar/drohobych': {
@@ -2098,6 +2118,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTipsRoute: AdminTipsRoute,
   AdminUnsubscribesRoute: AdminUnsubscribesRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CalendarDniproRoute: CalendarDniproRoute,
   CalendarDrohobychRoute: CalendarDrohobychRoute,
   CalendarIvanoFrankivskRoute: CalendarIvanoFrankivskRoute,
   CalendarKharkivRoute: CalendarKharkivRoute,

@@ -65,6 +65,10 @@ const discovery = {
     uk: { title: "Календар забігів Кривого Рогу 2027 — старти | Фартлек", description: "Забіги Кривого Рогу 2027: календар стартів, дати, місця проведення й опубліковані дистанції на Фартлек." },
     en: { title: "Kryvyi Rih running calendar 2027 | Fartlek", description: "Kryvyi Rih races 2027: race calendar, dates, venues and published distances on Fartlek." },
   },
+  "/calendar/dnipro": {
+    uk: { title: "Календар забігів Дніпра 2027 — старти | Фартлек", description: "Забіги Дніпра 2027: календар стартів, дати, місця проведення й опубліковані дистанції на Фартлек." },
+    en: { title: "Dnipro running calendar 2027 | Fartlek", description: "Dnipro races 2027: race calendar, dates, venues and published distances on Fartlek." },
+  },
   "/starts": {
     uk: { title: "Забіги та спортивні старти України 2027 | Фартлек", description: "Анонси забігів і спортивних стартів України 2027. Дати, міста, дистанції, організатори та посилання на реєстрацію. Знайдіть свій наступний старт." },
     en: { title: "Ukraine races and sports events 2027 | Fartlek", description: "Ukraine race announcements for 2027: dates, cities, distances, organizers and registration links. Find your next race." },
