@@ -5,6 +5,7 @@ import { Link } from "@/lib/router-compat";
 import { useSearch, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { calendarQueryOptions } from "@/lib/calendar-query";
+import { inSeason, SEASON_YEAR } from "@/lib/season";
 import { calendarCity, calendarCityKey, calendarCityOptions, calendarOrganizerKey, calendarOrganizerOptions, calendarDate, calendarDistance, CITY_CALENDARS, matchesCalendarScope, sortCalendarMonths, type CalendarRow, type CalendarScope } from "@/lib/calendar-discovery";
 import { discoverySeo, type DiscoveryPath } from "@/lib/discovery-seo";
 import { Loader2, Plus, Pencil, Trash2, ExternalLink, ArrowUpDown } from "lucide-react";
@@ -95,7 +96,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const [monthFilter, setMonthFilter] = useState<string>("all");
   const [cityFilter, setCityFilter] = useState<string>("all");
   const [organizerFilter, setOrganizerFilter] = useState<string>("all");
-  const yearFilter = params.year ?? "2027";
+  const yearFilter = params.year ?? SEASON_YEAR;
   const setYearFilter = (year: string) => navigate({ to: path, search: { year } });
   const [sortBy, setSortBy] = useState<"date_asc" | "date_desc" | "title_asc" | "location_asc">("date_asc");
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -103,7 +104,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   const [busy, setBusy] = useState(false);
 
   const load = () => queryClient.invalidateQueries({ queryKey: calendarQueryOptions.queryKey });
-  const allRows = useMemo(() => rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)).map((r) => {
+  const allRows = useMemo(() => rows.filter((r) => inSeason(r.event_date) && matchesCalendarScope(r.location, scope, r.notes)).map((r) => {
     const city = calendarCity(r.location);
     const organizerKey = calendarOrganizerKey(r.organizer_name);
     return lang === "en" ? {
@@ -123,12 +124,11 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
     return sortCalendarMonths(set);
   }, [allRows]);
 
-  // Years shown as quick filter chips: 2026 and 2027 are always offered,
-  // plus any other year that actually appears in the data (future-proof).
+  // Year chips appear only when the calendar holds more than the current season.
   const yearOptions = useMemo(() => {
-    const set = new Set<string>(["2026", "2027"]);
+    const set = new Set<string>([SEASON_YEAR]);
     allRows.forEach((r) => set.add(r.event_date.slice(0, 4)));
-    return Array.from(set).sort((a, b) => (a === "2027" ? -1 : b === "2027" ? 1 : b.localeCompare(a)));
+    return Array.from(set).sort();
   }, [allRows]);
 
   // City pages default to the season year; when a city has no starts that year
@@ -157,7 +157,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
   );
 
   const organizerOptions = useMemo(() => calendarOrganizerOptions(
-    rows.filter((r) => matchesCalendarScope(r.location, scope, r.notes)),
+    rows.filter((r) => inSeason(r.event_date) && matchesCalendarScope(r.location, scope, r.notes)),
     effectiveYearFilter,
     lang,
   ), [rows, scope, effectiveYearFilter, lang]);
@@ -357,7 +357,7 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
                 ? (lang === "uk" ? "Забіги та пробіги Вінниці 2027: VINNYTSIA RUN 23 травня та 5 вересня. Дати, місця проведення й опубліковані дистанції. Умови та реєстрацію уточнюйте на сторінці відповідного старту." : seo.description)
                 : scope === "kharkiv"
                 ? (lang === "uk" ? "Забіги та пробіги Харкова 2027: афіша сезону, опубліковані дати, місця проведення, дистанції й організатори. Умови та реєстрацію уточнюйте на сторінці відповідного старту." : seo.description)
-                : (lang === "uk" ? "Забіги та пробіги України 2027: марафони, півмарафони, трейли й інші спортивні старти. Дати, міста, дистанції та організатори. Найближчі старти 2026 року також залишаються в календарі." : seo.description)}
+                : (lang === "uk" ? "Забіги та пробіги України 2027: марафони, півмарафони, трейли й інші спортивні старти. Дати, міста, дистанції та організатори." : seo.description)}
             </p>
             <PageViews pageKey={`page:${path.slice(1)}`} className="mt-3" />
           </div>
@@ -487,33 +487,26 @@ const CalendarPage = ({ scope = "ukraine" }: { scope?: CalendarScope }) => {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 mb-4">
-          <span className="text-sm text-muted-foreground mr-1">
-            {lang === "uk" ? "Рік:" : "Year:"}
-          </span>
-          {yearOptions.map((y) => (
-            <Button
-              key={y}
-              size="sm"
-              variant={effectiveYearFilter === y ? "default" : "outline"}
-              onClick={() => {
-                setYearFilter(y);
-                if (monthFilter !== "all" && !monthFilter.startsWith(y)) setMonthFilter("all");
-              }}
-            >
-              {y}
-            </Button>
-          )).flatMap((el, i) => i === 0 ? [el, (
-          <Button
-            key="all"
-            size="sm"
-            variant={effectiveYearFilter === "all" ? "default" : "outline"}
-            onClick={() => { setYearFilter("all"); }}
-          >
-            {lang === "uk" ? "Усі роки" : "All years"}
-          </Button>
-          )] : [el])}
-        </div>
+        {yearOptions.length > 1 && (
+          <div className="flex flex-wrap items-center gap-2 mb-4">
+            <span className="text-sm text-muted-foreground mr-1">
+              {lang === "uk" ? "Рік:" : "Year:"}
+            </span>
+            {yearOptions.map((y) => (
+              <Button
+                key={y}
+                size="sm"
+                variant={effectiveYearFilter === y ? "default" : "outline"}
+                onClick={() => {
+                  setYearFilter(y);
+                  if (monthFilter !== "all" && !monthFilter.startsWith(y)) setMonthFilter("all");
+                }}
+              >
+                {y}
+              </Button>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 mb-6">
           <Input

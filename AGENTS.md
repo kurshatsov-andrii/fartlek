@@ -59,3 +59,4 @@
 - Derive calendar organizer options in calendar-discovery with source-language keys, so language switches preserve the selected organizer.
 
 - Keep the participation consent text and version in the shared consent-terms module and sign it before the registration row is created on both the site and the phone API, so every entry has the same consent regardless of price or surface.
+- Take the current season and its year choices from the shared season module for calendar, starts and map listings, so past years appear only among completed starts and the year control shows only when several seasons are published.
